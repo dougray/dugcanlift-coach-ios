@@ -25,53 +25,53 @@ struct SwipeToRemove: ViewModifier {
     private let buttonWidth: CGFloat = 88
 
     func body(content: Content) -> some View {
-        ZStack(alignment: .trailing) {
-            if offset < 0 {
-                Button(role: .destructive) {
-                    remove()
-                } label: {
-                    Text("Remove")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: max(buttonWidth, -offset))
-                        .frame(maxHeight: .infinity)
-                        .background(Color.red, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
-                }
-                .buttonStyle(.plain)
-                .accessibilityHidden(true)
-            }
-            content
-                .offset(x: offset)
-                // While Remove shows, a tap on the card closes it rather than
-                // ticking the line underneath.
-                .overlay {
-                    if open {
-                        Color.clear
-                            .contentShape(Rectangle())
-                            .onTapGesture { settle(open: false) }
-                    }
-                }
-        }
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 20)
-                .onChanged { drag in
-                    guard abs(drag.translation.width) > abs(drag.translation.height) else { return }
-                    offset = min(0, (open ? -buttonWidth : 0) + drag.translation.width)
-                }
-                .onEnded { drag in
-                    guard abs(drag.translation.width) > abs(drag.translation.height) else {
-                        settle(open: open)
-                        return
-                    }
-                    let reached = (open ? -buttonWidth : 0) + drag.translation.width
-                    if reached < -buttonWidth * 2 {
+        content
+            .offset(x: offset)
+            // While Remove shows, the card does not take taps: a tap on it
+            // closes Remove (below) rather than ticking the line underneath.
+            .allowsHitTesting(!open)
+            // Over the card's own frame, which `offset` does not move, so the
+            // button sits in the space the card slid out of, and on top of
+            // everything else in it.
+            .overlay(alignment: .trailing) {
+                if offset < 0 {
+                    Button(role: .destructive) {
                         remove()
-                    } else {
-                        settle(open: reached < -buttonWidth / 2)
+                    } label: {
+                        Text("Remove")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: max(buttonWidth, -offset))
+                            .frame(maxHeight: .infinity)
+                            .background(Color.red, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityHidden(true)
                 }
-        )
-        .accessibilityAction(named: "Remove") { action() }
+            }
+            .contentShape(Rectangle())
+            .gesture(TapGesture().onEnded { settle(open: false) }, including: open ? .all : .subviews)
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 20)
+                    .onChanged { drag in
+                        guard abs(drag.translation.width) > abs(drag.translation.height) else { return }
+                        offset = min(0, (open ? -buttonWidth : 0) + drag.translation.width)
+                    }
+                    .onEnded { drag in
+                        guard abs(drag.translation.width) > abs(drag.translation.height) else {
+                            settle(open: open)
+                            return
+                        }
+                        let reached = (open ? -buttonWidth : 0) + drag.translation.width
+                        if reached < -buttonWidth * 2 {
+                            remove()
+                        } else {
+                            settle(open: reached < -buttonWidth / 2)
+                        }
+                    }
+            )
+            .accessibilityAction(named: "Remove") { action() }
     }
 
     private func settle(open now: Bool) {
