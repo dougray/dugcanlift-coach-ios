@@ -231,6 +231,9 @@ struct DoughView: View {
             control()
                 .labelsHidden()
                 .tint(Theme.accentText)
+                // The choice on one line ("Instant dry yeast"); the short
+                // label beside it is what gives way.
+                .fixedSize()
         }
     }
 
@@ -278,7 +281,7 @@ struct DoughView: View {
                 }
                 // Share and Print are not sends: nothing is recorded.
                 HStack(spacing: 28) {
-                    ShareLink("Share", item: text)
+                    ShareLink(item: text) { Text("Share") }
                     Button("Print") { TextPrinting.present(title: title, text: text) }
                     Spacer(minLength: 0)
                 }

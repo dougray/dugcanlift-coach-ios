@@ -122,11 +122,20 @@ struct CookView: View {
             }
             .pickerStyle(.segmented)
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(Section.allCases) { item in
-                        LiftChip(label: item.rawValue, isSelected: section == item) { section = item }
+            ScrollViewReader { reader in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(Section.allCases) { item in
+                            LiftChip(label: item.rawValue, isSelected: section == item) { section = item }
+                                .id(item)
+                        }
                     }
+                }
+                // The picked chip stays in view: Dough is off the edge of a
+                // phone, and the row is rebuilt when the section changes.
+                .onAppear { reader.scrollTo(section, anchor: .center) }
+                .onChange(of: section) { _, now in
+                    withAnimation { reader.scrollTo(now, anchor: .center) }
                 }
             }
             .accessibilityElement(children: .contain)
@@ -178,7 +187,7 @@ struct CookView: View {
                                 Button("Edit") { editingIsNew = false; editing = recipe }
                                 // The recipe as plain text, for the share sheet
                                 // or paper. Neither is a send; neither records.
-                                ShareLink("Share", item: RecipeText.text(for: recipe))
+                                ShareLink(item: RecipeText.text(for: recipe)) { Text("Share") }
                                     .accessibilityLabel("Share \(recipe.name)")
                                 Button("Print") {
                                     TextPrinting.present(title: recipe.name, text: RecipeText.text(for: recipe))
@@ -219,7 +228,9 @@ struct CookView: View {
             }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 4)
+        // As tall as the clear button's 44 pt target, so the field does not
+        // grow when the first letter brings that button in.
+        .frame(minHeight: 44)
         .liftCardBackground()
         .frame(maxWidth: AdaptiveLayout.readableWidth)
     }
