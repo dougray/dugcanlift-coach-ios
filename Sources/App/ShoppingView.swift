@@ -82,7 +82,7 @@ struct ShoppingView: View {
                         .foregroundStyle(Theme.textPrimary)
                         .strikethrough(isChecked)
                     if !line.amounts.isEmpty {
-                        Text(CookFormat.amountsLabel(line.amounts))
+                        Text(Self.amountsText(line.amounts))
                             .font(Theme.detail)
                             .foregroundStyle(Theme.textSecondary)
                     }
@@ -106,6 +106,14 @@ struct ShoppingView: View {
         .accessibilityElement(children: .combine)
         .accessibilityValue(isChecked ? "Ticked" : "Not ticked")
         .accessibilityHint(isChecked ? "Untick" : "Tick off")
+    }
+
+    /// The kit's one shopping amount formatter, which Share and Print and the
+    /// other five builds use too: two decimals at most, half-up on the shortest
+    /// decimal, so a third of 1250 g reads "416.67 g" where `%g` gave
+    /// "416.667 g". Display only; nothing here is parsed back.
+    static func amountsText(_ amounts: [String: Double]) -> String {
+        ShoppingAmountFormat.label(amounts)
     }
 
     private var owners: [String: String] {
