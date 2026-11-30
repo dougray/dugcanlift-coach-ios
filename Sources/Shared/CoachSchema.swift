@@ -32,6 +32,11 @@ enum CoachSchema {
         // store holding ticks, not assumed).
         Recipe.self, RecipeIngredient.self, PlannedMeal.self,
         ClientShoppingCheck.self,
+        // What a coach adds to a client's list by hand, and notes on the lines
+        // the plan makes -- Coach's own rows, keyed by client as plain values,
+        // named so neither can collide with a LiftCore entity. See
+        // ClientShoppingList.swift.
+        ClientShoppingItem.self, ClientShoppingNote.self,
         // What was actually sent, per client -- Coach's own row, like
         // ScheduledSession, so the Booked card can put the plan beside the
         // log after the templates behind it have moved on. See SentPlan.swift.

@@ -35,6 +35,13 @@ enum BackupCodec {
         /// keeps going, and a record of one send is not worth failing a file
         /// that also carries the roster.
         var sentPlans: LenientRows<BackupSentPlan>?
+        /// The lines a coach added to each client's shopping list, and the
+        /// notes on the lines the plan makes (BACKUP-FORMAT.md; every build's
+        /// spelling, `clientId` being Coach's). Both are omitted when empty, so
+        /// a coach who never wrote on a list writes the file they always did,
+        /// and a junk row is skipped rather than failing the file.
+        var shoppingItems: LenientRows<BackupShoppingItem>?
+        var shoppingNotes: LenientRows<BackupShoppingNote>?
     }
 
     /// An array whose unreadable elements are skipped rather than failing the
@@ -283,6 +290,105 @@ enum BackupCodec {
         }
     }
 
+    /// One added shopping line: `{id, text, note?, addedAt, clientId}`, with
+    /// `addedAt` in epoch milliseconds as the rest of BACKUP-FORMAT counts time.
+    ///
+    /// Read leniently, as the six builds agreed: the id is read whatever its
+    /// case and written lowercase; a row with no id or blank text does not
+    /// decode, so `LenientRows` skips it; a missing `addedAt` becomes the time
+    /// of the restore; `clientID` is read as well as `clientId`, as sent plans
+    /// are.
+    private struct BackupShoppingItem: Codable {
+        var id: UUID
+        var text: String
+        var note: String?
+        /// Epoch ms, or nil when the file did not say.
+        var addedAt: Int64?
+        var clientId: String?
+
+        private enum CodingKeys: String, CodingKey { case id, text, note, addedAt, clientId, clientID }
+
+        init(id: UUID, text: String, note: String?, addedAt: Int64?, clientId: String?) {
+            self.id = id
+            self.text = text
+            self.note = note
+            self.addedAt = addedAt
+            self.clientId = clientId
+        }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            id = try BackupCodec.rowID(c.decode(String.self, forKey: .id).lowercased())
+            text = try c.decode(String.self, forKey: .text).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty else {
+                throw DecodingError.dataCorruptedError(forKey: .text, in: c,
+                                                       debugDescription: "an added item with no text")
+            }
+            note = BackupCodec.nonBlank((try? c.decodeIfPresent(String.self, forKey: .note)) ?? nil)
+            if let ms = (try? c.decodeIfPresent(Int64.self, forKey: .addedAt)) ?? nil {
+                addedAt = ms
+            } else if let ms = (try? c.decodeIfPresent(Double.self, forKey: .addedAt)) ?? nil, ms.isFinite {
+                addedAt = Int64(ms.rounded())
+            } else {
+                addedAt = nil
+            }
+            clientId = BackupCodec.nonBlank(((try? c.decodeIfPresent(String.self, forKey: .clientId)) ?? nil)
+                ?? ((try? c.decodeIfPresent(String.self, forKey: .clientID)) ?? nil))
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var c = encoder.container(keyedBy: CodingKeys.self)
+            try c.encode(id.uuidString.lowercased(), forKey: .id)
+            try c.encode(text, forKey: .text)
+            try c.encodeIfPresent(note, forKey: .note)
+            try c.encodeIfPresent(addedAt, forKey: .addedAt)
+            try c.encodeIfPresent(clientId, forKey: .clientId)
+        }
+    }
+
+    /// A note on a derived line: `{key, text, clientId}`. A note has no id, so
+    /// it merges on `(key, clientId)`. Blank key or blank text is skipped.
+    private struct BackupShoppingNote: Codable {
+        var key: String
+        var text: String
+        var clientId: String?
+
+        private enum CodingKeys: String, CodingKey { case key, text, clientId, clientID }
+
+        init(key: String, text: String, clientId: String?) {
+            self.key = key
+            self.text = text
+            self.clientId = clientId
+        }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            // Stored exactly as the kit derived it: never normalised here.
+            key = try c.decode(String.self, forKey: .key)
+            text = try c.decode(String.self, forKey: .text).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard BackupCodec.nonBlank(key) != nil, !text.isEmpty else {
+                throw DecodingError.dataCorruptedError(forKey: .key, in: c,
+                                                       debugDescription: "a note with no key or no text")
+            }
+            clientId = BackupCodec.nonBlank(((try? c.decodeIfPresent(String.self, forKey: .clientId)) ?? nil)
+                ?? ((try? c.decodeIfPresent(String.self, forKey: .clientID)) ?? nil))
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var c = encoder.container(keyedBy: CodingKeys.self)
+            try c.encode(key, forKey: .key)
+            try c.encode(text, forKey: .text)
+            try c.encodeIfPresent(clientId, forKey: .clientId)
+        }
+    }
+
+    /// nil for nil, empty or whitespace; otherwise the trimmed text.
+    static func nonBlank(_ text: String?) -> String? {
+        guard let trimmed = text?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty
+        else { return nil }
+        return trimmed
+    }
+
     private struct BackupSession: Codable {
         var id: UUID
         var clientID: String
@@ -466,6 +572,17 @@ enum BackupCodec {
                 }
             }
 
+        let shoppingItems = try context.fetch(FetchDescriptor<ClientShoppingItem>())
+            .sorted { $0.addedAt == $1.addedAt ? $0.id.uuidString < $1.id.uuidString : $0.addedAt < $1.addedAt }
+            .map { item in
+                BackupShoppingItem(id: item.id, text: item.text, note: item.note,
+                                   addedAt: Int64((item.addedAt.timeIntervalSince1970 * 1000).rounded()),
+                                   clientId: item.clientID)
+            }
+        let shoppingNotes = try context.fetch(FetchDescriptor<ClientShoppingNote>())
+            .sorted { ($0.clientID, $0.itemKey) < ($1.clientID, $1.itemKey) }
+            .map { BackupShoppingNote(key: $0.itemKey, text: $0.text, clientId: $0.clientID) }
+
         let backup = Backup(v: 2, clients: clients.map { client in
             BackupClient(
                 id: client.id, name: client.name, displayUnit: client.displayUnit, platform: client.platform,
@@ -555,7 +672,9 @@ enum BackupCodec {
             BackupSession(id: session.id, clientID: session.clientID, dayKey: session.dayKey,
                           routineID: session.routineID)
         }, roadPicks: picks.isEmpty ? nil : picks,
-           sentPlans: sentPlans.isEmpty ? nil : LenientRows(sentPlans))
+           sentPlans: sentPlans.isEmpty ? nil : LenientRows(sentPlans),
+           shoppingItems: shoppingItems.isEmpty ? nil : LenientRows(shoppingItems),
+           shoppingNotes: shoppingNotes.isEmpty ? nil : LenientRows(shoppingNotes))
         return try JSONEncoder().encode(backup)
     }
 
@@ -768,6 +887,40 @@ enum BackupCodec {
             // cannot leave a client with more rows than sending would.
             for clientID in touched { SentPlans.prune(clientID: clientID, in: context) }
         }
+
+        // Shopping lists: the library half's rule. Items merge by id and notes
+        // on (key, client); where both sides hold one the device's copy wins,
+        // and an older file never deletes anything. A file written before
+        // added items has neither key and changes nothing here.
+        let onDevice = Set(backup.clients.map(\.id))
+        if let rows = backup.shoppingItems?.values, !rows.isEmpty {
+            var seen = Set(try context.fetch(FetchDescriptor<ClientShoppingItem>()).map(\.id))
+            let restoredAt = Date.now
+            for row in rows {
+                // A row for a client this file does not carry would be swept
+                // below, so it is never written.
+                guard let clientID = row.clientId, onDevice.contains(clientID),
+                      !seen.contains(row.id) else { continue }
+                seen.insert(row.id)
+                context.insert(ClientShoppingItem(
+                    id: row.id, clientID: clientID, text: row.text, note: row.note,
+                    addedAt: row.addedAt.map { Date(timeIntervalSince1970: Double($0) / 1000) } ?? restoredAt))
+            }
+        }
+        if let rows = backup.shoppingNotes?.values, !rows.isEmpty {
+            var seen = Set(try context.fetch(FetchDescriptor<ClientShoppingNote>())
+                .map { [$0.clientID, $0.itemKey] })
+            for row in rows {
+                guard let clientID = row.clientId, onDevice.contains(clientID),
+                      !seen.contains([clientID, row.key]) else { continue }
+                seen.insert([clientID, row.key])
+                context.insert(ClientShoppingNote(clientID: clientID, itemKey: row.key, text: row.text))
+            }
+        }
+        // The roster was replaced, so a list whose client is no longer on the
+        // device -- its items, notes and `added:` ticks -- goes, as a removal
+        // would take it. Run whether or not the file carried any lists.
+        try ClientShoppingList.sweep(keeping: onDevice, in: context)
 
         let existingSessions = Set(try context.fetch(FetchDescriptor<ScheduledSession>()).map(\.id))
         for row in backup.sessions ?? [] where !existingSessions.contains(row.id) {

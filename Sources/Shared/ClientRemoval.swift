@@ -44,12 +44,14 @@ struct RemovalOutcome: Equatable {
 /// `ClientFoodEntry` -- plus the rows that name the client as a plain value,
 /// which no cascade reaches: `ScheduledSession`s booked for them,
 /// `PlannedMeal`s owned by them through the `cookPlanOwners` map, their
-/// `ClientShoppingCheck` ticks, their `SentPlan` rows, and their `roadPicks`. Those carry the
+/// `ClientShoppingCheck` ticks, the items and notes on their shopping list
+/// (`ClientShoppingItem`, `ClientShoppingNote`), their `SentPlan` rows, and
+/// their `roadPicks`. Those carry the
 /// client's id and nothing else: with the client gone they show in no week,
 /// can never be sent or edited, and would still ride along in every backup.
 ///
-/// **Sent plans are not in the confirmation sentence either**, and for the
-/// same reason road picks are not: that sentence is Coach Android's, word for
+/// **Sent plans and shopping-list items are not in the confirmation sentence
+/// either**, and for the same reason road picks are not: that sentence is Coach Android's, word for
 /// word, and it was written before either existed. It gains a clause in all
 /// three builds at once or in none. Coach web made the same call again here.
 ///
@@ -97,7 +99,13 @@ enum ClientRemoval {
         let ownedMeals = meals(ownedBy: clientID, in: context, defaults: defaults)
         for meal in ownedMeals { context.delete(meal) }
         for session in sessions(for: clientID, in: context) { context.delete(session) }
+        // Every tick, a derived line's and an added line's (`added:<id>`) alike.
         for check in checks(for: clientID, in: context) { context.delete(check) }
+        // The lines the coach added to their list and the notes on it: rows
+        // keyed by this client and nothing else, so they go inside the one
+        // save and roll back with it. Not in the sentence below, for the
+        // reason sent plans and road picks are not.
+        ClientShoppingList.removeAll(clientID: clientID, in: context)
         // The record of what was sent to this client goes with them, for the
         // reason the sessions and the ticks do: a `SentPlan` is a payload
         // addressed to one person, readable on no screen once they are gone,
