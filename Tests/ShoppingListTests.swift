@@ -146,7 +146,7 @@ final class ShoppingListTests: XCTestCase {
         }
         try ctx.save()
 
-        ClientShoppingCheck.clear(clientID: "ana", in: try checks(ctx), context: ctx)
+        ClientShoppingList.clearTicks(clientID: "ana", in: ctx)
         try ctx.save()
 
         XCTAssertTrue(ClientShoppingCheck.checks(for: "ana", in: try checks(ctx)).isEmpty)

@@ -158,6 +158,28 @@ final class ClientRemovalTests: XCTestCase {
         XCTAssertEqual(try ids(Routine.self, in: f.context, \.name), ["Lower A"])
     }
 
+    func testRemovingClientRemovesOnlyTheirItemsAndNotes() throws {
+        let f = try fixture("ClientRemovalTests.shopping")
+        defer { f.defaults.removePersistentDomain(forName: "ClientRemovalTests.shopping") }
+        let before = try XCTUnwrap(ClientRemoval.impact(clientID: "jordan", in: f.context, defaults: f.defaults))
+        for client in ["jordan", "sam"] {
+            let item = try XCTUnwrap(ClientShoppingList.add("Candles for \(client)", clientID: client,
+                                                            in: f.context))
+            f.context.insert(ClientShoppingCheck(clientID: client, itemKey: ClientShoppingList.tickKey(item.id)))
+            f.context.insert(ClientShoppingNote(clientID: client, itemKey: "lean beef mince", text: "5% fat"))
+        }
+        try f.context.save()
+        XCTAssertEqual(ClientRemoval.impact(clientID: "jordan", in: f.context, defaults: f.defaults), before,
+                       "the confirmation is Coach Android's sentence; a list does not change its counts")
+
+        _ = ClientRemoval.remove(clientID: "jordan", in: f.context, defaults: f.defaults)
+
+        XCTAssertEqual(try ids(ClientShoppingItem.self, in: f.context, \.text), ["Candles for sam"])
+        XCTAssertEqual(try ids(ClientShoppingNote.self, in: f.context, \.clientID), ["sam"])
+        XCTAssertEqual(try ids(ClientShoppingCheck.self, in: f.context, \.clientID), ["sam", "sam"],
+                       "Sam's derived tick and Sam's added-line tick; none of Jordan's")
+    }
+
     func testRemoveSweepsTheRemovedClientsEntriesOutOfTheOwnersMap() throws {
         let f = try fixture("ClientRemovalTests.owners")
         defer { f.defaults.removePersistentDomain(forName: "ClientRemovalTests.owners") }

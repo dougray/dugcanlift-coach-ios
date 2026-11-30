@@ -21,7 +21,9 @@ final class ClientShoppingCheck {
     var clientID: String = ""
     /// `ShoppingListLine.key`, exactly as `LiftCore.ShoppingList.build`
     /// derived it. Never normalised again here: the package owns that rule,
-    /// and a second copy of it could only drift.
+    /// and a second copy of it could only drift. A line the coach added is
+    /// ticked under `added:<lowercase id>` instead (`ClientShoppingList
+    /// .tickKey`), so it never ticks a derived line of the same name.
     var itemKey: String = ""
     var checkedAt: Date = Date.now
 
@@ -38,7 +40,13 @@ extension ClientShoppingCheck {
     /// Whether `line` is ticked for this client.
     static func isChecked(_ line: ShoppingListLine, clientID: String,
                           in checks: [ClientShoppingCheck]) -> Bool {
-        checks.contains { $0.clientID == clientID && $0.itemKey == line.key }
+        isChecked(key: line.key, clientID: clientID, in: checks)
+    }
+
+    /// Whether the line ticked under `key` -- a derived line's key, or an added
+    /// line's `added:<id>` -- is ticked for this client.
+    static func isChecked(key: String, clientID: String, in checks: [ClientShoppingCheck]) -> Bool {
+        checks.contains { $0.clientID == clientID && $0.itemKey == key }
     }
 
     /// This client's ticks, and nobody else's.
@@ -49,16 +57,20 @@ extension ClientShoppingCheck {
     /// Ticks or unticks `line` for one client.
     static func toggle(_ line: ShoppingListLine, clientID: String,
                        in checks: [ClientShoppingCheck], context: ModelContext) {
-        let mine = checks.filter { $0.clientID == clientID && $0.itemKey == line.key }
+        toggle(key: line.key, clientID: clientID, in: checks, context: context)
+    }
+
+    /// Ticks or unticks the line stored under `key` for one client.
+    static func toggle(key: String, clientID: String,
+                       in checks: [ClientShoppingCheck], context: ModelContext) {
+        let mine = checks.filter { $0.clientID == clientID && $0.itemKey == key }
         if mine.isEmpty {
-            context.insert(ClientShoppingCheck(clientID: clientID, itemKey: line.key))
+            context.insert(ClientShoppingCheck(clientID: clientID, itemKey: key))
         } else {
             for check in mine { context.delete(check) }
         }
     }
 
-    /// "Clear ticks" for one client. Other clients' baskets are untouched.
-    static func clear(clientID: String, in checks: [ClientShoppingCheck], context: ModelContext) {
-        for check in checks where check.clientID == clientID { context.delete(check) }
-    }
+    // "Clear ticks" is `ClientShoppingList.clearTicks`: it also deletes the
+    // ticked lines a coach added, which this model knows nothing about.
 }

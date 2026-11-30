@@ -47,6 +47,18 @@ struct CookView: View {
     /// The recipe list's search field. A filter for the moment, never stored,
     /// and cleared whenever the section changes.
     @State private var recipeQuery = ""
+    /// The recipe whose "Add ingredients to the list" sheet is open.
+    @State private var addingToList: Recipe?
+    /// "Added 6 items to the list", under the card it came from, for a few
+    /// seconds. Said on the card rather than in an alert, so nothing is
+    /// presented over a recipe review waiting to open (`RecipeReviewQueue`).
+    @State private var addedNotice: AddedNotice?
+
+    private struct AddedNotice: Equatable {
+        let recipeID: UUID
+        let message: String
+        let stamp = UUID()
+    }
 
     /// The PWA's five Cook chips, in its order. Road follows the week, as it
     /// does there, and Dough, a calculator that saves into Recipes, is last.
@@ -95,6 +107,11 @@ struct CookView: View {
             .sheet(isPresented: $pasting) { RecipePasteImportView().liftAppearance() }
             .sheet(isPresented: $showingFromSafari) { FromSafariView().liftAppearance() }
             .sheet(isPresented: $showingBookmarklet) { BrowserBookmarkletView().liftAppearance() }
+            .sheet(item: $addingToList) { recipe in
+                AddIngredientsView(recipe: recipe, clients: clients, clientID: $planClientID) { count in
+                    announceAdded(count, from: recipe)
+                }
+            }
             .alert(confirmingDelete.map { "Delete \($0.name)?" } ?? "",
                    isPresented: Binding(get: { confirmingDelete != nil },
                                         set: { if !$0 { confirmingDelete = nil } }),
@@ -197,6 +214,7 @@ struct CookView: View {
                                 Button("Delete", role: .destructive) { confirmingDelete = recipe }
                             }
                             .tint(Theme.accentText)
+                            addToListRow(recipe)
                         }
                         .fillsGridCell()
                     }
@@ -204,6 +222,38 @@ struct CookView: View {
             }
 
             if columns == 1 { libraryActions(wide: false) }
+        }
+    }
+
+    /// "Add ingredients to the list", for the Cook client. A list is one
+    /// client's, so with no clients at all there is nowhere for the lines to go
+    /// and the action says so rather than opening.
+    @ViewBuilder
+    private func addToListRow(_ recipe: Recipe) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Button(ClientShoppingList.addIngredientsTitle) { addingToList = recipe }
+                .tint(Theme.accentText)
+                .disabled(clients.isEmpty)
+            if clients.isEmpty {
+                Text(ClientShoppingList.noClientsLine)
+                    .font(.caption)
+                    .foregroundStyle(Theme.textSecondary)
+            } else if let notice = addedNotice, notice.recipeID == recipe.id {
+                Text(notice.message)
+                    .font(.caption)
+                    .foregroundStyle(Theme.textSecondary)
+                    .transition(.opacity)
+            }
+        }
+    }
+
+    private func announceAdded(_ count: Int, from recipe: Recipe) {
+        let notice = AddedNotice(recipeID: recipe.id, message: ClientShoppingList.addedMessage(count))
+        withAnimation { addedNotice = notice }
+        UIAccessibility.post(notification: .announcement, argument: notice.message)
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(6))
+            if addedNotice == notice { withAnimation { addedNotice = nil } }
         }
     }
 

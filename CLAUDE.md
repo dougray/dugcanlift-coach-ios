@@ -432,7 +432,7 @@ tick for one client a tick for all of them. Coach stores `ClientShoppingCheck`
 instead — its own `@Model`, `clientID` plus `itemKey` — and `ShoppingListCheck`
 is not in Coach's schema. The name is chosen so it cannot collide with a
 `LiftCore` entity (see "`ClientFoodEntry`, and why it is not `FoodEntry`").
-"Clear ticks" clears the selected client's only.
+"Clear ticks" clears the selected client's only (`ClientShoppingList.clearTicks`).
 
 `itemKey` is `ShoppingListLine.key`, stored exactly as `ShoppingList.build`
 derived it. The normalisation (lowercase, trimmed) lives inline in that package
@@ -445,6 +445,45 @@ with clients, meals and two ticks opened under the new schema with everything
 but the ticks intact. Ticks are one week's shop, so losing them was accepted
 over a migration. The schema list itself is `CoachSchema.models`, which
 `CoachApp` and the tests both read, so the two cannot drift.
+
+**The list can be written on** (LIFT superproject,
+`plans/2026-11-29-dough-and-shopping-list.md` Phase B; the words are its
+"Shared details", identical in all six Cook builds). A coach adds lines ("Add an
+item"), notes on any line ("Note"), and a recipe's ingredients from its card
+("Add ingredients to the list", a servings stepper by 0.5 starting at the
+recipe's own). Storage is Coach's own `ClientShoppingItem` (`id`, `text`, `note`,
+`addedAt`) and `ClientShoppingNote` (`itemKey`, `text`), each with a `clientID`
+plain value and named, like `ClientShoppingCheck`, so neither can collide with a
+`LiftCore` entity -- LIFT iPhone has an `AddedShoppingItem` of its own that a kit
+release could one day share. The rules are `ClientShoppingList`, a value-type
+enum with no view in it, pinned by `ShoppingAdditionsTests`:
+
+- Derived and added lines are one list sorted by lowercased name; for one name
+  the plan's line comes first, then added lines by `addedAt`.
+- An added line's tick is `added:<lowercase id>` in `ClientShoppingCheck`, so it
+  never ticks a derived line of the same name. A derived line's note is keyed by
+  `ShoppingListLine.key` like its tick: shown while the plan makes the line, kept
+  and not shown while it does not. An empty note removes it.
+- Add ingredients is `ShoppingList.build(recipe:servings:)` and
+  `addedItemText`, the plan list's own aggregate, so the two cannot disagree.
+  Lines go to `planClientID` (the sheet's picker sets it); with no clients the
+  action is disabled and says "Add a client first." Twice is twice: added lines
+  never merge.
+- **Clear ticks unticks every line and deletes the ticked added ones**, with
+  the footnote "Ticked items you added are removed." Derived lines are only
+  unticked, because the plan makes them.
+- Remove is a swipe (`SwipeToRemove`, drawn by hand because `.swipeActions` only
+  exists in a `List` and this page is an `AdaptiveGrid`), a context menu and an
+  accessibility action, all three removing the line and its tick.
+- Share and Print are the kit's `ShoppingListText`, ungrouped until ReciMe's
+  aisles land, through `ShareLink` and `TextPrinting`. Notes are in that text and
+  never in the plan link (`testPlanLinkByteIdenticalWithNotesAndItems`).
+- Cook → Shopping has its own client and week card (`PlanClientCard`), since a
+  list now holds things only one client's list should.
+
+Coach gets no Scan: it holds no camera permission, and a coach builds a list
+from the plan. `Tests/Fixtures/shopping-text-cases.json` and its `.sha256` are
+the kit's bytes; copy both over together and never regenerate them from Swift.
 
 **`LiftReference.FoodRecord` has no public initializer.** Its stored
 properties are `public`, but Swift's synthesized memberwise init is
@@ -723,6 +762,18 @@ pin it. The library follows the web app's rule instead — "an older backup must
 never delete newer work sitting on this device" — and a v1 file, which has no
 library at all, must leave the phone's library alone rather than emptying it.
 
+**Shopping lists follow the library's rule, not the roster's.**
+`shoppingItems` (`{id, text, note?, addedAt, clientId}`, `addedAt` in epoch ms,
+ids written lowercase and read in any case) and `shoppingNotes` (`{key, text,
+clientId}`) sit at the top level, each omitted when empty. Items merge by id and
+notes on `(key, clientId)`, the device's copy winning where both have one, and
+an older file never deletes either. Junk rows (no id, blank text, blank key) are
+skipped, never fatal; a missing `addedAt` is the time of the restore. Because
+the roster is replaced, a restore ends by sweeping the items, notes and
+`added:` ticks of every client the file did not bring
+(`ClientShoppingList.sweep`), as a removal would. A file written before lists
+restores unchanged. `WebLibraryImporter` does not read them yet.
+
 `WebLibraryImporter` reads the **web Coach** backup, which is a different file:
 the two apps store a client's days differently, so only the library halves line
 up. Ingredient lines are **reparsed** on the way in rather than field-mapped —
@@ -857,11 +908,12 @@ for case.
 
 **What goes:** the `Client` and, by SwiftData's cascade rules, its `Goal`, its
 `TrainingDay`s and through those every `ExerciseSet` and `ClientFoodEntry` —
-plus the four kinds of row that name a client as a plain value, which no
+plus the six kinds of row that name a client as a plain value, which no
 cascade reaches: `ScheduledSession`s booked for them, `PlannedMeal`s owned by
 them through the `cookPlanOwners` map (swept through `MealOwners`, and only
-after the store commits), their `ClientShoppingCheck` ticks, and their
-`SentPlan` rows -- a payload addressed to one person, readable on no screen
+after the store commits), their `ClientShoppingCheck` ticks (derived and
+`added:` alike), the `ClientShoppingItem`s and `ClientShoppingNote`s on their
+shopping list, and their `SentPlan` rows -- a payload addressed to one person, readable on no screen
 once they are gone, and otherwise riding in every backup; a row in this store
 rather than a `UserDefaults` side-car, so it goes inside the one save and rolls
 back with everything else. **Recipes and
@@ -872,8 +924,8 @@ JSON library files can be unreadable one at a time and one SwiftData store
 cannot.
 
 **The confirmation is Coach Android's sentence, word for word**, counts and
-all -- sent plans and road picks are both outside it, for the same reason: it
-was written before either existed, so it gains a clause in all three Coach
+all -- sent plans, road picks and shopping-list items and notes are all outside
+it, for the same reason: it was written before any of them existed, so it gains a clause in all three Coach
 builds at once or in none. Including its two rules about zero: the logged-day
 count is always said, even when it is none; a planned-meal or booked-session count is left out
 entirely when it is zero. Coach web asks a shorter question and deletes less
