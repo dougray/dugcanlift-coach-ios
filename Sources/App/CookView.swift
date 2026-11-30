@@ -40,29 +40,29 @@ struct CookView: View {
     @SceneStorage("planClientID") private var planClientID: String = ""
     @State private var planWeekStart: String = DayKey.today
     @State private var planShareLink: String = ""
+    /// Owned here for the reason the plan's client is: a section switch tears
+    /// `DoughView` down, and a coach checking the recipes and coming back
+    /// should find the dough they were working out. In memory only.
+    @State private var dough = DoughForm()
+    /// The recipe list's search field. A filter for the moment, never stored,
+    /// and cleared whenever the section changes.
+    @State private var recipeQuery = ""
 
-    /// The PWA's four Cook chips, in its order. Road is last, as it is
-    /// there: it is the one section that is not about this week.
+    /// The PWA's five Cook chips, in its order. Road follows the week, as it
+    /// does there, and Dough, a calculator that saves into Recipes, is last.
     private enum Section: String, CaseIterable, Identifiable {
         case recipes = "Recipes"
         case plan = "Plan"
         case shopping = "Shopping"
         case road = "Road"
+        case dough = "Dough"
         var id: String { rawValue }
     }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                Picker("Section", selection: $section) {
-                    ForEach(Section.allCases) { Text($0.rawValue).tag($0) }
-                }
-                .pickerStyle(.segmented)
-                // Capped so the segments do not spread across an iPad;
-                // narrower than any iPhone, so no change there.
-                .frame(maxWidth: AdaptiveLayout.readableWidth)
-                .padding()
-                .tint(Theme.accentText)
+                sectionPicker
 
                 switch section {
                 case .recipes: library
@@ -70,8 +70,16 @@ struct CookView: View {
                                          shareLink: $planShareLink)
                 case .shopping: ShoppingView(clientID: $planClientID, weekStart: $planWeekStart)
                 case .road: RoadPicksView(clientID: $planClientID)
+                case .dough: DoughView(form: $dough) { saved in
+                    // An ordinary recipe now: show it where recipes live and
+                    // open it, so the coach can cost the flour.
+                    section = .recipes
+                    editingIsNew = false
+                    editing = saved
+                }
                 }
             }
+            .onChange(of: section) { recipeQuery = "" }
             .coachScreen()
             .background(Theme.background)
             // The tab row above already names this screen, and the browser build
@@ -102,9 +110,48 @@ struct CookView: View {
         }
     }
 
+    /// Five segments, as long as all five labels fit whole in the width there
+    /// is; otherwise -- a narrow window, or a large text size -- a row of chips
+    /// that scrolls sideways. `ViewThatFits` measures the segmented control at
+    /// its ideal width, every label untruncated, so the switch follows the
+    /// space and the text size rather than a device or a guessed number.
+    private var sectionPicker: some View {
+        ViewThatFits(in: .horizontal) {
+            Picker("Section", selection: $section) {
+                ForEach(Section.allCases) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+
+            ScrollViewReader { reader in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(Section.allCases) { item in
+                            LiftChip(label: item.rawValue, isSelected: section == item) { section = item }
+                                .id(item)
+                        }
+                    }
+                }
+                // The picked chip stays in view: Dough is off the edge of a
+                // phone, and the row is rebuilt when the section changes.
+                .onAppear { reader.scrollTo(section, anchor: .center) }
+                .onChange(of: section) { _, now in
+                    withAnimation { reader.scrollTo(now, anchor: .center) }
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Section")
+        }
+        // Capped so the segments do not spread across an iPad;
+        // narrower than any iPhone, so no change there.
+        .frame(maxWidth: AdaptiveLayout.readableWidth)
+        .padding()
+        .tint(Theme.accentText)
+    }
+
     private var library: some View {
         AdaptiveScrollPage { width in
             let columns = AdaptiveLayout.columns(for: width, minColumnWidth: 280, maxColumns: 4)
+            let shown = RecipeSearch.filter(recipes, query: recipeQuery)
             if recipes.isEmpty {
                 LiftCard(title: "Recipes") {
                     Text("No recipes yet. Write the ones you actually give clients — "
@@ -120,7 +167,13 @@ struct CookView: View {
             if columns > 1 { libraryActions(wide: true) }
 
             if !recipes.isEmpty {
-                AdaptiveGrid(recipes, columns: columns) { recipe in
+                searchField
+                if shown.isEmpty {
+                    Text("No recipe matches \"\(recipeQuery.trimmingCharacters(in: .whitespaces))\".")
+                        .font(.caption)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                AdaptiveGrid(shown, columns: columns) { recipe in
                     LiftCard(title: recipe.name) {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(CookFormat.servingsLabel(recipe.servings))
@@ -130,12 +183,20 @@ struct CookView: View {
                                 .font(.caption)
                                 .foregroundStyle(Theme.textSecondary)
                             Spacer(minLength: 0)
-                            HStack {
+                            HStack(spacing: 20) {
                                 Button("Edit") { editingIsNew = false; editing = recipe }
-                                    .tint(Theme.accentText)
-                                Spacer()
+                                // The recipe as plain text, for the share sheet
+                                // or paper. Neither is a send; neither records.
+                                ShareLink(item: RecipeText.text(for: recipe)) { Text("Share") }
+                                    .accessibilityLabel("Share \(recipe.name)")
+                                Button("Print") {
+                                    TextPrinting.present(title: recipe.name, text: RecipeText.text(for: recipe))
+                                }
+                                .accessibilityLabel("Print \(recipe.name)")
+                                Spacer(minLength: 0)
                                 Button("Delete", role: .destructive) { confirmingDelete = recipe }
                             }
+                            .tint(Theme.accentText)
                         }
                         .fillsGridCell()
                     }
@@ -144,6 +205,34 @@ struct CookView: View {
 
             if columns == 1 { libraryActions(wide: false) }
         }
+    }
+
+    /// Title or any ingredient as written, case-insensitive (`RecipeSearch`).
+    private var searchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(Theme.textSecondary)
+                .accessibilityHidden(true)
+            TextField("Search recipes", text: $recipeQuery)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+            if !recipeQuery.isEmpty {
+                Button {
+                    recipeQuery = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                .accessibilityLabel("Clear search")
+            }
+        }
+        .padding(.horizontal, 12)
+        // As tall as the clear button's 44 pt target, so the field does not
+        // grow when the first letter brings that button in.
+        .frame(minHeight: 44)
+        .liftCardBackground()
+        .frame(maxWidth: AdaptiveLayout.readableWidth)
     }
 
     /// On a phone, New and Import share a line with Send beneath, as they

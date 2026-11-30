@@ -339,7 +339,7 @@ give the same answer for the same line. Do not add a local copy.
 **The count sentinel is `"\u{0000}count"`.** An ingredient with no unit ("2
 eggs") still needs a grouping key, so two eggs are never added to two cups of
 anything — but it is not a unit and must never reach a screen.
-`CookFormat.amountsLabel` drops it.
+`CookFormat.amountsLabel` and the kit's `ShoppingAmountFormat.label` drop it.
 
 **Only weights get costed.** `g`, `kg`, `mg`, `oz`, `lb`, `lbs`. Pricing "2 tbsp
 olive oil" means inventing a density, and a confident wrong calorie count is
@@ -455,7 +455,8 @@ release; don't work around the gap with `@testable import` tricks that would
 stop working the day the package adds one.
 
 Cook has a fourth section, **Road** -- see "Road picks" below. It reads
-bundled data and sends nothing of its own.
+bundled data and sends nothing of its own. A fifth, **Dough**, follows it --
+see "Dough, search, Share and Print" below.
 
 **Coach makes no network calls except a map download the coach starts.**
 Nothing in the app or its share extension requests anything from any server
@@ -577,6 +578,28 @@ leaves the macros nil rather than zero — the same "blank stays blank" rule
 view in it for the reason `MacroFields` does: a rule in a view's `@State`
 cannot be tested, and this one decides whether a number reaches a client's day
 total. `LinkImportMacrosTests` pins all four branches.
+
+**Dough, search, Share and Print.** All six Cook builds share these, so the
+rules live in LiftKit (1.19.0) and Coach adds screens: `DoughFormula` and
+`DoughStyles` (maths, style table, every word printed), `RecipeText` (a recipe
+as plain text) and `ShoppingAmountFormat` (the one shopping amount formatter,
+so the list reads "416.67 g" where `%g` gave "416.667 g"). Dough's input rules
+are `DoughForm`, a value type for `MacroFields`' reason: a style resets pieces,
+weight, diameter and percentages and keeps yeast type and fermentation; a yeast
+type or fermentation keeps edited water, salt, oil and sugar and resets yeast to
+the style's, converted; "Use the style's percentages" clears every edit; a blank,
+junk or negative percentage is 0; typing a weight unpicks the diameter. Grams
+are canonical and `recipeWeightUnit` changes only what is shown, read through
+`DoughUnit(ServingUnit)` -- Coach stores "grams"/"ounces", never the kit's
+"g"/"oz". The section is in memory only. `DoughSave` writes an ordinary recipe
+through `IngredientParser` and opens its editor; macros stay nil. The
+section picker falls back to a scrolling chip row when five segments do not fit
+whole (`ViewThatFits`). `RecipeSearch` is a case-insensitive substring of title
+or ingredient text, cleared on a section change. Share and Print are on every
+recipe card and on Dough, never a send: `ShareLink` with the kit's text, and
+`TextPrinting` (`UISimpleTextPrintFormatter`, no PDF code). `dough-cases.json`
+and `.sha256` in `Tests/Fixtures/` are the kit's, pinned by
+`DoughFixtureTests`; copy both together, never regenerate.
 
 ## Road picks
 
