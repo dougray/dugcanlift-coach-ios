@@ -22,8 +22,15 @@ enum WebLibraryImporter {
         /// client, so a coach who plans in the browser and reads on the phone
         /// carries it across. Nothing else here is about a client.
         var sentPlans = 0
+        /// Lines the coach added to a client's shopping list in the browser,
+        /// and notes on the lines the plan makes (BACKUP-FORMAT.md, "The Coach
+        /// backup's shopping list").
+        var shoppingItems = 0
+        var shoppingNotes = 0
 
-        var isEmpty: Bool { recipes + meals + routines + sessions + sentPlans == 0 }
+        var isEmpty: Bool {
+            recipes + meals + routines + sessions + sentPlans + shoppingItems + shoppingNotes == 0
+        }
     }
 
     enum ImportError: Error { case notACoachBackup }
@@ -177,6 +184,21 @@ enum WebLibraryImporter {
         }
         for clientID in touchedClients { SentPlans.prune(clientID: clientID, in: context) }
 
+        // Shopping lists: `BackupCodec`'s rule exactly, through the same
+        // function -- merged by id and on (key, client), the device's copy
+        // winning, never deleted by an older file -- and then the same sweep.
+        // This file's roster is not imported, so "on the device" is the
+        // clients this device already has: a list for a client the coach has
+        // not added here is skipped, as a restore skips one the file's roster
+        // lacks.
+        let onDevice = Set(try context.fetch(FetchDescriptor<Client>()).map(\.id))
+        let shopping = try BackupCodec.mergeShopping(
+            items: file.shoppingItems?.values ?? [], notes: file.shoppingNotes?.values ?? [],
+            onDevice: onDevice, in: context)
+        summary.shoppingItems = shopping.items
+        summary.shoppingNotes = shopping.notes
+        try ClientShoppingList.sweep(keeping: onDevice, in: context)
+
         if ownersChanged { MealOwners.save(owners, to: defaults) }
 
         try context.save()
@@ -219,6 +241,11 @@ enum WebLibraryImporter {
         /// BACKUP-FORMAT.md, "The Coach backup's sent plans". Absent in a file
         /// written before them, which changes nothing.
         let sentPlans: [WebSentPlan]?
+        /// BACKUP-FORMAT.md, "The Coach backup's shopping list": top-level,
+        /// with `clientId` on every row. Read by `BackupCodec`'s own row
+        /// types, so a junk row is skipped the same way, never a failed file.
+        let shoppingItems: BackupCodec.LenientRows<BackupCodec.BackupShoppingItem>?
+        let shoppingNotes: BackupCodec.LenientRows<BackupCodec.BackupShoppingNote>?
     }
 
     /// One send as the browser wrote it. The payload is kept as the object it
