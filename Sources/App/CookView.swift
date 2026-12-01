@@ -17,6 +17,7 @@ struct CookView: View {
     @State private var showingBookmarklet = false
     @State private var browsingCatalogue = false
     @State private var pasting = false
+    @State private var pastingFromPhotos = false
     @State private var section: Section = .recipes
     /// The recipe whose Delete was tapped, waiting on the alert. Delete used
     /// to be instant, and it also empties every week the recipe was planned
@@ -125,6 +126,9 @@ struct CookView: View {
             }
             .sheet(isPresented: $browsingCatalogue) { RecipeCatalogView().liftAppearance() }
             .sheet(isPresented: $pasting) { RecipePasteImportView().liftAppearance() }
+            .sheet(isPresented: $pastingFromPhotos) {
+                RecipePasteImportView(startWithPhotos: true).liftAppearance()
+            }
             .sheet(isPresented: $showingFromSafari) { FromSafariView().liftAppearance() }
             .sheet(isPresented: $showingBookmarklet) { BrowserBookmarkletView().liftAppearance() }
             .sheet(item: $addingToList) { recipe in
@@ -388,6 +392,8 @@ struct CookView: View {
             // hands over what Safari's share sheet does.
             Button("Send recipes from your browser") { showingBookmarklet = true }
             Button("Paste a recipe") { pasting = true }
+            // Read on the device by Vision, into the same caption editor.
+            Button(PhotoImport.title) { pastingFromPhotos = true }
         }
         .tint(Theme.accentText)
     }
