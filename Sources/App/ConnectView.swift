@@ -224,11 +224,20 @@ struct ConnectView: View {
                      ? " Plus \(summary.sentPlans) plan\(summary.sentPlans == 1 ? "" : "s") "
                        + "you sent from the browser."
                      : "")
+                  // The same rule: said only when the file carried any.
+                  + shoppingSentence(items: summary.shoppingItems, notes: summary.shoppingNotes)
             errorMessage = nil
         } catch {
             errorMessage = "That doesn't look like a LIFT Coach backup."
             importNote = nil
         }
+    }
+
+    private func shoppingSentence(items: Int, notes: Int) -> String {
+        var parts: [String] = []
+        if items > 0 { parts.append("\(items) shopping-list item\(items == 1 ? "" : "s")") }
+        if notes > 0 { parts.append("\(notes) shopping-list note\(notes == 1 ? "" : "s")") }
+        return parts.isEmpty ? "" : " Plus " + parts.joined(separator: " and ") + "."
     }
 }
 

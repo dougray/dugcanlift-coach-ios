@@ -298,7 +298,7 @@ enum BackupCodec {
     /// decode, so `LenientRows` skips it; a missing `addedAt` becomes the time
     /// of the restore; `clientID` is read as well as `clientId`, as sent plans
     /// are.
-    private struct BackupShoppingItem: Codable {
+    struct BackupShoppingItem: Codable {
         var id: UUID
         var text: String
         var note: String?
@@ -348,7 +348,7 @@ enum BackupCodec {
 
     /// A note on a derived line: `{key, text, clientId}`. A note has no id, so
     /// it merges on `(key, clientId)`. Blank key or blank text is skipped.
-    private struct BackupShoppingNote: Codable {
+    struct BackupShoppingNote: Codable {
         var key: String
         var text: String
         var clientId: String?
@@ -888,38 +888,14 @@ enum BackupCodec {
             for clientID in touched { SentPlans.prune(clientID: clientID, in: context) }
         }
 
-        // Shopping lists: the library half's rule. Items merge by id and notes
-        // on (key, client); where both sides hold one the device's copy wins,
-        // and an older file never deletes anything. A file written before
-        // added items has neither key and changes nothing here.
+        // Shopping lists: the library half's rule (`mergeShopping`), then the
+        // sweep. The roster was replaced, so a list whose client is no longer
+        // on the device -- its items, notes and `added:` ticks -- goes, as a
+        // removal would take it. Run whether or not the file carried any lists.
         let onDevice = Set(backup.clients.map(\.id))
-        if let rows = backup.shoppingItems?.values, !rows.isEmpty {
-            var seen = Set(try context.fetch(FetchDescriptor<ClientShoppingItem>()).map(\.id))
-            let restoredAt = Date.now
-            for row in rows {
-                // A row for a client this file does not carry would be swept
-                // below, so it is never written.
-                guard let clientID = row.clientId, onDevice.contains(clientID),
-                      !seen.contains(row.id) else { continue }
-                seen.insert(row.id)
-                context.insert(ClientShoppingItem(
-                    id: row.id, clientID: clientID, text: row.text, note: row.note,
-                    addedAt: row.addedAt.map { Date(timeIntervalSince1970: Double($0) / 1000) } ?? restoredAt))
-            }
-        }
-        if let rows = backup.shoppingNotes?.values, !rows.isEmpty {
-            var seen = Set(try context.fetch(FetchDescriptor<ClientShoppingNote>())
-                .map { [$0.clientID, $0.itemKey] })
-            for row in rows {
-                guard let clientID = row.clientId, onDevice.contains(clientID),
-                      !seen.contains([clientID, row.key]) else { continue }
-                seen.insert([clientID, row.key])
-                context.insert(ClientShoppingNote(clientID: clientID, itemKey: row.key, text: row.text))
-            }
-        }
-        // The roster was replaced, so a list whose client is no longer on the
-        // device -- its items, notes and `added:` ticks -- goes, as a removal
-        // would take it. Run whether or not the file carried any lists.
+        try mergeShopping(items: backup.shoppingItems?.values ?? [],
+                          notes: backup.shoppingNotes?.values ?? [],
+                          onDevice: onDevice, in: context)
         try ClientShoppingList.sweep(keeping: onDevice, in: context)
 
         let existingSessions = Set(try context.fetch(FetchDescriptor<ScheduledSession>()).map(\.id))
@@ -930,5 +906,47 @@ enum BackupCodec {
         }
 
         try context.save()
+    }
+}
+
+extension BackupCodec {
+    /// Merges a file's shopping lists into the store, the library half's
+    /// rule (BACKUP-FORMAT.md, "The Coach backup's shopping list"): items by
+    /// id, compared case-insensitively, and notes on `(key, clientId)`; where
+    /// both sides hold one the device's copy wins, and an older file never
+    /// deletes anything. A row for a client not in `onDevice` would be swept
+    /// straight after, so it is never written. A file written before added
+    /// items has neither key and changes nothing. Shared by `restore` and
+    /// `WebLibraryImporter`, which read the same two keys.
+    @discardableResult
+    static func mergeShopping(items: [BackupShoppingItem], notes: [BackupShoppingNote],
+                              onDevice: Set<String>, in context: ModelContext,
+                              restoredAt: Date = .now) throws -> (items: Int, notes: Int) {
+        var added = (items: 0, notes: 0)
+        if !items.isEmpty {
+            // UUIDs compare case-insensitively: the file's id was parsed.
+            var seen = Set(try context.fetch(FetchDescriptor<ClientShoppingItem>()).map(\.id))
+            for row in items {
+                guard let clientID = row.clientId, onDevice.contains(clientID),
+                      !seen.contains(row.id) else { continue }
+                seen.insert(row.id)
+                context.insert(ClientShoppingItem(
+                    id: row.id, clientID: clientID, text: row.text, note: row.note,
+                    addedAt: row.addedAt.map { Date(timeIntervalSince1970: Double($0) / 1000) } ?? restoredAt))
+                added.items += 1
+            }
+        }
+        if !notes.isEmpty {
+            var seen = Set(try context.fetch(FetchDescriptor<ClientShoppingNote>())
+                .map { [$0.clientID, $0.itemKey] })
+            for row in notes {
+                guard let clientID = row.clientId, onDevice.contains(clientID),
+                      !seen.contains([clientID, row.key]) else { continue }
+                seen.insert([clientID, row.key])
+                context.insert(ClientShoppingNote(clientID: clientID, itemKey: row.key, text: row.text))
+                added.notes += 1
+            }
+        }
+        return added
     }
 }

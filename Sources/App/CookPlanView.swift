@@ -42,6 +42,10 @@ struct CookPlanView: View {
         let mapping = owners
         let mineMeals = mine(mapping: mapping)
         let used = usedRecipes(mine: mineMeals)
+        // Day totals read the recipes' current figures and this client's own
+        // goal (`PlanDayFigures`), looked up once per render, not per day.
+        let recipesByID = PlanDayFigures.byID(recipes)
+        let goal = PlanDayFigures.goal(clientID: clientID, in: clients)
 
         return AdaptiveScrollPage { width in
             let weekGrid = AdaptiveLayout.showsWeekGrid(width: width)
@@ -64,6 +68,8 @@ struct CookPlanView: View {
                     LiftCard {
                         VStack(alignment: .leading, spacing: 10) {
                             DayColumnHeading(dayKey: day)
+                            dayTotals(PlanDayFigures.lines(on: day, in: mineMeals,
+                                                           recipes: recipesByID, goal: goal))
                             ForEach(MealType.allCases) { slot in
                                 mealCell(day: day, slot: slot, mapping: mapping)
                             }
@@ -75,6 +81,8 @@ struct CookPlanView: View {
                 AdaptiveGrid(days, id: \.self, columns: columns) { day in
                     LiftCard(title: "\(CookFormat.dayLabel(dayKey: day)) · \(day)") {
                         VStack(alignment: .leading, spacing: 6) {
+                            dayTotals(PlanDayFigures.lines(on: day, in: mineMeals,
+                                                           recipes: recipesByID, goal: goal))
                             ForEach(MealType.allCases) { slot in
                                 mealRow(day: day, slot: slot, mapping: mapping)
                             }
@@ -117,6 +125,26 @@ struct CookPlanView: View {
             shareLink = link(mine: mineMeals, used: used)
         }
         .background(Theme.background)
+    }
+
+    /// The kit's two lines under a day's heading, or nothing. Secondary text,
+    /// wrapped and never truncated, so a narrow day column breaks a line
+    /// rather than cutting a number. No colour: the numbers are said, and the
+    /// coach judges them.
+    @ViewBuilder
+    private func dayTotals(_ lines: [String]) -> some View {
+        if !lines.isEmpty {
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(lines, id: \.self) { line in
+                    Text(line)
+                        .font(.caption)
+                        .foregroundStyle(Theme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .accessibilityElement(children: .combine)
+        }
     }
 
     /// One meal slot stacked for a narrow day column: the slot's name, then

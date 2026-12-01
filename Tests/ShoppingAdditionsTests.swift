@@ -262,7 +262,9 @@ final class ShoppingAdditionsTests: XCTestCase {
         XCTAssertEqual(added, planned.sorted())
         XCTAssertTrue(added.contains("lean beef mince, 375 g"))
         XCTAssertTrue(added.contains("chopped tomatoes, 937.5 g"))
-        XCTAssertTrue(added.contains("olive oil, 0.75 tbsp + olive oil"))
+        // An unparsed "olive oil" repeats the name, so it reads once (kit 1.19.1).
+        XCTAssertTrue(added.contains("olive oil, 0.75 tbsp"))
+        XCTAssertFalse(added.contains { $0.contains("+ olive oil") })
 
         // Twice is twice: the list never merges added lines.
         ClientShoppingList.addIngredients(of: chilli, servings: 3, clientID: "ana", in: ctx)
@@ -337,7 +339,7 @@ final class ShoppingAdditionsTests: XCTestCase {
 
     func testShoppingTextMatchesFixture() throws {
         let fixture = try JSONDecoder().decode(TextFixture.self, from: Data(contentsOf: fixtureURL("json")))
-        XCTAssertGreaterThanOrEqual(fixture.cases.count, 6)
+        XCTAssertGreaterThanOrEqual(fixture.cases.count, 7)
         for test in fixture.cases {
             if test.grouped {
                 // Aisle headings wait on ReciMe; the kit's grouped text is what

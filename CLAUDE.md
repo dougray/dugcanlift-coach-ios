@@ -340,6 +340,11 @@ give the same answer for the same line. Do not add a local copy.
 eggs") still needs a grouping key, so two eggs are never added to two cups of
 anything — but it is not a unit and must never reach a screen.
 `CookFormat.amountsLabel` and the kit's `ShoppingAmountFormat.label` drop it.
+The sentinel does not survive SwiftData's SQLite store -- a string is cut at its
+first NUL, so a saved "2 lemons" reads back with an empty unit. Since LiftKit
+1.20.0 the kit reads that empty unit as a count itself
+(`IngredientParser.isCount`), so Coach's own repair (`restoringCounts`) is gone;
+`testACountReadBackFromTheStoreIsStillACount` checks the kit alone.
 
 **Only weights get costed.** `g`, `kg`, `mg`, `oz`, `lb`, `lbs`. Pricing "2 tbsp
 olive oil" means inventing a density, and a confident wrong calorie count is
@@ -481,9 +486,36 @@ enum with no view in it, pinned by `ShoppingAdditionsTests`:
 - Cook → Shopping has its own client and week card (`PlanClientCard`), since a
   list now holds things only one client's list should.
 
+- **An unparsed line reads once** (LiftKit 1.19.1): unparsed text equal to the
+  line's own name, trimmed and case-insensitive, is left out, both in Share and
+  Print and in an added line, so "1 tbsp olive oil" plus a bare "olive oil"
+  reads "olive oil, 1 tbsp", never "+ olive oil".
+
 Coach gets no Scan: it holds no camera permission, and a coach builds a list
 from the plan. `Tests/Fixtures/shopping-text-cases.json` and its `.sha256` are
 the kit's bytes; copy both over together and never regenerate them from Swift.
+
+**Each planned day shows its totals** (LIFT superproject,
+`docs/superpowers/specs/2026-11-30-plan-day-totals-design.md`). Under each day's
+heading in Cook → Plan, two lines in the secondary text style, wrapped and never
+truncated: "1640 of 1748 kcal" and "Protein 120 of 160 g · Carbs 150 of 167 g ·
+Fat 55 of 49 g", or nothing. The lines are the kit's `PlanDayTotals.lines`
+(LiftKit 1.20.0), checked against `Tests/Fixtures/plan-day-totals-cases.json`,
+the kit's bytes, pinned by its `.sha256` -- copy both, never regenerate. What
+Coach owns is where the figures come from, `PlanDayFigures`, a value type with
+no view in it:
+
+- **A meal's figures are its recipe's current `nutritionPerServing` times
+  `meal.servings`**, what `PlanLinkEncoder` sends as `u` and `q`, so the day reads
+  what the client's LIFT will show -- never the booking's snapshot. A meal whose
+  recipe is gone, or whose recipe has no macros or the all-zero "macros not set"
+  shape, has no nutrition: it is left out, never counted as zero, and the first
+  line says "· from N of M meals".
+- **The goal is the selected plan client's own `Client.goal`**, the one they
+  sent. No goal, or 0 calories, reads totals only. Measured against, never
+  graded: no colour, no bar, no "over".
+- Nothing is stored and the plan link is byte for byte what it was.
+  `PlanDayTotalsTests` pins the spec's six behaviours.
 
 **`LiftReference.FoodRecord` has no public initializer.** Its stored
 properties are `public`, but Swift's synthesized memberwise init is
@@ -619,7 +651,7 @@ cannot be tested, and this one decides whether a number reaches a client's day
 total. `LinkImportMacrosTests` pins all four branches.
 
 **Dough, search, Share and Print.** All six Cook builds share these, so the
-rules live in LiftKit (1.19.0) and Coach adds screens: `DoughFormula` and
+rules live in LiftKit (1.19.0 on) and Coach adds screens: `DoughFormula` and
 `DoughStyles` (maths, style table, every word printed), `RecipeText` (a recipe
 as plain text) and `ShoppingAmountFormat` (the one shopping amount formatter,
 so the list reads "416.67 g" where `%g` gave "416.667 g"). Dough's input rules
@@ -772,7 +804,10 @@ skipped, never fatal; a missing `addedAt` is the time of the restore. Because
 the roster is replaced, a restore ends by sweeping the items, notes and
 `added:` ticks of every client the file did not bring
 (`ClientShoppingList.sweep`), as a removal would. A file written before lists
-restores unchanged. `WebLibraryImporter` does not read them yet.
+restores unchanged. `WebLibraryImporter` reads the same two keys out of a Coach
+web backup through the same function (`BackupCodec.mergeShopping`) and ends with
+the same sweep; it imports no roster, so "on the device" is the clients this
+device already has, and a list for a client not added here is skipped.
 
 `WebLibraryImporter` reads the **web Coach** backup, which is a different file:
 the two apps store a client's days differently, so only the library halves line

@@ -170,10 +170,14 @@ enum ClientShoppingList {
         })], grouped: false)
     }
 
-    /// The plan's lines for these meals: the kit's `ShoppingList.build`, with
-    /// counts put back under the count key (`restoringCounts`).
+    /// The plan's lines for these meals: the kit's `ShoppingList.build`.
+    ///
+    /// A count read back from the store is the kit's to recognise: the count
+    /// unit `"\u{0000}count"` does not survive SwiftData's SQLite store, and
+    /// since LiftKit 1.20.0 the kit reads that empty unit as a count itself
+    /// (`IngredientParser.isCount`), so Coach no longer repairs it here.
     static func planLines(from meals: [PlannedMeal], recipes: [UUID: Recipe]) -> [ShoppingListLine] {
-        ShoppingList.build(from: meals, recipes: recipes).map(restoringCounts)
+        ShoppingList.build(from: meals, recipes: recipes)
     }
 
     /// What "Add ingredients to the list" adds for a recipe at a number of
@@ -181,31 +185,7 @@ enum ClientShoppingList {
     /// servings:)`, the aggregate the plan's list goes through, so the two
     /// cannot disagree.
     static func ingredientTexts(of recipe: Recipe, servings: Double) -> [String] {
-        ShoppingList.build(recipe: recipe, servings: servings).map(restoringCounts)
-            .map(ShoppingList.addedItemText)
-    }
-
-    /// A count read back from the store, under the count key again.
-    ///
-    /// `IngredientParser.countUnit` is `"\u{0000}count"`, and a string that
-    /// starts with NUL does not survive SwiftData's SQLite store: a saved "2
-    /// lemons" comes back with a unit that is not the sentinel, so the kit's
-    /// formatter printed it as a unit -- "lemons, 2 " with a trailing space in
-    /// Share, Print and an added line, where every other build writes "lemons,
-    /// 2". Only a unit with no visible text is a count; anything else is left
-    /// as the parser read it.
-    static func restoringCounts(_ line: ShoppingListLine) -> ShoppingListLine {
-        let bare = line.amounts.filter { isLostCountUnit($0.key) }
-        guard !bare.isEmpty else { return line }
-        var amounts = line.amounts.filter { !isLostCountUnit($0.key) }
-        amounts[IngredientParser.countUnit, default: 0] += bare.values.reduce(0, +)
-        return ShoppingListLine(key: line.key, displayName: line.displayName, amounts: amounts,
-                                unparsed: line.unparsed)
-    }
-
-    private static func isLostCountUnit(_ unit: String) -> Bool {
-        unit != IngredientParser.countUnit
-            && unit.unicodeScalars.allSatisfy { $0 == "\u{0000}" || CharacterSet.whitespaces.contains($0) }
+        ShoppingList.build(recipe: recipe, servings: servings).map(ShoppingList.addedItemText)
     }
 
     // MARK: - Writing (the caller saves)

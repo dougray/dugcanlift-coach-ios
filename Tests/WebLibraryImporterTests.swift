@@ -187,4 +187,147 @@ final class WebLibraryImporterTests: XCTestCase {
         XCTAssertEqual(owners.count, 1)
         XCTAssertEqual(owners[meal.id.uuidString], "a1b2c3d4")
     }
+
+    // MARK: - Shopping lists (BACKUP-FORMAT.md, "The Coach backup's shopping list")
+
+    private let itemA = "6f1c2a9e-0000-4000-8000-00000000000a"
+    private let itemB = "0b7d4e31-0000-4000-8000-00000000000b"
+
+    private func webShopping(items: String, notes: String) -> Data {
+        Data("""
+        { "v": 2, "clients": [{ "id": "ana" }],
+          "shoppingItems": [\(items)],
+          "shoppingNotes": [\(notes)] }
+        """.utf8)
+    }
+
+    private func clients(_ ids: [String], in ctx: ModelContext) {
+        for id in ids { ctx.insert(Client(id: id, name: id, displayUnit: "lb", platform: nil)) }
+    }
+
+    func testAWebBackupsShoppingItemsAndNotesImportForAClientOnTheDevice() throws {
+        let ctx = try context()
+        clients(["ana"], in: ctx)
+        try ctx.save()
+        let data = webShopping(items: """
+            { "id": "\(itemA.uppercased())", "text": "Chicken thigh, 600 g", "note": "skin on",
+              "addedAt": 1764460800000, "clientId": "ana" },
+            { "id": "\(itemB)", "text": "Birthday candles", "clientId": "ana" }
+            """, notes: """
+            { "key": "greek yogurt", "text": "the 0% one", "clientId": "ana" }
+            """)
+        let before = Date.now
+        let summary = try WebLibraryImporter.importLibrary(from: data, into: ctx, defaults: isolatedDefaults())
+        XCTAssertEqual(summary.shoppingItems, 2)
+        XCTAssertEqual(summary.shoppingNotes, 1)
+        XCTAssertFalse(summary.isEmpty, "a file carrying only a list is not \"no library\"")
+
+        let items = try ctx.fetch(FetchDescriptor<ClientShoppingItem>()).sorted { $0.text < $1.text }
+        XCTAssertEqual(items.map(\.text), ["Birthday candles", "Chicken thigh, 600 g"])
+        XCTAssertEqual(items.map(\.clientID), ["ana", "ana"])
+        XCTAssertEqual(items[1].id, UUID(uuidString: itemA), "an id is read whatever its case")
+        XCTAssertEqual(items[1].note, "skin on")
+        XCTAssertEqual(items[1].addedAt, Date(timeIntervalSince1970: 1_764_460_800))
+        XCTAssertNil(items[0].note)
+        XCTAssertGreaterThanOrEqual(items[0].addedAt, before, "a missing addedAt is the time of the import")
+
+        let notes = try ctx.fetch(FetchDescriptor<ClientShoppingNote>())
+        XCTAssertEqual(notes.map(\.itemKey), ["greek yogurt"])
+        XCTAssertEqual(notes.map(\.text), ["the 0% one"])
+        XCTAssertEqual(notes.map(\.clientID), ["ana"])
+    }
+
+    func testTheDevicesCopyWinsAndNothingIsDeleted() throws {
+        let ctx = try context()
+        clients(["ana"], in: ctx)
+        let mine = try XCTUnwrap(UUID(uuidString: itemA))
+        ctx.insert(ClientShoppingItem(id: mine, clientID: "ana", text: "Chicken thigh, 1 kg"))
+        ctx.insert(ClientShoppingItem(clientID: "ana", text: "Made since the backup"))
+        ctx.insert(ClientShoppingNote(clientID: "ana", itemKey: "greek yogurt", text: "any brand"))
+        ctx.insert(ClientShoppingNote(clientID: "ana", itemKey: "lemons", text: "unwaxed"))
+        try ctx.save()
+
+        let data = webShopping(items: """
+            { "id": "\(itemA)", "text": "Chicken thigh, 600 g", "clientId": "ana" }
+            """, notes: """
+            { "key": "greek yogurt", "text": "the 0% one", "clientId": "ana" }
+            """)
+        let summary = try WebLibraryImporter.importLibrary(from: data, into: ctx, defaults: isolatedDefaults())
+        XCTAssertEqual(summary.shoppingItems, 0)
+        XCTAssertEqual(summary.shoppingNotes, 0)
+
+        let items = try ctx.fetch(FetchDescriptor<ClientShoppingItem>()).map(\.text).sorted()
+        XCTAssertEqual(items, ["Chicken thigh, 1 kg", "Made since the backup"])
+        let notes = try ctx.fetch(FetchDescriptor<ClientShoppingNote>())
+            .sorted { $0.itemKey < $1.itemKey }.map(\.text)
+        XCTAssertEqual(notes, ["any brand", "unwaxed"])
+
+        // Importing twice adds nothing the second time.
+        _ = try WebLibraryImporter.importLibrary(from: data, into: ctx, defaults: isolatedDefaults())
+        XCTAssertEqual(try ctx.fetchCount(FetchDescriptor<ClientShoppingItem>()), 2)
+    }
+
+    func testJunkRowsAreSkippedNotAFailedImport() throws {
+        let ctx = try context()
+        clients(["ana"], in: ctx)
+        try ctx.save()
+        let data = webShopping(items: """
+            { "text": "No id", "clientId": "ana" },
+            { "id": "\(itemA)", "text": "   ", "clientId": "ana" },
+            { "id": "\(itemB)", "text": "Oat milk", "clientId": "ana" },
+            "junk"
+            """, notes: """
+            { "key": "", "text": "no key", "clientId": "ana" },
+            { "key": "lemons", "text": "", "clientId": "ana" },
+            { "key": "lemons", "text": "unwaxed", "clientId": "ana" }
+            """)
+        let summary = try WebLibraryImporter.importLibrary(from: data, into: ctx, defaults: isolatedDefaults())
+        XCTAssertEqual(summary.shoppingItems, 1)
+        XCTAssertEqual(summary.shoppingNotes, 1)
+        XCTAssertEqual(try ctx.fetch(FetchDescriptor<ClientShoppingItem>()).map(\.text), ["Oat milk"])
+        XCTAssertEqual(try ctx.fetch(FetchDescriptor<ClientShoppingNote>()).map(\.text), ["unwaxed"])
+    }
+
+    /// The roster is not imported from a web file, so a list for a client
+    /// this device does not have is skipped, and the post-restore sweep runs:
+    /// an item, note or `added:` tick for nobody does not survive the import.
+    func testAListForAClientNotOnTheDeviceIsSkippedAndTheSweepRuns() throws {
+        let ctx = try context()
+        clients(["ana"], in: ctx)
+        let orphan = ClientShoppingItem(clientID: "gone", text: "Left behind")
+        ctx.insert(orphan)
+        ctx.insert(ClientShoppingNote(clientID: "gone", itemKey: "lemons", text: "unwaxed"))
+        ctx.insert(ClientShoppingCheck(clientID: "gone", itemKey: ClientShoppingList.tickKey(orphan.id)))
+        ctx.insert(ClientShoppingCheck(clientID: "ana", itemKey: "lemons"))
+        try ctx.save()
+
+        let data = webShopping(items: """
+            { "id": "\(itemA)", "text": "For Ben", "clientId": "ben" },
+            { "id": "\(itemB)", "text": "For Ana", "clientId": "ana" },
+            { "id": "\(UUID().uuidString)", "text": "For nobody" }
+            """, notes: """
+            { "key": "eggs", "text": "free range", "clientId": "ben" }
+            """)
+        let summary = try WebLibraryImporter.importLibrary(from: data, into: ctx, defaults: isolatedDefaults())
+        XCTAssertEqual(summary.shoppingItems, 1)
+        XCTAssertEqual(summary.shoppingNotes, 0)
+        XCTAssertEqual(try ctx.fetch(FetchDescriptor<ClientShoppingItem>()).map(\.text), ["For Ana"])
+        XCTAssertEqual(try ctx.fetchCount(FetchDescriptor<ClientShoppingNote>()), 0)
+        XCTAssertEqual(try ctx.fetch(FetchDescriptor<ClientShoppingCheck>()).map(\.clientID), ["ana"],
+                       "the orphan's added: tick goes; a derived tick stays, as a restore leaves it")
+    }
+
+    func testAWebFileWithoutShoppingListsChangesNothing() throws {
+        let ctx = try context()
+        clients(["ana"], in: ctx)
+        ctx.insert(ClientShoppingItem(clientID: "ana", text: "Oat milk"))
+        ctx.insert(ClientShoppingNote(clientID: "ana", itemKey: "lemons", text: "unwaxed"))
+        try ctx.save()
+        let summary = try WebLibraryImporter.importLibrary(from: Data(v2.utf8), into: ctx,
+                                                           defaults: isolatedDefaults())
+        XCTAssertEqual(summary.shoppingItems, 0)
+        XCTAssertEqual(summary.shoppingNotes, 0)
+        XCTAssertEqual(try ctx.fetchCount(FetchDescriptor<ClientShoppingItem>()), 1)
+        XCTAssertEqual(try ctx.fetchCount(FetchDescriptor<ClientShoppingNote>()), 1)
+    }
 }
