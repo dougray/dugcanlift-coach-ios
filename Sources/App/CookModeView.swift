@@ -39,7 +39,7 @@ struct CookModeView: View {
     static let nextTitle = "Next"
     static let ingredientsTitle = "Ingredients"
     static let editTitle = "Edit"
-    static let closeTitle = "Close"
+    static let doneTitle = "Done"
 
     /// Whether Cook mode holds the screen on: while it is open and the app is
     /// in the foreground, and never otherwise.
@@ -89,7 +89,7 @@ struct CookModeView: View {
             Spacer(minLength: 0)
             Button(Self.ingredientsTitle) { showingIngredients = true }
                 .minimumHitTarget()
-            Button(Self.closeTitle) { dismiss() }
+            Button(Self.doneTitle) { dismiss() }
                 .fontWeight(.semibold)
                 .minimumHitTarget()
         }
@@ -191,7 +191,7 @@ struct CookModeView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(Self.closeTitle) { showingIngredients = false }
+                    Button(Self.doneTitle) { showingIngredients = false }
                 }
             }
         }

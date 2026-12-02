@@ -69,13 +69,11 @@ final class MapTargetsTests: XCTestCase {
     }
 
     /// The ReciMe release (aisles, Cook mode, tags, photo import), which
-    /// carries the map products too. While the PR is a draft the kit is pinned
-    /// to its `shopping-aisles` branch by commit; it moves to the tag before
-    /// the PR leaves draft.
+    /// carries the map products too. An exact tag, never a branch or commit.
     func testTheKitIsPinnedToTheReciMeRelease() throws {
         let yml = try projectYML()
-        XCTAssertTrue(yml.contains("exactVersion: 1.21.0") || yml.contains("revision: "),
-                      "LiftKit must be 1.21.0, or the shopping-aisles commit while in draft")
+        XCTAssertTrue(yml.contains("exactVersion: 1.21.0"))
+        XCTAssertFalse(yml.contains("revision:"))
     }
 
     // MARK: the route card's offer

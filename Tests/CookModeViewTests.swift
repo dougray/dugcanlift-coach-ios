@@ -21,6 +21,9 @@ final class CookModeViewTests: XCTestCase {
         XCTAssertEqual(CookModeView.nextTitle, "Next")
         XCTAssertEqual(CookModeView.ingredientsTitle, "Ingredients")
         XCTAssertEqual(CookModeView.editTitle, "Edit")
+        // Closing Cook mode says "Done", as LIFT web, Coach web and LIFT
+        // Android do (Doug, 2026-12-02). Not "Close".
+        XCTAssertEqual(CookModeView.doneTitle, "Done")
         XCTAssertEqual(CookMode.noSteps, "This recipe has no steps yet.")
         XCTAssertEqual(CookMode(steps: ["a", " ", "b", "c"], recipeServings: 4).stepLabel, "Step 1 of 3")
     }

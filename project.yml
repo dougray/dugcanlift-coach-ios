@@ -13,9 +13,7 @@ packages:
   # this line, never something that happens on a `swift package update`.
   LiftKit:
     url: https://github.com/dougray/dugcanlift-kit
-    # The shopping-aisles branch by commit while this PR is a draft (aisles,
-    # Cook mode, tags, photo import); exactVersion: 1.21.0 before it leaves draft.
-    revision: ff76406bdc88cb8792ad82163c7043785dba4ba9
+    exactVersion: 1.21.0
 
 options:
   bundleIdPrefix: com.dugcanlift
