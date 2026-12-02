@@ -15,7 +15,7 @@ packages:
     url: https://github.com/dougray/dugcanlift-kit
     # The shopping-aisles branch by commit while this PR is a draft (aisles,
     # Cook mode, tags, photo import); exactVersion: 1.21.0 before it leaves draft.
-    revision: fe2ae05fa122b2f1e9c0ee95ab2fbca84808a056
+    revision: ff76406bdc88cb8792ad82163c7043785dba4ba9
 
 options:
   bundleIdPrefix: com.dugcanlift

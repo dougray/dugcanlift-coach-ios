@@ -31,10 +31,8 @@ final class CookModeViewTests: XCTestCase {
         var mode = CookMode(steps: recipe.steps, recipeServings: recipe.servings)
         XCTAssertEqual(mode.servings, 1)
         mode.stepServings(by: 1)
-        // `Recipe` stores a blank count as 0.0001, and kit a13cca0's CookMode
-        // reads that as a real count (40000 cups). Reported to the kit; this
-        // expectation stands, and the marker goes when the pin moves past it.
-        XCTExpectFailure("CookMode reads Recipe's 0.0001 servings sentinel as a count", strict: false)
+        // `Recipe` stores a blank count as 0.0001; Cook mode reads it as 1,
+        // never as a real count (which once read "40000 cups rice").
         XCTAssertEqual(mode.ingredientLines([rice]), ["4 cups rice"])
         mode.stepServings(by: -5)
         XCTAssertEqual(mode.servings, 1, "the stepper's floor is one serving")
