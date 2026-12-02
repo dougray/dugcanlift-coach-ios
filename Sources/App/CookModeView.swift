@@ -171,9 +171,10 @@ struct CookModeView: View {
         NavigationStack {
             List {
                 Section {
-                    Stepper(value: Binding(get: { mode.servings },
-                                           set: { mode.stepServings(by: $0 - mode.servings) }),
-                            in: 1...Double.greatestFiniteMagnitude, step: 1) {
+                    // By one, through the kit's own step, which holds the
+                    // floor of one serving.
+                    Stepper(onIncrement: { mode.stepServings(by: 1) },
+                            onDecrement: { mode.stepServings(by: -1) }) {
                         Text(CookFormat.servingsLabel(mode.servings))
                             .foregroundStyle(Theme.textPrimary)
                     }
