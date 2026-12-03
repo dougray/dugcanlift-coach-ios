@@ -18,13 +18,6 @@ enum UITestSample {
     private static let keys = [MealOwners.key, RecipeTagStore.storageKey, FillWeekInput.slotsKey,
                                "planClientID"]
 
-    /// The on-disk store a debug build opens without the argument: the same
-    /// store, at the same place, as `modelContainer(for:)` opens.
-    static let live: ModelContainer = {
-        // swiftlint:disable:next force_try
-        try! ModelContainer(for: Schema(CoachSchema.models))
-    }()
-
     /// Built once: the scene's body may be evaluated more than once.
     static let shared: ModelContainer = container()
 
