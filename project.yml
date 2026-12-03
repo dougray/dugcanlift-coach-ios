@@ -13,7 +13,9 @@ packages:
   # this line, never something that happens on a `swift package update`.
   LiftKit:
     url: https://github.com/dougray/dugcanlift-kit
-    exactVersion: 1.21.0
+    # 1.22.0 is the week-tools release (FillWeek, CopyName,
+    # Recipe/Routine.duplicated, ShoppingList.build(portions:)).
+    exactVersion: 1.22.0
 
 options:
   bundleIdPrefix: com.dugcanlift
@@ -135,6 +137,13 @@ targets:
           - CFBundleURLName: com.dugcanlift.coach.import
             CFBundleURLSchemes:
               - dugcanliftcoach
+        # What a planned meal dragged in Cook → Plan carries: its id, as a type
+        # only Coach declares, so no other app reads it (PlannedMealDrag).
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.dugcanlift.coach.planned-meal
+            UTTypeDescription: Coach planned meal
+            UTTypeConformsTo:
+              - public.data
 
   # ------------------------------------------------------ share extension
   # "Coach" in the share sheet for a LIFT log link shared from Safari,
@@ -211,7 +220,32 @@ targets:
         # fails, so `make test` never gets as far as running anything.
         GENERATE_INFOPLIST_FILE: YES
 
+  # Drives the app on a simulator: Move without a drag, and the screenshots a
+  # PR carries. Its own scheme, so `make test` and CI run the unit tests
+  # alone; run it with `make uitest`.
+  CoachUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Coach
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dugcanlift.coach.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Coach
+
 schemes:
+  CoachUITests:
+    build:
+      targets:
+        Coach: all
+        CoachUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - CoachUITests
   Coach:
     build:
       targets:

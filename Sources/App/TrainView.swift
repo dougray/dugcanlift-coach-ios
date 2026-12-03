@@ -125,6 +125,13 @@ struct TrainView: View {
                             HStack {
                                 Button("Edit") { editing = routine }
                                     .tint(Theme.accentText)
+                                // A copy to make a variation from: its sides,
+                                // supersets and set kinds come with it, under
+                                // its own ids, and its editor opens on it.
+                                Button(Duplication.title) { duplicate(routine) }
+                                    .tint(Theme.accentText)
+                                    .padding(.leading, 18)
+                                    .accessibilityLabel(Duplication.accessibilityLabel(routine.name))
                                 Spacer()
                                 // Confirms first, saying how many booked
                                 // days it empties, as Coach web and Android
@@ -189,6 +196,13 @@ struct TrainView: View {
         let routine = Routine(name: "New workout")
         context.insert(routine)
         editing = routine
+    }
+
+    /// Saved at once and opened in the editor, as "New workout" is: Cancel
+    /// there keeps the copy, and Delete on its card removes it.
+    private func duplicate(_ routine: Routine) {
+        guard let copy = try? Duplication.duplicate(routine, in: context) else { return }
+        editing = copy
     }
 
     private func programmeLink(for client: Client) -> String {

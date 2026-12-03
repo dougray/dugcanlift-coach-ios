@@ -59,6 +59,11 @@ struct CookView: View {
     /// The selected tag chip; nil is All. One at a time, in memory only, and
     /// left alone by a section change -- unlike the search text.
     @State private var tagChip: String?
+    /// The recipes "Add all to the list" was opened on: the ones shown when
+    /// it was tapped, under the selected chip and the search text.
+    @State private var addingAll: AddAllToListView.Request?
+    /// "Added 9 items to the list", under the Add all button for a few seconds.
+    @State private var addedAllNotice: AddedNotice?
 
     private struct AddedNotice: Equatable {
         let recipeID: UUID
@@ -131,6 +136,11 @@ struct CookView: View {
             }
             .sheet(isPresented: $showingFromSafari) { FromSafariView().liftAppearance() }
             .sheet(isPresented: $showingBookmarklet) { BrowserBookmarkletView().liftAppearance() }
+            .sheet(item: $addingAll) { request in
+                AddAllToListView(request: request, clients: clients, clientID: $planClientID) { count in
+                    announceAddedAll(count)
+                }
+            }
             .sheet(item: $addingToList) { recipe in
                 AddIngredientsView(recipe: recipe, clients: clients, clientID: $planClientID) { count in
                     announceAdded(count, from: recipe)
@@ -197,8 +207,7 @@ struct CookView: View {
             // The search text AND the chip: both narrow the same list. A chip
             // whose last recipe has gone reads as All (`selection(after:)`).
             let chip = RecipeTags.selection(after: tagChip, chips: chips)
-            let shown = RecipeSearch.filter(recipes, query: recipeQuery)
-                .filter { RecipeTags.matches(tagsByID[$0.id] ?? [], chip: chip) }
+            let shown = RecipeSearch.shown(recipes, query: recipeQuery, chip: chip, tags: tagsByID)
             if recipes.isEmpty {
                 LiftCard(title: "Recipes") {
                     Text("No recipes yet. Write the ones you actually give clients — "
@@ -216,6 +225,9 @@ struct CookView: View {
             if !recipes.isEmpty {
                 searchField
                 if !chips.isEmpty { tagChips(chips, selected: chip) }
+                // A collection is a tag: with one picked, its recipes can go
+                // on a list together (spec section 30).
+                if let chip { addAllRow(tag: chip, shown: shown) }
                 if shown.isEmpty {
                     Text(noMatchLine(chip: chip))
                         .font(.caption)
@@ -237,23 +249,8 @@ struct CookView: View {
                                     .accessibilityLabel("\(RecipeTagStore.tagsTitle): \(tags.joined(separator: ", "))")
                             }
                             Spacer(minLength: 0)
-                            HStack(spacing: 18) {
-                                Button(CookModeView.cookTitle) { cooking = recipe }
-                                    .fontWeight(.semibold)
-                                    .accessibilityLabel("Cook \(recipe.name)")
-                                Button("Edit") { editingIsNew = false; editing = recipe }
-                                // The recipe as plain text, for the share sheet
-                                // or paper. Neither is a send; neither records.
-                                ShareLink(item: RecipeText.text(for: recipe)) { Text("Share") }
-                                    .accessibilityLabel("Share \(recipe.name)")
-                                Button("Print") {
-                                    TextPrinting.present(title: recipe.name, text: RecipeText.text(for: recipe))
-                                }
-                                .accessibilityLabel("Print \(recipe.name)")
-                                Spacer(minLength: 0)
-                                Button("Delete", role: .destructive) { confirmingDelete = recipe }
-                            }
-                            .tint(Theme.accentText)
+                            cardActions(recipe)
+                                .tint(Theme.accentText)
                             addToListRow(recipe)
                         }
                         .fillsGridCell()
@@ -262,6 +259,80 @@ struct CookView: View {
             }
 
             if columns == 1 { libraryActions(wide: false) }
+        }
+    }
+
+    /// Cook, Edit, Duplicate, Share, Print and Delete. One line when they fit
+    /// whole, two on a phone's card, the order kept: Duplicate after Edit.
+    private func cardActions(_ recipe: Recipe) -> some View {
+        let cook = Button(CookModeView.cookTitle) { cooking = recipe }
+            .fontWeight(.semibold)
+            .accessibilityLabel("Cook \(recipe.name)")
+        let edit = Button("Edit") { editingIsNew = false; editing = recipe }
+        let copy = Button(Duplication.title) { duplicate(recipe) }
+            .accessibilityLabel(Duplication.accessibilityLabel(recipe.name))
+        // The recipe as plain text, for the share sheet or paper. Neither is
+        // a send; neither records.
+        let share = ShareLink(item: RecipeText.text(for: recipe)) { Text("Share") }
+            .accessibilityLabel("Share \(recipe.name)")
+        let print = Button("Print") {
+            TextPrinting.present(title: recipe.name, text: RecipeText.text(for: recipe))
+        }
+        .accessibilityLabel("Print \(recipe.name)")
+        let delete = Button("Delete", role: .destructive) { confirmingDelete = recipe }
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 18) {
+                cook; edit; copy; share; print
+                Spacer(minLength: 0)
+                delete
+            }
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 18) { cook; edit; copy; Spacer(minLength: 0) }
+                HStack(spacing: 18) { share; print; Spacer(minLength: 0); delete }
+            }
+        }
+    }
+
+    /// Duplicate: the copy is saved at once and its editor opens on it, as
+    /// "New recipe" opens one. Not new, so Cancel keeps the copy and Delete
+    /// on its card removes it.
+    private func duplicate(_ recipe: Recipe) {
+        guard let copy = try? Duplication.duplicate(recipe, in: context, defaults: .standard) else { return }
+        editingIsNew = false
+        editing = copy
+    }
+
+    /// "Add all to the list" under the chips, for the recipes shown. Disabled
+    /// with no clients, saying why, as "Add ingredients" is.
+    @ViewBuilder
+    private func addAllRow(tag: String, shown: [Recipe]) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Button(ClientShoppingList.addAllTitle) {
+                addingAll = AddAllToListView.Request(tag: tag, recipes: shown)
+            }
+            .tint(Theme.accentText)
+            .disabled(clients.isEmpty || shown.isEmpty)
+            if clients.isEmpty {
+                Text(ClientShoppingList.noClientsLine)
+                    .font(.caption)
+                    .foregroundStyle(Theme.textSecondary)
+            } else if let notice = addedAllNotice {
+                Text(notice.message)
+                    .font(.caption)
+                    .foregroundStyle(Theme.textSecondary)
+                    .transition(.opacity)
+            }
+        }
+        .frame(maxWidth: AdaptiveLayout.readableWidth, alignment: .leading)
+    }
+
+    private func announceAddedAll(_ count: Int) {
+        let notice = AddedNotice(recipeID: UUID(), message: ClientShoppingList.addedMessage(count))
+        withAnimation { addedAllNotice = notice }
+        UIAccessibility.post(notification: .announcement, argument: notice.message)
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(6))
+            if addedAllNotice == notice { withAnimation { addedAllNotice = nil } }
         }
     }
 

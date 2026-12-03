@@ -36,6 +36,7 @@ struct PlanClientCard: View {
             ForEach(clients) { Text($0.name).tag($0.id) }
         }
         .tint(Theme.accentText)
+        .accessibilityIdentifier("planClientPicker")
     }
 }
 

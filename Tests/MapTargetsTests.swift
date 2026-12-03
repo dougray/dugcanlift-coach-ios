@@ -68,11 +68,12 @@ final class MapTargetsTests: XCTestCase {
         }
     }
 
-    /// The ReciMe release (aisles, Cook mode, tags, photo import), which
-    /// carries the map products too. An exact tag, never a branch or commit.
-    func testTheKitIsPinnedToTheReciMeRelease() throws {
+    /// The week-tools release (FillWeek, CopyName, Recipe/Routine.duplicated,
+    /// ShoppingList.build(portions:)), which carries the map products too.
+    /// An exact tag, never a branch or commit.
+    func testTheKitIsPinnedToTheWeekToolsRelease() throws {
         let yml = try projectYML()
-        XCTAssertTrue(yml.contains("exactVersion: 1.21.0"))
+        XCTAssertTrue(yml.contains("exactVersion: 1.22.0"))
         XCTAssertFalse(yml.contains("revision:"))
     }
 

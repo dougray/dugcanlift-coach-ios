@@ -31,6 +31,11 @@ struct CookPlanView: View {
 
     /// The share sheet the send button presents, once the send is filed.
     @State private var sharing = false
+    /// The meal whose Move sheet is open.
+    @State private var moving: PlannedMeal?
+    /// The slot a dragged meal is over, "day|slot", outlined in the accent.
+    @State private var dropTarget: String?
+    @State private var filling = false
 
     private var days: [String] { PlanWeek(startDayKey: weekStart).days }
 
@@ -53,6 +58,8 @@ struct CookPlanView: View {
 
             PlanClientCard(clientID: $clientID, weekStart: $weekStart,
                            clients: clients, wide: columns > 1)
+
+            fillButton
 
             if recipes.isEmpty {
                 LiftCard(title: "Plan") {
@@ -121,10 +128,47 @@ struct CookPlanView: View {
             }
         }
         .coachScreen()
+        .sheet(item: $moving) { meal in
+            MoveMealSheet(meal: meal, days: days) { day, slot in
+                move(meal, to: day, slot: slot)
+            }
+        }
+        .sheet(isPresented: $filling) {
+            FillWeekView(clientID: clientID,
+                         clientName: clients.first { $0.id == clientID }?.name ?? "",
+                         days: days, goal: goal, recipes: recipes, mine: mineMeals)
+        }
         .task(id: rebuildKey(mine: mineMeals, used: used)) {
             shareLink = link(mine: mineMeals, used: used)
         }
         .background(Theme.background)
+    }
+
+    /// "Fill this week": shown whenever the plan has a client, disabled with
+    /// one line under it when the client sent no goal or no recipe has macros.
+    @ViewBuilder
+    private var fillButton: some View {
+        switch FillWeekInput.availability(clientID: clientID, clients: clients, recipes: recipes) {
+        case .hidden:
+            EmptyView()
+        case .enabled:
+            Button(FillWeekInput.title) { filling = true }
+                .tint(Theme.accentText)
+                .frame(maxWidth: AdaptiveLayout.readableWidth, alignment: .leading)
+        case .disabled(let line):
+            VStack(alignment: .leading, spacing: 2) {
+                // Secondary, not the accent: a tint keeps a disabled
+                // button looking tappable.
+                Button(FillWeekInput.title) {}
+                    .foregroundStyle(Theme.textSecondary)
+                    .disabled(true)
+                Text(line)
+                    .font(.caption)
+                    .foregroundStyle(Theme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: AdaptiveLayout.readableWidth, alignment: .leading)
+        }
     }
 
     /// The kit's two lines under a day's heading, or nothing. Secondary text,
@@ -169,13 +213,11 @@ struct CookPlanView: View {
                 .disabled(clientID.isEmpty || recipes.isEmpty)
             } else {
                 ForEach(booked) { meal in
-                    Text(meal.recipeName)
-                        .font(.caption)
-                        .foregroundStyle(Theme.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    // Servings and remove at either end of the line, each a
-                    // 44pt target, so changing servings never lands on remove.
-                    HStack(spacing: 6) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(meal.recipeName)
+                            .font(.caption)
+                            .foregroundStyle(Theme.textPrimary)
+                            .fixedSize(horizontal: false, vertical: true)
                         Menu(CookFormat.servingsLabel(meal.servings)) {
                             ForEach(Self.servingOptions, id: \.self) { count in
                                 Button(CookFormat.servingsLabel(count)) { setServings(count, on: meal) }
@@ -185,20 +227,31 @@ struct CookPlanView: View {
                         .minimumHitTarget()
                         .accessibilityLabel("Servings of \(meal.recipeName)")
                         .accessibilityValue(CookFormat.servingsLabel(meal.servings))
-                        Spacer(minLength: 0)
-                        Button {
-                            remove(meal)
-                        } label: {
-                            Image(systemName: "xmark.circle")
-                                .font(.subheadline)
+                        // Move and remove at either end of the line under the
+                        // servings, each a 44pt target: the column is too
+                        // narrow for all three on one line.
+                        HStack(spacing: 6) {
+                            moveButton(meal)
+                            Spacer(minLength: 0)
+                            Button {
+                                remove(meal)
+                            } label: {
+                                Image(systemName: "xmark.circle")
+                                    .font(.subheadline)
+                            }
+                            .accessibilityLabel("Remove \(meal.recipeName)")
+                            .tint(Theme.accentText)
                         }
-                        .accessibilityLabel("Remove \(meal.recipeName)")
-                        .tint(Theme.accentText)
                     }
                     .font(.caption)
                     .lineLimit(1)
+                    .draggable(PlannedMealDrag(id: meal.id)) { dragPreview(meal) }
                 }
             }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dropSlot(key: slotKey(day, slot), target: $dropTarget) { items in
+            drop(items, on: day, slot: slot)
         }
     }
 
@@ -222,30 +275,97 @@ struct CookPlanView: View {
             } else {
                 VStack(alignment: .trailing, spacing: 2) {
                     ForEach(booked) { meal in
-                        // Larger type for the two controls, and room between
-                        // them: "Remove" sat a few points from the servings menu.
-                        HStack(spacing: 16) {
-                            Text(meal.recipeName)
-                                .font(.caption)
-                                .foregroundStyle(Theme.textPrimary)
-                            Menu(CookFormat.servingsLabel(meal.servings)) {
-                                ForEach(Self.servingOptions, id: \.self) { count in
-                                    Button(CookFormat.servingsLabel(count)) { setServings(count, on: meal) }
-                                }
+                        // Larger type for the controls, and room between
+                        // them: "Remove" sat a few points from the servings
+                        // menu. The name goes above them when the line is too
+                        // narrow for all four, the order kept.
+                        ViewThatFits(in: .horizontal) {
+                            // Fixed, so a line too narrow for all four
+                            // falls through to the stack rather than
+                            // breaking "Remove" mid-word.
+                            HStack(spacing: 16) {
+                                bookedName(meal)
+                                rowControls(meal)
                             }
-                            .font(.subheadline)
-                            .tint(Theme.accentText)
-                            .minimumHitTarget()
-                            .accessibilityLabel("Servings of \(meal.recipeName)")
-                            .accessibilityValue(CookFormat.servingsLabel(meal.servings))
-                            Button("Remove") { remove(meal) }
-                                .font(.subheadline)
-                                .tint(Theme.accentText)
-                                .accessibilityLabel("Remove \(meal.recipeName)")
+                            .fixedSize(horizontal: true, vertical: false)
+                            VStack(alignment: .trailing, spacing: 0) {
+                                bookedName(meal)
+                                rowControls(meal)
+                            }
                         }
+                        .draggable(PlannedMealDrag(id: meal.id)) { dragPreview(meal) }
                     }
                 }
             }
+        }
+        .dropSlot(key: slotKey(day, slot), target: $dropTarget) { items in
+            drop(items, on: day, slot: slot)
+        }
+    }
+
+    private func bookedName(_ meal: PlannedMeal) -> some View {
+        Text(meal.recipeName)
+            .font(.caption)
+            .foregroundStyle(Theme.textPrimary)
+    }
+
+    /// Servings, Move and Remove, in that order.
+    private func rowControls(_ meal: PlannedMeal) -> some View {
+        HStack(spacing: 16) {
+            Menu(CookFormat.servingsLabel(meal.servings)) {
+                ForEach(Self.servingOptions, id: \.self) { count in
+                    Button(CookFormat.servingsLabel(count)) { setServings(count, on: meal) }
+                }
+            }
+            .tint(Theme.accentText)
+            .minimumHitTarget()
+            .accessibilityLabel("Servings of \(meal.recipeName)")
+            .accessibilityValue(CookFormat.servingsLabel(meal.servings))
+            moveButton(meal)
+            Button("Remove") { remove(meal) }
+                .tint(Theme.accentText)
+                .accessibilityLabel("Remove \(meal.recipeName)")
+        }
+        .font(.subheadline)
+    }
+
+    // MARK: - Moving
+
+    /// "Move", visible on every booked meal: a drag is never the only way.
+    private func moveButton(_ meal: PlannedMeal) -> some View {
+        Button(PlanMove.title) { moving = meal }
+            .tint(Theme.accentText)
+            .minimumHitTarget()
+            .accessibilityLabel(PlanMove.moveTitle(meal.recipeName))
+    }
+
+    private func dragPreview(_ meal: PlannedMeal) -> some View {
+        Text(meal.recipeName)
+            .font(.subheadline)
+            .foregroundStyle(Theme.textPrimary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .liftCardBackground()
+    }
+
+    private func slotKey(_ day: String, _ slot: MealType) -> String { "\(day)|\(slot.rawValue)" }
+
+    private func drop(_ items: [PlannedMealDrag], on day: String, slot: MealType) -> Bool {
+        guard let id = items.first?.id, let meal = meals.first(where: { $0.id == id }) else { return false }
+        move(meal, to: day, slot: slot)
+        return true
+    }
+
+    /// Only the day and meal change; the id, and so the `cookPlanOwners`
+    /// entry, stay. A drop on the meal's own slot does nothing.
+    private func move(_ meal: PlannedMeal, to day: String, slot: MealType) {
+        guard PlanMove.move(meal, to: day, slot: slot, clientID: clientID, owners: owners) else { return }
+        try? context.save()
+        let message = PlanMove.announcement(meal.recipeName, day: day, slot: slot)
+        // After the sheet or the drag has gone, or VoiceOver talks over it.
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(600))
+            UIAccessibility.post(notification: .announcement, argument: message)
         }
     }
 
@@ -283,7 +403,8 @@ struct CookPlanView: View {
     /// both key off `meal.servings` -- a booking hard-coded to 1 always
     /// shopped for one serving regardless of how many the recipe actually
     /// yields per booking, and always sent `q:1` on the wire.
-    private static let servingOptions: [Double] = [0.5, 1, 1.5, 2, 3, 4]
+    /// Shared with Fill's review, whose servings menu is this one.
+    static let servingOptions: [Double] = [0.5, 1, 1.5, 2, 3, 4]
 
     private func setServings(_ count: Double, on meal: PlannedMeal) {
         meal.servings = count
@@ -402,5 +523,32 @@ struct CookPlanView: View {
               let map = try? JSONDecoder().decode([String: [String]].self, from: roadPicksData)
         else { return [] }
         return RoadPicks.normalise(map[clientID] ?? [])
+    }
+}
+
+/// A meal slot that takes a dragged meal: outlined in the accent while one is
+/// over it, no words.
+private extension View {
+    func dropSlot(key: String, target: Binding<String?>,
+                  perform: @escaping ([PlannedMealDrag]) -> Bool) -> some View {
+        self
+            .contentShape(Rectangle())
+            .dropDestination(for: PlannedMealDrag.self) { items, _ in
+                perform(items)
+            } isTargeted: { over in
+                if over {
+                    target.wrappedValue = key
+                } else if target.wrappedValue == key {
+                    target.wrappedValue = nil
+                }
+            }
+            .overlay {
+                if target.wrappedValue == key {
+                    RoundedRectangle(cornerRadius: 8)
+                        .stroke(Theme.accent, lineWidth: 2)
+                        .padding(-4)
+                        .allowsHitTesting(false)
+                }
+            }
     }
 }
