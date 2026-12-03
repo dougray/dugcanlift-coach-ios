@@ -28,7 +28,8 @@ enum PlanPrintout {
     /// Days in order, only those with a booking; a booking whose template has
     /// been deleted reads "Removed workout", as the week grid says it.
     static func days(weekDays: [String], sessions: [ScheduledSession], routines: [Routine],
-                     sides: PrescriptionSides, types: PrescriptionTypes) -> [Day] {
+                     sides: PrescriptionSides, types: PrescriptionTypes,
+                     effort: EffortScale = .rpe) -> [Day] {
         weekDays.compactMap { day in
             let booked = sessions.filter { $0.dayKey == day }
             guard !booked.isEmpty else { return nil }
@@ -38,7 +39,10 @@ enum PlanPrintout {
                 }
                 return Workout(name: routine.name, exercises: routine.orderedExercises.map { exercise in
                     Exercise(name: exercise.displayName,
-                             prescription: PrescriptionText.summary(exercise, sides: sides, types: types),
+                             // Effort reads as the cards read it: "@8", or
+                             // "RIR 2" under Connect's RIR.
+                             prescription: PrescriptionText.summary(exercise, sides: sides, types: types,
+                                                                    effort: effort),
                              note: exercise.note.flatMap { $0.isEmpty ? nil : $0 })
                 })
             })

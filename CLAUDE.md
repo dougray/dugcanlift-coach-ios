@@ -1432,3 +1432,63 @@ omitted when unknown. Recipes and planned meals get `saturatedFatG` for free,
 because `NutritionFacts` is encoded directly. Files written before any of this
 still restore. `WebLibraryImporter` reads the three from a web recipe's
 `nutritionPerServing` leniently: a non-number is unknown, not a failed import.
+
+## Tape measurements
+
+A client's tape measurements arrive on the day they were taken, as a day's `tm`
+(SHARE-FORMAT "Tape measurements"; spec: LIFT superproject
+`docs/superpowers/specs/2026-12-02-train-from-alpha-progression-design.md`,
+item 25). The kit reads `tm` (`WireDay.tm`, `TapeSite`, LiftKit 1.22.0)
+leniently: a `tm` that is not an object, a code it does not know, or a value
+that is not a finite number above 0 drops only itself, and the rest of the day
+stays. `TapeDisplay` is a port of Coach web's `coach/tape.js`, as Coach
+Android's `Tape.kt` is.
+
+- **Inches, always, as sent.** `TrainingDay.tapeData` is the wire's own JSON
+  (wire code to inches), read through `tape`, the outdoor pattern. A kilogram
+  client reads centimeters to one decimal, trimmed ("78 cm"), through
+  `ClientDisplay.tapeText`, at the point of display and nowhere else.
+- **A day holding only `tm` is still a day**, and days are replaced whole, so
+  a reading the client deleted goes with its day. It counts as the client
+  reporting in for the roster's "days since", as a body-weight-only day does
+  (Coach Android's call too); it is not a session (`sessionDays` lists sets and
+  outdoor days), Booked reads no training in it, and it is in no count.
+- **The migration** is lightweight: one optional property with no default on a
+  model Coach owns. `TapeMigrationTests` writes an on-disk store with the five
+  client-log models exactly as `main` declared them (`BeforeTape`, same entity
+  names, no `tapeData`) and opens it with `CoachSchema.models`; it was also
+  checked by installing over a real store.
+- **In a backup** a day carries `tape`, the backup's site names (`waist`,
+  `leftArm`, ...) to inches, omitted when none, never `{}` (BACKUP-FORMAT "The
+  Coach backup's tape"). `BackupTape` reads it as leniently as the wire and
+  never fails a restore; a file written before tape restores unchanged.
+- **The card** is "Tape measurements", under Bodyweight, only when a day has
+  tape: one line per site measured, in site order, `Waist 32.5 in · Nov 28
+  (33.5 in · Nov 3)` -- the latest, and the earliest in the log beside it, the
+  date in the reader's short form (`OutdoorDisplay.shortDayText`). At two
+  columns it spans both, so the Volume chart beside it is not left empty.
+  **Shown, never graded**: plain text, no color, no arrow, no "lost", no roster
+  column. `testNothingInTheTapeCardGrades` checks the words and scans the
+  card's and the roster's source.
+- `tape-share-link.txt` / `tape-share-expected.json` were written by LIFT web's
+  encoder and copied from Coach web unchanged (`TapeShareInteropTests`);
+  `tape-sites.json` is the kit's, pinned by its `.sha256`. Never regenerate
+  them.
+
+## Effort as RIR
+
+Connect → Training → "Show effort as RIR", off by default (spec item 27),
+stored per device under `effort` (`EffortSetting`, `@AppStorage`), not in the
+backup. The footer is Coach web's sentence, word for word. Every place Coach
+prints effort goes through the kit's `Effort`: a logged set in Sessions reads
+"@ RPE 8" or "@ RIR 2" (`ClientDisplay.loggedSetText`, Coach Android's words;
+Sessions printed no effort before), and a prescription, a Booked row and the
+printout read "@8" or "RIR 2" (`PrescriptionText`, `PlanAndLog`,
+`PlanPrintout`). The template editor's field is labelled RPE or RIR and a
+typed RIR stores `10 - RIR` (`EffortSetting.fieldValue` / `storedRPE`, through
+`OptionalNumberField` both ways, so the locale rule holds); outside 0 to 10 is
+refused, as Coach web refuses it. An RPE outside 0 to 10 keeps its RPE text in
+either scale. **Only the words change**: storage, the backup, every link and
+every encoder stay RPE, and `EffortDisplayTests` fails if an encoder, the
+backup or an importer so much as names `Effort`. `effort-cases.json` is the
+kit's, pinned by its `.sha256`.

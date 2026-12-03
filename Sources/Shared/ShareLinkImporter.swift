@@ -108,6 +108,10 @@ enum ShareLinkImporter {
         // `fx` as sent: the sender already multiplied by servings and counted
         // coverage, so nothing here re-adds it. Null totals stay null.
         day.nutrientTotals = wireDay.fx
+        // `tm`, inches as sent. The kit already dropped a `tm` that is not an
+        // object, an unknown code and a value that is not a number above 0,
+        // keeping the rest of the day; a day holding only tape is still a day.
+        day.tape = TapeDisplay.readings(wireDay.tm ?? [:]) { TapeSite(wireCode: $0) }
         context.insert(day)
         client.trainingDays.append(day)
 

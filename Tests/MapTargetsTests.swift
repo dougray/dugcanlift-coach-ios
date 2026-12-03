@@ -69,8 +69,8 @@ final class MapTargetsTests: XCTestCase {
     }
 
     /// The week-tools release (FillWeek, CopyName, Recipe/Routine.duplicated,
-    /// ShoppingList.build(portions:)), which carries the map products too.
-    /// An exact tag, never a branch or commit.
+    /// ShoppingList.build(portions:), Effort, TapeSite, WireDay.tm), which
+    /// carries the map products too. An exact tag, never a branch or commit.
     func testTheKitIsPinnedToTheWeekToolsRelease() throws {
         let yml = try projectYML()
         XCTAssertTrue(yml.contains("exactVersion: 1.22.0"))

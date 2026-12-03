@@ -225,9 +225,11 @@ enum PrescriptionText {
     ///
     /// Whole numbers are grouped in the reader's locale, as web's
     /// `toLocaleString()` and Android's `NumberFormat` group them; the tests
-    /// pin one only so they can assert a string. RPE is printed as JavaScript
-    /// prints a number -- "8", "8.5" -- because web writes it that way.
-    static func numbers(_ set: RoutinePrescribedSet, locale: Locale = .current) -> String {
+    /// pin one only so they can assert a string. Effort is the kit's
+    /// `Effort.inline` -- "@8", "@8.5", or "RIR 2" under Connect's RIR -- as
+    /// Coach web's `prescriptions.js` and Coach Android print it.
+    static func numbers(_ set: RoutinePrescribedSet, locale: Locale = .current,
+                        effort: EffortScale = .rpe) -> String {
         var bits: [String] = []
         // Through the editor field's own pounds first, so conversion noise
         // cannot turn the 22.5 the coach typed into 22.4999... and round down.
@@ -240,7 +242,9 @@ enum PrescriptionText {
         }
         if let metres = set.targetDistanceMeters { bits.append("\(whole(metres, locale)) m") }
         if let seconds = set.targetDurationSec { bits.append(duration(seconds)) }
-        if let rpe = set.targetRPE { bits.append("@\(script(rpe))") }
+        // "@8", or "RIR 2" when Connect shows effort as RIR. The template
+        // still stores RPE (`EffortSetting`).
+        if let rpe = set.targetRPE { bits.append(Effort.inline(rpe: rpe, scale: effort)) }
         return bits.isEmpty ? "as written" : bits.joined(separator: " · ")
     }
 
@@ -265,13 +269,6 @@ enum PrescriptionText {
         return formatter.string(from: NSNumber(value: rounded)) ?? "\(Int(rounded))"
     }
 
-    /// A number as JavaScript's `String(n)` writes it: no ".0" on a whole
-    /// number, and a "." decimal whatever the locale.
-    private static func script(_ value: Double) -> String {
-        if value == value.rounded(), abs(value) < 1e15 { return String(Int(value)) }
-        return String(value)
-    }
-
     /// " drop", " rest-pause", or nothing for a straight set.
     private static func kindSuffix(_ kind: SetKind?) -> String {
         kind.map { " \($0.label)" } ?? ""
@@ -280,8 +277,8 @@ enum PrescriptionText {
     /// The same, with the side it names and its kind: "30 × 8 L",
     /// "50 × 10 drop", "30 × 12 L drop". Nothing added for both, or straight.
     static func text(_ set: RoutinePrescribedSet, side: SetSide?, kind: SetKind? = nil,
-                     locale: Locale = .current) -> String {
-        numbers(set, locale: locale) + (side.map { " \($0.shortLabel)" } ?? "") + kindSuffix(kind)
+                     locale: Locale = .current, effort: EffortScale = .rpe) -> String {
+        numbers(set, locale: locale, effort: effort) + (side.map { " \($0.shortLabel)" } ?? "") + kindSuffix(kind)
     }
 
     /// What a set prescribes, for deciding whether every set matches. Web
@@ -314,7 +311,8 @@ enum PrescriptionText {
     /// One line for an exercise: "3 × 225 × 5", "3 × 30 × 8 each side",
     /// "3 × 30 × 8 each side + 1 L", "185 × 5, 185 × 5, 95 × 10 R".
     static func summary(_ exercise: RoutineExercise, sides: PrescriptionSides,
-                        types: PrescriptionTypes, locale: Locale = .current) -> String {
+                        types: PrescriptionTypes, locale: Locale = .current,
+                        effort: EffortScale = .rpe) -> String {
         let sets = exercise.orderedSets
         guard !sets.isEmpty else { return "no sets yet" }
         let named = sets.map { sides.side(of: $0) }
@@ -322,19 +320,19 @@ enum PrescriptionText {
         let rows: [Row] = sets.indices.map { (set: sets[$0], side: named[$0], kind: kinds[$0]) }
         let plain = rows.filter { $0.side == nil }
         guard sides.isEachSide(exercise), !plain.isEmpty else {
-            return list(rows) { text($0.set, side: $0.side, kind: $0.kind, locale: locale) }
+            return list(rows) { text($0.set, side: $0.side, kind: $0.kind, locale: locale, effort: effort) }
         }
 
         // The each-side line's unit: a set's numbers and its kind, without
         // its side, which is said once for the whole exercise.
-        let plainText: (Row) -> String = { numbers($0.set, locale: locale) + kindSuffix($0.kind) }
+        let plainText: (Row) -> String = { numbers($0.set, locale: locale, effort: effort) + kindSuffix($0.kind) }
         let same = allSame(plain) ? plainText(plain[0]) : nil
 
         // The named extras, grouped by what they say, in the order they appear.
         var groups: [(side: SetSide, text: String, kind: String, count: Int)] = []
         for row in rows {
             guard let side = row.side else { continue }
-            let text = numbers(row.set, locale: locale)
+            let text = numbers(row.set, locale: locale, effort: effort)
             let kind = kindSuffix(row.kind)
             if let index = groups.firstIndex(where: { $0.side == side && $0.text == text && $0.kind == kind }) {
                 groups[index].count += 1

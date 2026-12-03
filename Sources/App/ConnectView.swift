@@ -9,6 +9,7 @@ struct ConnectView: View {
     @Environment(\.modelContext) private var context
     @AppStorage("coachName") private var coachName = ""
     @AppStorage("coachEmail") private var coachEmail = ""
+    @AppStorage(EffortSetting.key) private var effortRaw = EffortScale.rpe.rawValue
 
     @State private var showingExporter = false
     @State private var showingImporter = false
@@ -30,6 +31,24 @@ struct ConnectView: View {
             } footer: {
                 Text("System follows your phone's light or dark setting.")
             }
+
+            // How effort reads on every screen here: a client's logged sets,
+            // Booked, the workout cards, the printout and the template
+            // editor's field. Only the words change; what is stored and sent
+            // stays RPE (`EffortSetting`).
+            Section {
+                Toggle(EffortSetting.toggleLabel, isOn: Binding(
+                    get: { EffortSetting.scale(effortRaw) == .rir },
+                    set: { effortRaw = ($0 ? EffortScale.rir : .rpe).rawValue }))
+                    .tint(Theme.accent)
+                    .foregroundStyle(Theme.textPrimary)
+            } header: {
+                Text("Training")
+                    .foregroundStyle(Theme.textSecondary)
+            } footer: {
+                Text(EffortSetting.footer)
+            }
+            .listRowBackground(Theme.surface)
 
             Section {
                 TextField("Name", text: $coachName)

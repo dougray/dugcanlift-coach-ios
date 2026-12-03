@@ -1,4 +1,5 @@
 import Foundation
+import LiftCore
 
 /// Pure display-formatting helpers for `ClientDetailView` and `RosterView` —
 /// kept free of SwiftUI so they can be unit-tested directly.
@@ -37,6 +38,26 @@ enum ClientDisplay {
     static func weightWithUnit(lb: Double?, unit: String) -> String {
         let value = weightText(lb: lb, unit: unit)
         return value == "—" ? value : "\(value) \(unit)"
+    }
+
+    /// A tape reading for `unit`: "32.5 in", or centimeters to one decimal,
+    /// trimmed, for a kilogram client ("78 cm"). Inches are what is stored;
+    /// this converts at the point of display, as `weightText` does.
+    static func tapeText(inches: Double, unit: String) -> String {
+        TapeDisplay.valueText(inches: inches, unit: unit)
+    }
+
+    /// One logged set in the Sessions log: "Back Squat: 185 lb × 5 L @ RPE 8",
+    /// or "@ RIR 2" when Connect shows effort as RIR -- Coach Android's
+    /// `formatSetLine` words, through the kit's `Effort`, which keeps an RPE
+    /// outside 0 to 10 as RPE under either scale. The stored value is RPE
+    /// either way. A per-side set says which side; a two-sided one says
+    /// nothing new.
+    static func loggedSetText(_ set: ExerciseSet, unit: String, effort: EffortScale) -> String {
+        var text = "\(set.exerciseName): \(weightWithUnit(lb: set.weightLb, unit: unit)) × \(set.reps ?? 0)"
+            + (set.side.map { " \($0.shortLabel)" } ?? "")
+        if let rpe = set.rpe { text += " @ \(Effort.labeled(rpe: rpe, scale: effort))" }
+        return text
     }
 
     /// The lift without its side -- `"name|equipment"`, which is how the

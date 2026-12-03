@@ -33,6 +33,10 @@ struct ClientDetailView: View {
     /// the offer button: a download hides the button, and a sheet attached to
     /// it would go with it.
     @State private var presentingStreets = false
+    /// Connect's "Show effort as RIR". Only the words change: what is stored
+    /// and sent stays RPE (`EffortSetting`).
+    @AppStorage(EffortSetting.key) private var effortRaw = EffortScale.rpe.rawValue
+    private var effort: EffortScale { EffortSetting.scale(effortRaw) }
 
     private var sortedDays: [TrainingDay] {
         client.trainingDays.sorted { $0.dayKey < $1.dayKey }
@@ -57,6 +61,8 @@ struct ClientDetailView: View {
         let lastImported: Date
         let days: Int
         let plans: [String]
+        /// The Booked rows say effort as Connect does, so a change re-reads them.
+        let effort: String
     }
 
     private var bookedKey: BookedKey {
@@ -64,7 +70,8 @@ struct ClientDetailView: View {
                   days: client.trainingDays.count,
                   plans: sentPlans.filter { $0.clientID == client.id }
                       .map { "\($0.id.uuidString)@\($0.sentAtEpochSec)" }
-                      .sorted())
+                      .sorted(),
+                  effort: effortRaw)
     }
 
     var body: some View {
@@ -84,7 +91,7 @@ struct ClientDetailView: View {
             // A removed client's page must not be read again, here least of
             // all: this reads the days of a `Client` that may be gone.
             guard !removed else { return }
-            booked = PlanAndLog.compare(client: client, in: context)
+            booked = PlanAndLog.compare(client: client, in: context, effort: effort)
         }
     }
 
@@ -94,6 +101,7 @@ struct ClientDetailView: View {
                 volumeChart
                 fuelChart
                 bodyweightChart
+                tapeCard
                 oneRepMaxChart
                 outdoorSection(wide: false)
                 weekTable
@@ -180,6 +188,15 @@ struct ClientDetailView: View {
             GridRow {
                 volumeChart
                 bodyweightChart
+            }
+            // Under body weight, across both columns: a card of plain lines,
+            // as tall as the sites measured, would leave the Volume chart
+            // beside it mostly empty.
+            if !tapeLines.isEmpty {
+                GridRow {
+                    tapeCard
+                        .gridCellColumns(2)
+                }
             }
             GridRow {
                 fuelChart
@@ -310,6 +327,36 @@ struct ClientDetailView: View {
             .chartYScale(domain: .automatic(includesZero: false))
             .frame(height: 180)
             .fillsGridCell()
+        }
+    }
+
+    // MARK: - Tape measurements
+
+    /// The latest reading per site and the earliest beside it, in the client's
+    /// unit (`TapeDisplay.lines`). A client sends a few readings a month, so
+    /// reading every day for them is cheap.
+    private var tapeLines: [String] {
+        TapeDisplay.lines(of: client.trainingDays, unit: unit)
+    }
+
+    /// Beside body weight, only when a day the client sent has tape. **Shown,
+    /// never graded**: plain lines in the ordinary text style, with nothing
+    /// saying which way a measurement went, and no roster column anywhere.
+    @ViewBuilder
+    private var tapeCard: some View {
+        let lines = tapeLines
+        if !lines.isEmpty {
+            LiftCard(title: "Tape measurements") {
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(lines, id: \.self) { line in
+                        Text(line)
+                            .font(.subheadline.monospacedDigit())
+                            .foregroundStyle(Theme.textPrimary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
     }
 
@@ -598,10 +645,9 @@ struct ClientDetailView: View {
                     let outdoor = OutdoorDisplay.activities(day.outdoor)
                     DisclosureGroup {
                         ForEach(day.sets) { set in
-                            // "185 lb × 5 L" -- a per-side set says which
-                            // side; a two-sided one says nothing new.
-                            Text("\(set.exerciseName): \(ClientDisplay.weightWithUnit(lb: set.weightLb, unit: unit)) × \(set.reps ?? 0)"
-                                 + (set.side.map { " \($0.shortLabel)" } ?? ""))
+                            // "185 lb × 5 L @ RPE 8" -- a per-side set says
+                            // which side; effort reads as Connect says.
+                            Text(ClientDisplay.loggedSetText(set, unit: unit, effort: effort))
                                 .font(.caption)
                                 .foregroundStyle(Theme.textSecondary)
                         }

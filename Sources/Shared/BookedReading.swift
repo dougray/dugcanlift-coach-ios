@@ -100,7 +100,8 @@ extension PlanAndLog {
     /// window they chose to send.
     static func compare(client: Client, in context: ModelContext,
                         today: String = DayKey.string(from: .now),
-                        weeks: Int = 8, locale: Locale = .current) -> Result {
+                        weeks: Int = 8, locale: Locale = .current,
+                        effort: EffortScale = .rpe) -> Result {
         compare(clientID: client.id,
                 sentPlans: storedPlans(for: client.id, in: context),
                 days: loggedDays(of: client),
@@ -108,6 +109,7 @@ extension PlanAndLog {
                 unit: client.displayUnit,
                 today: today,
                 weeks: weeks,
-                locale: locale)
+                locale: locale,
+                effort: effort)
     }
 }

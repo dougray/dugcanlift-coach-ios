@@ -459,6 +459,48 @@ enum BackupCodec {
         /// `nutrientTotals`, name and shape. Absent when the day has none, and in
         /// every file written before it, which means the same thing.
         var nutrientTotals: BackupNutrientTotals?
+        /// The day's tape measurements, BACKUP-FORMAT's site names (`waist`,
+        /// `leftArm`, ...) to inches -- the names Coach web and Coach Android
+        /// write. Omitted when none, never `{}`; absent in every file written
+        /// before tape, which means the same thing.
+        var tape: BackupTape?
+    }
+
+    /// `{"waist": 32.5, "leftArm": 14.75}`, read as leniently as the kit reads
+    /// the wire's `tm`: not an object is no tape, and a name nobody knows or a
+    /// value that is not a number above 0 drops only itself. Never fatal --
+    /// a junk `tape` must not cost a coach the rest of the restore.
+    struct BackupTape: Codable {
+        var readings: [TapeSite: Double]
+
+        init(_ readings: [TapeSite: Double]) { self.readings = readings }
+
+        /// nil for a day with no readings, so the key is omitted.
+        static func written(_ readings: [TapeSite: Double]) -> BackupTape? {
+            readings.isEmpty ? nil : BackupTape(readings)
+        }
+
+        init(from decoder: Decoder) throws {
+            let raw = (try? decoder.singleValueContainer().decode([String: LenientNumber].self)) ?? [:]
+            readings = TapeDisplay.readings(raw.compactMapValues(\.value)) { TapeSite(rawValue: $0) }
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var c = encoder.singleValueContainer()
+            try c.encode(Dictionary(uniqueKeysWithValues: readings.map { ($0.key.rawValue, $0.value) }))
+        }
+
+        /// A number, or nil for anything else, so one bad value cannot fail
+        /// the object. A bool is not a number here, though Foundation would
+        /// read `true` as 1.
+        struct LenientNumber: Decodable {
+            let value: Double?
+            init(from decoder: Decoder) throws {
+                let c = try decoder.singleValueContainer()
+                if (try? c.decode(Bool.self)) != nil { value = nil; return }
+                value = try? c.decode(Double.self)
+            }
+        }
     }
 
     /// Coach Android's `DayNutrientTotals` JSON exactly: all seven keys, an
@@ -623,7 +665,8 @@ enum BackupCodec {
                             BackupOutdoorActivity(type: $0.type, durationSec: $0.durationSec,
                                                   distanceMeters: $0.distanceMeters, climbMeters: $0.climbMeters)
                         },
-                        nutrientTotals: day.nutrientTotals.map(BackupNutrientTotals.init)
+                        nutrientTotals: day.nutrientTotals.map(BackupNutrientTotals.init),
+                        tape: BackupTape.written(day.tape)
                     )
                 },
                 exportedAtEpochSec: client.exportedAtEpochSec,
@@ -729,6 +772,7 @@ enum BackupCodec {
                                         distanceMeters: $0.distanceMeters, climbMeters: $0.climbMeters)
                 }
                 day.nutrientTotals = backupDay.nutrientTotals?.wire
+                day.tape = backupDay.tape?.readings ?? [:]
                 context.insert(day)
                 client.trainingDays.append(day)
 

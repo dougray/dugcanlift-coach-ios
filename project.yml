@@ -14,7 +14,8 @@ packages:
   LiftKit:
     url: https://github.com/dougray/dugcanlift-kit
     # 1.22.0 is the week-tools release (FillWeek, CopyName,
-    # Recipe/Routine.duplicated, ShoppingList.build(portions:)).
+    # Recipe/Routine.duplicated, ShoppingList.build(portions:), Effort,
+    # TapeSite, WireDay.tm).
     exactVersion: 1.22.0
 
 options:
