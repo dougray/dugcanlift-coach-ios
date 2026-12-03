@@ -269,7 +269,7 @@ struct CookView: View {
             .fontWeight(.semibold)
             .accessibilityLabel("Cook \(recipe.name)")
         let edit = Button("Edit") { editingIsNew = false; editing = recipe }
-        let duplicate = Button(Duplication.title) { duplicate(recipe) }
+        let copy = Button(Duplication.title) { duplicate(recipe) }
             .accessibilityLabel(Duplication.accessibilityLabel(recipe.name))
         // The recipe as plain text, for the share sheet or paper. Neither is
         // a send; neither records.
@@ -282,12 +282,12 @@ struct CookView: View {
         let delete = Button("Delete", role: .destructive) { confirmingDelete = recipe }
         return ViewThatFits(in: .horizontal) {
             HStack(spacing: 18) {
-                cook; edit; duplicate; share; print
+                cook; edit; copy; share; print
                 Spacer(minLength: 0)
                 delete
             }
             VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 18) { cook; edit; duplicate; Spacer(minLength: 0) }
+                HStack(spacing: 18) { cook; edit; copy; Spacer(minLength: 0) }
                 HStack(spacing: 18) { share; print; Spacer(minLength: 0); delete }
             }
         }
