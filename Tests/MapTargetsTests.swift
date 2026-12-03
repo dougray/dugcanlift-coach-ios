@@ -68,15 +68,13 @@ final class MapTargetsTests: XCTestCase {
         }
     }
 
-    /// The week-tools kit (FillWeek, CopyName, Recipe/Routine.duplicated,
+    /// The week-tools release (FillWeek, CopyName, Recipe/Routine.duplicated,
     /// ShoppingList.build(portions:)), which carries the map products too.
-    /// Pinned by commit while the Cook week tools PR is a draft; before it
-    /// leaves draft this becomes `exactVersion: 1.22.0` and no `revision:`,
-    /// because a release is an exact tag, never a branch or commit.
-    func testTheKitIsPinnedToTheWeekToolsKit() throws {
+    /// An exact tag, never a branch or commit.
+    func testTheKitIsPinnedToTheWeekToolsRelease() throws {
         let yml = try projectYML()
-        XCTAssertTrue(yml.contains("revision: 4764a10927fb7cd8901c104efabc3e0263f33e9b"))
-        XCTAssertFalse(yml.contains("exactVersion:"))
+        XCTAssertTrue(yml.contains("exactVersion: 1.22.0"))
+        XCTAssertFalse(yml.contains("revision:"))
     }
 
     // MARK: the route card's offer

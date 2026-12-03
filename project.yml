@@ -13,10 +13,9 @@ packages:
   # this line, never something that happens on a `swift package update`.
   LiftKit:
     url: https://github.com/dougray/dugcanlift-kit
-    # The week-tools-kit branch by commit while this PR is a draft (FillWeek,
-    # CopyName, Recipe/Routine.duplicated, ShoppingList.build(portions:));
-    # the exact 1.22.0 tag before it leaves draft.
-    revision: 4764a10927fb7cd8901c104efabc3e0263f33e9b
+    # 1.22.0 is the week-tools release (FillWeek, CopyName,
+    # Recipe/Routine.duplicated, ShoppingList.build(portions:)).
+    exactVersion: 1.22.0
 
 options:
   bundleIdPrefix: com.dugcanlift
