@@ -33,4 +33,19 @@ final class CookPlanViewRebuildKeyTests: XCTestCase {
             "protein changed from 20g to 40g with calories held steady -- the " +
             "rebuild key must move or the share link ships stale macros")
     }
+
+    /// The key already carries each booking's day and slot, so a meal moved
+    /// in Cook → Plan (`PlanMove`) sends a different link.
+    func testAMoveMovesTheKey() throws {
+        let r = recipe(protein: 20)
+        let meal = PlannedMeal(recipe: r, mealType: .lunch,
+                               plannedFor: try XCTUnwrap(DayKey.date(from: "2026-09-15")))
+        let before = CookPlanView.rebuildKey(clientID: "client-1", weekStart: "2026-09-14", coachName: "Doug",
+                                             mine: [meal], used: [r])
+        XCTAssertTrue(PlanMove.move(meal, to: "2026-09-16", slot: .dinner, clientID: "client-1",
+                                    owners: [meal.id.uuidString: "client-1"]))
+        let after = CookPlanView.rebuildKey(clientID: "client-1", weekStart: "2026-09-14", coachName: "Doug",
+                                            mine: [meal], used: [r])
+        XCTAssertNotEqual(before, after)
+    }
 }
