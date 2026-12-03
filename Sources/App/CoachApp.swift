@@ -15,7 +15,20 @@ struct CoachApp: App {
         WindowGroup {
             RootView()
         }
-        .modelContainer(for: CoachSchema.models)
+        .coachModelContainer()
         .commands { CoachCommands() }
+    }
+}
+
+private extension Scene {
+    /// The store. A debug build launched with `-coachUITestSample` gets the
+    /// in-memory sample instead (`UITestSample`); a release build has no such
+    /// path at all.
+    func coachModelContainer() -> some Scene {
+        #if DEBUG
+        return modelContainer(UITestSample.isOn ? UITestSample.shared : UITestSample.live)
+        #else
+        return modelContainer(for: CoachSchema.models)
+        #endif
     }
 }
