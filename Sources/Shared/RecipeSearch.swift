@@ -22,4 +22,12 @@ enum RecipeSearch {
     static func filter(_ recipes: [Recipe], query: String) -> [Recipe] {
         recipes.filter { matches($0, query: query) }
     }
+
+    /// The recipes the list shows: the search text AND the tag chip (nil is
+    /// All). "Add all to the list" adds exactly these, so it can never reach a
+    /// recipe the coach could not see.
+    static func shown(_ recipes: [Recipe], query: String, chip: String?,
+                      tags: [UUID: [String]]) -> [Recipe] {
+        filter(recipes, query: query).filter { RecipeTags.matches(tags[$0.id] ?? [], chip: chip) }
+    }
 }

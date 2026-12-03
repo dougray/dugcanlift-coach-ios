@@ -212,6 +212,25 @@ enum ClientShoppingList {
         ShoppingList.build(recipe: recipe, servings: servings).map(ShoppingList.addedItemText)
     }
 
+    // MARK: - Add all to the list (a tag's recipes at once)
+
+    static let addAllTitle = "Add all to the list"
+    static let noIngredientsLine = "No ingredients"
+
+    /// "Thanksgiving · 5 recipes", under the sheet's title.
+    static func addAllSubtitle(tag: String, count: Int) -> String {
+        "\(tag) · \(count) \(count == 1 ? "recipe" : "recipes")"
+    }
+
+    /// What "Add all to the list" adds: the recipes shown, each at its own
+    /// servings, as **one** set of lines through the kit's
+    /// `ShoppingList.build(portions:)` -- the aggregate the plan's list and
+    /// "Add ingredients" use -- so a recipe here gives exactly the lines it
+    /// would there, and two recipes needing onions give one onion line.
+    static func addAllTexts(_ portions: [(recipe: Recipe, servings: Double)]) -> [String] {
+        ShoppingList.build(portions: portions).map(ShoppingList.addedItemText)
+    }
+
     // MARK: - Writing (the caller saves)
 
     /// Adds a typed line. An empty field adds nothing.
@@ -234,6 +253,20 @@ enum ClientShoppingList {
         guard !clientID.isEmpty else { return 0 }
         var count = 0
         for text in ingredientTexts(of: recipe, servings: servings) {
+            if add(text, clientID: clientID, at: date, in: context) != nil { count += 1 }
+        }
+        return count
+    }
+
+    /// Adds the aggregate of several recipes for one client, as added lines,
+    /// and returns how many went in. Like "Add ingredients", the lines never
+    /// merge with what the list already holds.
+    @discardableResult
+    static func addAll(_ portions: [(recipe: Recipe, servings: Double)], clientID: String,
+                       at date: Date = .now, in context: ModelContext) -> Int {
+        guard !clientID.isEmpty else { return 0 }
+        var count = 0
+        for text in addAllTexts(portions) {
             if add(text, clientID: clientID, at: date, in: context) != nil { count += 1 }
         }
         return count
