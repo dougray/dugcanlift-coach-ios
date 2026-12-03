@@ -22,6 +22,10 @@ struct RecipeEditorView: View {
     @State private var ingredientText = ""
     @State private var stepText = ""
     @State private var macros = MacroFields()
+    /// The recipe's tags, staged like every other field and written to
+    /// `RecipeTagStore` on Done only.
+    @State private var tags = TagsDraft()
+    @AppStorage(RecipeTagStore.storageKey) private var tagsData = Data()
     @State private var tally = MacroTally()
 
     @State private var query = ""
@@ -59,11 +63,12 @@ struct RecipeEditorView: View {
     private struct Snapshot: Equatable {
         var name, servings, ingredients, steps, totalWeight: String
         var macros: MacroFields
+        var tags: TagsDraft
     }
 
     private var current: Snapshot {
         Snapshot(name: nameText, servings: servingsText, ingredients: ingredientText,
-                 steps: stepText, totalWeight: totalWeightText, macros: macros)
+                 steps: stepText, totalWeight: totalWeightText, macros: macros, tags: tags)
     }
 
     /// Swiping the sheet down threw away a long recipe without a word, and on
@@ -159,6 +164,11 @@ struct RecipeEditorView: View {
                 Section("Method") {
                     TextEditor(text: $stepText).frame(minHeight: 100)
                 }
+
+                // Never in a plan link, a total or the shopping list: tags
+                // only find a recipe again (`RecipeTagStore`).
+                TagsField(draft: $tags,
+                          chips: RecipeTags.chips(Array(RecipeTagStore.decode(tagsData).values)))
             }
             .navigationTitle("Recipe")
             .toolbar {
@@ -330,6 +340,7 @@ struct RecipeEditorView: View {
             .joined(separator: "\n")
         stepText = recipe.steps.joined(separator: "\n")
         macros.loadExisting(recipe.nutritionPerServing)
+        tags = TagsDraft(RecipeTagStore(defaults: .standard).tags(for: recipe.id))
         // Canonical grams on the model, converted for display only -- the same
         // "convert at the view layer and nowhere else" rule `ClientDisplay`
         // follows for a client's bodyweight.
@@ -397,6 +408,7 @@ struct RecipeEditorView: View {
         }
 
         try? context.save()
+        tags.save(for: recipe.id, in: RecipeTagStore(defaults: .standard))
         finished = true
         dismiss()
     }

@@ -175,6 +175,10 @@ enum BackupCodec {
         /// spelling as `Recipe.totalWeightGrams`, Coach web and Coach Android,
         /// so a weight survives moving between any of them.
         var totalWeightGrams: Double?
+        /// The recipe's tags (`RecipeTagStore`), omitted when it has none and
+        /// read leniently. The same key in every build's file. Unioned into a
+        /// recipe this device already has, never removing one.
+        var tags: RecipeTagStore.FileTags?
     }
 
     private struct BackupMeal: Codable {
@@ -561,6 +565,7 @@ enum BackupCodec {
         // store -- see `RoadPicks`. Written as they are stored: an object of
         // lists, omitted entirely when a coach has marked none.
         let picks = RoadPicks.load(from: defaults)
+        let tags = RecipeTagStore(defaults: defaults).all()
         // A row whose payload will not parse is left out rather than written
         // as a string: this key is an object in every other Coach's file, and
         // a shape only this app can read is worse than one send going missing.
@@ -640,7 +645,8 @@ enum BackupCodec {
                             .sorted { $0.sortOrder < $1.sortOrder }
                             .map(\.rawText),
                          nutritionPerServing: recipe.nutritionPerServing,
-                         totalWeightGrams: recipe.totalWeightGrams)
+                         totalWeightGrams: recipe.totalWeightGrams,
+                         tags: .written(tags[recipe.id] ?? []))
         }, meals: meals.map { meal in
             BackupMeal(id: meal.id, recipeID: meal.recipeID, recipeName: meal.recipeName,
                       dayKey: meal.dayKey, meal: meal.mealType.rawValue, servings: meal.servings,
@@ -764,6 +770,12 @@ enum BackupCodec {
         // because an older backup must not delete newer work on this device.
         // The inconsistency is deliberate and documented in CLAUDE.md.
         let existingRecipes = Set(try context.fetch(FetchDescriptor<Recipe>()).map(\.id))
+        // Tags are the one field merged into a recipe the device already has:
+        // its own first, then the file's not already there ignoring case.
+        // Written after the save below, so a failed restore leaves none behind.
+        let fileTags = (backup.recipes ?? []).compactMap { row in
+            row.tags.map { (row.id, $0.values) }
+        }.filter { !$0.1.isEmpty }
         for row in backup.recipes ?? [] where !existingRecipes.contains(row.id) {
             let recipe = Recipe(name: row.name, servings: row.servings, steps: row.steps,
                                 nutritionPerServing: row.nutritionPerServing)
@@ -906,6 +918,9 @@ enum BackupCodec {
         }
 
         try context.save()
+
+        let tagStore = RecipeTagStore(defaults: defaults)
+        for (id, tags) in fileTags { tagStore.union(tags, into: id) }
     }
 }
 

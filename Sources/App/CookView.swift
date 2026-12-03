@@ -17,6 +17,7 @@ struct CookView: View {
     @State private var showingBookmarklet = false
     @State private var browsingCatalogue = false
     @State private var pasting = false
+    @State private var pastingFromPhotos = false
     @State private var section: Section = .recipes
     /// The recipe whose Delete was tapped, waiting on the alert. Delete used
     /// to be instant, and it also empties every week the recipe was planned
@@ -24,11 +25,6 @@ struct CookView: View {
     @State private var confirmingDelete: Recipe?
     @Query private var plannedMeals: [PlannedMeal]
 
-    /// Mirrors `CookPlanView`'s own `@AppStorage("cookPlanOwners")` --
-    /// deleting a recipe here orphans its `PlannedMeal`s (see `delete(_:)`),
-    /// and this needs write access to the same blob so a deleted meal's
-    /// ownership entry does not outlive the meal itself.
-    @AppStorage("cookPlanOwners") private var ownersData = Data()
 
     // Owned here, not by the child screens: CookView's section switch gives
     // each branch its own subtree, so @State living below would be torn down
@@ -53,6 +49,16 @@ struct CookView: View {
     /// seconds. Said on the card rather than in an alert, so nothing is
     /// presented over a recipe review waiting to open (`RecipeReviewQueue`).
     @State private var addedNotice: AddedNotice?
+    /// The recipe open in Cook mode, and the one its no-steps Edit button
+    /// asked for, opened once the cover has gone (one presentation at a time).
+    @State private var cooking: Recipe?
+    @State private var editAfterCooking: Recipe?
+    /// Every recipe's tags (`RecipeTagStore`), observed so a save in the
+    /// editor redraws the chips and the cards.
+    @AppStorage(RecipeTagStore.storageKey) private var tagsData = Data()
+    /// The selected tag chip; nil is All. One at a time, in memory only, and
+    /// left alone by a section change -- unlike the search text.
+    @State private var tagChip: String?
 
     private struct AddedNotice: Equatable {
         let recipeID: UUID
@@ -103,8 +109,26 @@ struct CookView: View {
             // `.liftAppearance()` on every sheet: a sheet is its own
             // presentation and does not inherit the app's Light/Dark choice.
             .sheet(item: $editing) { RecipeEditorView(recipe: $0, isNew: editingIsNew).liftAppearance() }
+            .fullScreenCover(item: $cooking, onDismiss: {
+                // The no-steps Edit button: the editor opens once Cook mode
+                // has gone, never on top of it.
+                if let recipe = editAfterCooking {
+                    editAfterCooking = nil
+                    editingIsNew = false
+                    editing = recipe
+                }
+            }) { recipe in
+                CookModeView(recipe: recipe) {
+                    editAfterCooking = recipe
+                    cooking = nil
+                }
+                .liftAppearance()
+            }
             .sheet(isPresented: $browsingCatalogue) { RecipeCatalogView().liftAppearance() }
             .sheet(isPresented: $pasting) { RecipePasteImportView().liftAppearance() }
+            .sheet(isPresented: $pastingFromPhotos) {
+                RecipePasteImportView(startWithPhotos: true).liftAppearance()
+            }
             .sheet(isPresented: $showingFromSafari) { FromSafariView().liftAppearance() }
             .sheet(isPresented: $showingBookmarklet) { BrowserBookmarkletView().liftAppearance() }
             .sheet(item: $addingToList) { recipe in
@@ -168,7 +192,13 @@ struct CookView: View {
     private var library: some View {
         AdaptiveScrollPage { width in
             let columns = AdaptiveLayout.columns(for: width, minColumnWidth: 280, maxColumns: 4)
+            let tagsByID = RecipeTagStore.decode(tagsData)
+            let chips = RecipeTags.chips(recipes.map { tagsByID[$0.id] ?? [] })
+            // The search text AND the chip: both narrow the same list. A chip
+            // whose last recipe has gone reads as All (`selection(after:)`).
+            let chip = RecipeTags.selection(after: tagChip, chips: chips)
             let shown = RecipeSearch.filter(recipes, query: recipeQuery)
+                .filter { RecipeTags.matches(tagsByID[$0.id] ?? [], chip: chip) }
             if recipes.isEmpty {
                 LiftCard(title: "Recipes") {
                     Text("No recipes yet. Write the ones you actually give clients — "
@@ -185,8 +215,9 @@ struct CookView: View {
 
             if !recipes.isEmpty {
                 searchField
+                if !chips.isEmpty { tagChips(chips, selected: chip) }
                 if shown.isEmpty {
-                    Text("No recipe matches \"\(recipeQuery.trimmingCharacters(in: .whitespaces))\".")
+                    Text(noMatchLine(chip: chip))
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -199,8 +230,17 @@ struct CookView: View {
                             Text(macroLine(recipe))
                                 .font(.caption)
                                 .foregroundStyle(Theme.textSecondary)
+                            if let tags = tagsByID[recipe.id], !tags.isEmpty {
+                                Text(tags.joined(separator: " · "))
+                                    .font(.caption)
+                                    .foregroundStyle(Theme.accentText)
+                                    .accessibilityLabel("\(RecipeTagStore.tagsTitle): \(tags.joined(separator: ", "))")
+                            }
                             Spacer(minLength: 0)
-                            HStack(spacing: 20) {
+                            HStack(spacing: 18) {
+                                Button(CookModeView.cookTitle) { cooking = recipe }
+                                    .fontWeight(.semibold)
+                                    .accessibilityLabel("Cook \(recipe.name)")
                                 Button("Edit") { editingIsNew = false; editing = recipe }
                                 // The recipe as plain text, for the share sheet
                                 // or paper. Neither is a send; neither records.
@@ -254,6 +294,32 @@ struct CookView: View {
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(6))
             if addedNotice == notice { withAnimation { addedNotice = nil } }
+        }
+    }
+
+    /// All, then one chip per tag in use, most-used first (`RecipeTags.chips`).
+    /// Scrolls sideways when the tags outgrow the line.
+    private func tagChips(_ chips: [String], selected: String?) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                LiftChip(label: RecipeTagStore.allTitle, isSelected: selected == nil) { tagChip = nil }
+                ForEach(chips, id: \.self) { tag in
+                    LiftChip(label: tag, isSelected: selected == tag) { tagChip = tag }
+                }
+            }
+        }
+        .tint(Theme.accentText)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(RecipeTagStore.tagsTitle)
+    }
+
+    private func noMatchLine(chip: String?) -> String {
+        let query = recipeQuery.trimmingCharacters(in: .whitespaces)
+        switch (query.isEmpty, chip) {
+        case (false, nil): return "No recipe matches \"\(query)\"."
+        case (false, let tag?): return "No recipe tagged \(tag) matches \"\(query)\"."
+        case (true, let tag?): return "No recipe is tagged \(tag)."
+        case (true, nil): return ""
         }
     }
 
@@ -326,6 +392,8 @@ struct CookView: View {
             // hands over what Safari's share sheet does.
             Button("Send recipes from your browser") { showingBookmarklet = true }
             Button("Paste a recipe") { pasting = true }
+            // Read on the device by Vision, into the same caption editor.
+            Button(PhotoImport.title) { pastingFromPhotos = true }
         }
         .tint(Theme.accentText)
     }
@@ -386,10 +454,22 @@ struct CookView: View {
     /// gone -- but it violates the ownership contract this key is, and the
     /// fix is a few lines.
     private func delete(_ recipe: Recipe) {
+        Self.delete(recipe, in: context, defaults: .standard)
+    }
+
+    /// The delete itself, static so a test can run it against an isolated
+    /// `UserDefaults` suite: the recipe, the meals planned from it, their
+    /// `cookPlanOwners` entries and the recipe's tags (`RecipeTagStore`), so
+    /// no side-car entry outlives the recipe it names.
+    static func delete(_ recipe: Recipe, in context: ModelContext, defaults: UserDefaults) {
         let orphans = ((try? context.fetch(FetchDescriptor<PlannedMeal>())) ?? [])
             .filter { $0.recipeID == recipe.id }
         for meal in orphans { context.delete(meal) }
-        ownersData = Self.sweepOwners(ownersData, removing: orphans.map(\.id))
+        if !orphans.isEmpty {
+            let owners = defaults.data(forKey: MealOwners.key) ?? Data()
+            defaults.set(sweepOwners(owners, removing: orphans.map(\.id)), forKey: MealOwners.key)
+        }
+        RecipeTagStore(defaults: defaults).remove(recipe.id)
         context.delete(recipe)
         try? context.save()
     }

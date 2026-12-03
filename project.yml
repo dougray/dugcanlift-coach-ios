@@ -13,7 +13,7 @@ packages:
   # this line, never something that happens on a `swift package update`.
   LiftKit:
     url: https://github.com/dougray/dugcanlift-kit
-    exactVersion: 1.20.0
+    exactVersion: 1.21.0
 
 options:
   bundleIdPrefix: com.dugcanlift
@@ -79,6 +79,10 @@ targets:
         product: LiftMap
       - package: LiftKit
         product: LiftMapCore
+      # Vision reads a picked photo on the device. The app only: never the
+      # share extension (MapTargetsTests).
+      - package: LiftKit
+        product: LiftPhotoText
       # Embedded in Coach.app/PlugIns.
       - target: CoachShare
     settings:

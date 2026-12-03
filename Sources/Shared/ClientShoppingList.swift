@@ -76,6 +76,12 @@ struct ShoppingRow: Identifiable, Equatable {
     /// nil for a derived line, which sorts ahead of added lines of its name.
     let addedAt: Date?
     let checked: Bool
+    /// The aisle the line files under when the list is grouped. Derived each
+    /// time the list is built and never stored: a derived line's comes from
+    /// the kit's `ShoppingList.build`, an added line's from its own text
+    /// (`ShoppingAisle.aisle(forAddedText:)`). It changes no number and no
+    /// tick, only where the line is drawn.
+    var aisle: ShoppingAisle = .other
 
     var id: String {
         if case .added = source { return tickKey }
@@ -139,13 +145,14 @@ enum ClientShoppingList {
         let fromPlan = derived.map { line in
             ShoppingRow(source: .derived, tickKey: line.key, name: line.displayName,
                         amounts: line.amounts, unparsed: line.unparsed, note: noteByKey[line.key],
-                        addedAt: nil, checked: ticked.contains(line.key))
+                        addedAt: nil, checked: ticked.contains(line.key), aisle: line.aisle)
         }
         let added = items.filter { $0.clientID == clientID }.map { item in
             let key = tickKey(item.id)
             return ShoppingRow(source: .added(item.id), tickKey: key, name: item.text, amounts: [:],
                                unparsed: [], note: item.note, addedAt: item.addedAt,
-                               checked: ticked.contains(key))
+                               checked: ticked.contains(key),
+                               aisle: ShoppingAisle.aisle(forAddedText: item.text))
         }
         return (fromPlan + added).sorted(by: inListOrder)
     }
@@ -160,14 +167,31 @@ enum ClientShoppingList {
         }
     }
 
-    /// Share and Print: the kit's `ShoppingListText`, ungrouped (aisles wait on
-    /// ReciMe), in the order the screen shows. Notes are in it; nothing here
-    /// ever reaches the plan link.
-    static func text(_ rows: [ShoppingRow]) -> String {
-        ShoppingListText.text([ShoppingListText.Section(aisle: nil, lines: rows.map {
-            ShoppingListText.Line(name: $0.name, amounts: $0.amounts, unparsed: $0.unparsed,
-                                  checked: $0.checked, note: $0.note)
-        })], grouped: false)
+    /// The `@AppStorage` key for "Group by aisle": per device, on by default,
+    /// never in a backup. The same spelling LIFT iPhone uses.
+    static let groupByAisleKey = "shoppingGroupByAisle"
+    static let groupByAisleTitle = "Group by aisle"
+
+    /// The list as it is drawn, shared and printed. Grouped: one section per
+    /// aisle that has a line, in the kit's aisle order, each keeping the list's
+    /// own order within it -- so a derived line still comes before an added
+    /// line of the same name, and a note stays with its line. Not grouped: one
+    /// section with no heading, exactly the list as it was before aisles.
+    static func sections(_ rows: [ShoppingRow], grouped: Bool) -> [(aisle: ShoppingAisle?, rows: [ShoppingRow])] {
+        guard grouped else { return rows.isEmpty ? [] : [(nil, rows)] }
+        return ShoppingAisle.grouped(rows, by: \.aisle).map { (aisle: $0.aisle, rows: $0.items) }
+    }
+
+    /// Share and Print: the kit's `ShoppingListText`, following the switch --
+    /// headed by aisle when grouped, flat when not -- in the order the screen
+    /// shows. Notes are in it; nothing here ever reaches the plan link.
+    static func text(_ rows: [ShoppingRow], grouped: Bool = false) -> String {
+        ShoppingListText.text(sections(rows, grouped: grouped).map { section in
+            ShoppingListText.Section(aisle: section.aisle?.title, lines: section.rows.map {
+                ShoppingListText.Line(name: $0.name, amounts: $0.amounts, unparsed: $0.unparsed,
+                                      checked: $0.checked, note: $0.note)
+            })
+        }, grouped: grouped)
     }
 
     /// The plan's lines for these meals: the kit's `ShoppingList.build`.
