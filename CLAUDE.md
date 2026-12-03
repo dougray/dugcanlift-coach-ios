@@ -13,6 +13,7 @@ make doctor     # verify tooling
 make project    # regenerate Coach.xcodeproj from project.yml
 make build      # build for simulator
 make test       # run unit tests
+make uitest     # CoachUITests on a simulator (not in CI); SHOTS=<dir> saves screenshots
 make run        # build, install, launch
 make logs       # tail app logs
 ```
@@ -747,6 +748,62 @@ EXIF orientation passed to Vision, held only for the read, and never stored,
 backed up or sent. **Only the Coach target links `LiftPhotoText`**
 (`testOnlyTheAppLinksLiftPhotoText`); the share extension never does. Vision
 makes no request, so `NoNetworkTests` and the privacy manifest are unchanged.
+
+## Cook week tools
+
+Fill this week, Move, Add all to the list and Duplicate (LIFT build plan items
+19, 20, 30, 31): the binding design is the LIFT superproject's
+`docs/superpowers/specs/2026-12-02-cook-fill-week-drag-collections-duplicate-design.md`.
+The shared rules are LiftKit's (1.22.0): `FillWeek`, `CopyName`,
+`Recipe/Routine.duplicated`, `ShoppingList.build(portions:)`. The words are the
+spec's, held in constants (`FillWeekInput`, `PlanMove`, `Duplication`,
+`ClientShoppingList`); copy them, never retype them. No wire, backup or kit
+`@Model` change, and no new Coach model.
+
+**Fill this week aims at the client's own goal and grades nothing.** The goal
+is the plan client's `Client.goal`, the one day totals read against; no goal or
+0 calories disables the button with "Jordan hasn't sent a goal, so there is
+nothing to aim at.", no recipe with macros with "None of your recipes has
+macros yet.", and no client hides it. `FillWeekInput` builds the kit's request
+(this client's meals in the shown week, their figures as `PlanDayFigures` reads
+them, the recipes' tags, the chip) and `FillWeekReview` is the review: its day
+lines are `PlanDayTotals.lines` over planned plus suggested meals, it books
+nothing until "Add N meals to the plan", and that one save writes a
+`cookPlanOwners` entry for every new meal. Back and Cancel book nothing; nothing
+is sent. No Fill string says best, optimal, perfect, balanced, match or a
+percentage, and nothing is colored (`testFillWordsNeverGrade`). The meals to
+fill are `fillWeekSlots` in `UserDefaults`, per device, never in a backup.
+`Tests/Fixtures/fill-week-cases.json` and `copy-name-cases.json` with their
+`.sha256` are the kit's bytes; copy each pair together, never regenerate.
+
+**Move.** Every booked meal has a visible "Move" (a sheet: Day over the shown
+week, Meal) and drags (`.draggable` with `PlannedMealDrag`, the meal's id only,
+as the private type `com.dugcanlift.coach.planned-meal` exported in
+`project.yml`) onto any slot, outlined in the accent while over it. `PlanMove`
+changes only `dayKey`/`plannedFor` together and the meal type: the id, and so
+the `cookPlanOwners` entry, stays. A drop on its own slot does nothing; on an
+occupied slot it adds beside. VoiceOver hears "Moved Turkey chili to Tuesday,
+dinner."
+
+**Add all to the list** sits under the chips when a tag is picked: the recipes
+shown (chip and search, `RecipeSearch.shown`), each with the Add ingredients
+stepper, aggregated once by `ShoppingList.build(portions:)` into added lines for
+the plan client (`ClientShoppingList.addAll`). A collection is a tag: the word
+"collection" is on no screen.
+
+**Duplicate** follows Edit on a recipe card and a workout card, saves the copy
+at once and opens its editor. `Duplication` names it with `CopyName.next`,
+copies a recipe's tags to the new id, and writes the copy's `EachSideExercise`,
+`PrescribedSetSide`, `ExerciseGroup` and `PrescribedSetKind` rows under its new
+ids in the same save as the copy. Nothing booked is copied: no planned meal,
+owner entry, scheduled session or sent plan. `DuplicationTests` pins that
+deleting either leaves the other whole.
+
+`CoachUITests` (its own scheme, `make uitest`) drives these on a simulator:
+Move with no drag, Fill, Add all, both Duplicates, and the drag on iPad. A debug
+build launched with `-coachUITestSample` opens `UITestSample`, an in-memory
+store with sample clients, recipes and a workout; a release build has no such
+code, and no launch without the argument touches it.
 
 ## Road picks
 
