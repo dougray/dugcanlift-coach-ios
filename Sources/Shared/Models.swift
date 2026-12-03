@@ -91,6 +91,22 @@ extension TrainingDay {
         }
     }
 
+    /// The day's tape measurements, inches, by site. Empty when the day has
+    /// none, and an empty reading is stored as nil. Only a finite number above
+    /// 0 is a reading; anything else is dropped on the way in and on the way
+    /// out, so a day never holds a zero waist.
+    var tape: [TapeSite: Double] {
+        get {
+            let wire = InlineJSON.decode([String: Double].self, from: tapeData) ?? [:]
+            return TapeDisplay.readings(wire) { TapeSite(wireCode: $0) }
+        }
+        set {
+            let kept = newValue.filter { TapeDisplay.isReading($0.value) }
+            tapeData = kept.isEmpty ? nil
+                : InlineJSON.encode(Dictionary(uniqueKeysWithValues: kept.map { ($0.key.wireCode, $0.value) }))
+        }
+    }
+
     /// Empty when the day has none. An empty list is stored as nil.
     var outdoor: [WireOutdoorActivity] {
         get { InlineJSON.decode([WireOutdoorActivity].self, from: outdoorData) ?? [] }
@@ -162,6 +178,13 @@ final class TrainingDay {
     /// their coverage counts. Read it through `nutrientTotals`. Optional with
     /// no default, so a store written before it opens with nil.
     var nutrientTotalsData: Data?
+    /// The day's `tm` as JSON -- tape measurements, wire code to inches,
+    /// exactly as sent. Read it through `tape`. Inches always: a kilogram
+    /// client sees centimeters at the point of display and nowhere else.
+    /// Optional with no default, so a store written before it opens with nil
+    /// -- a lightweight migration, checked by installing over a real store and
+    /// by `TapeMigrationTests`.
+    var tapeData: Data?
 
     @Relationship(deleteRule: .cascade, inverse: \ExerciseSet.day)
     var sets: [ExerciseSet] = []

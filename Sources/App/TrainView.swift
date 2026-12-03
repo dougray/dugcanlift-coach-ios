@@ -3,6 +3,9 @@ import SwiftData
 import LiftCore
 
 struct TrainView: View {
+    /// Connect's "Show effort as RIR": "@8" or "RIR 2" on the workout cards.
+    @AppStorage(EffortSetting.key) private var effortRaw = EffortScale.rpe.rawValue
+    private var effort: EffortScale { EffortSetting.scale(effortRaw) }
     @Environment(\.modelContext) private var context
     @Query(sort: \Routine.createdAt, order: .reverse) private var routines: [Routine]
     @Query(sort: \Client.name) private var clients: [Client]
@@ -117,7 +120,8 @@ struct TrainView: View {
                                 }
                                 Text((label.map { "\($0.member) · " } ?? "")
                                      + "\(exercise.displayName) — "
-                                     + PrescriptionText.summary(exercise, sides: sides, types: types))
+                                     + PrescriptionText.summary(exercise, sides: sides, types: types,
+                                                                effort: effort))
                                     .font(.caption)
                                     .foregroundStyle(Theme.textPrimary)
                             }

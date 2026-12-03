@@ -492,7 +492,8 @@ enum PlanAndLog {
                         unit: String,
                         today: String,
                         weeks: Int = 8,
-                        locale: Locale = .current) -> Result {
+                        locale: Locale = .current,
+                        effort: EffortScale = .rpe) -> Result {
         let from = DayKey.adding(days: -(7 * weeks - 1), to: today) ?? today
 
         /// One send's bookings inside the window. A send that booked no day in
@@ -605,7 +606,7 @@ enum PlanAndLog {
                     switch state {
                     case .logged:
                         joined = join(asked: booking.exercises, logged: working(in: day),
-                                      unit: unit, locale: locale)
+                                      unit: unit, locale: locale, effort: effort)
                     case .notBooked:
                         joined = ([], working(in: day).filter { !$0.sets.isEmpty }
                             .map(alsoLoggedRow))
@@ -644,7 +645,7 @@ enum PlanAndLog {
                         foodContext: meals.isEmpty ? nil : food.map(foodContext),
                         booked: state == .logged ? [] : booking.exercises.map {
                             pairRow(asked: $0, logged: nil, unit: unit, substituted: false,
-                                    absentWord: word, locale: locale)
+                                    absentWord: word, locale: locale, effort: effort)
                         })
                 }
             rows.sort { $0.key < $1.key }
@@ -981,7 +982,7 @@ enum PlanAndLog {
     /// Never by position: a client who skips the second exercise would shift
     /// every pairing after it.
     private static func join(asked: [Exercise], logged: [Exercise], unit: String,
-                             locale: Locale) -> (exercises: [ExerciseRow], alsoLogged: [AlsoLoggedRow]) {
+                             locale: Locale, effort: EffortScale) -> (exercises: [ExerciseRow], alsoLogged: [AlsoLoggedRow]) {
         var remaining = logged
         func take(_ matches: (Exercise) -> Bool) -> Exercise? {
             guard let index = remaining.firstIndex(where: matches) else { return nil }
@@ -1003,7 +1004,8 @@ enum PlanAndLog {
         return (
             exercises: pairs.map {
                 pairRow(asked: $0.asked, logged: $0.logged, unit: unit,
-                        substituted: $0.substituted, absentWord: "not logged", locale: locale)
+                        substituted: $0.substituted, absentWord: "not logged", locale: locale,
+                        effort: effort)
             },
             // Working sets are the claim everywhere else here, so a lift
             // nobody asked for that came back as warmups alone is not
@@ -1022,7 +1024,8 @@ enum PlanAndLog {
     /// logged" on a day the client sent, "outside the log they sent" on a day
     /// they did not. The second exists so the first is never claimed wrongly.
     private static func pairRow(asked: Exercise, logged: Exercise?, unit: String,
-                                substituted: Bool, absentWord: String, locale: Locale) -> ExerciseRow {
+                                substituted: Bool, absentWord: String, locale: Locale,
+                                effort: EffortScale) -> ExerciseRow {
         let side = sideLine(asked: asked, logged: logged)
         let askedSets = asked.sets
         let loggedSets = logged?.sets ?? []
@@ -1043,10 +1046,11 @@ enum PlanAndLog {
             // turns a fact into a recital of what someone did not do.
             asked: logged != nil && !askedSets.isEmpty
                 ? setRow(label: "Asked", sets: askedSets, unit: unit,
-                         suffix: asked.eachSide ? " each side" : "", locale: locale)
+                         suffix: asked.eachSide ? " each side" : "", locale: locale, effort: effort)
                 : nil,
             logged: logged != nil
-                ? setRow(label: "Logged", sets: loggedSets, unit: unit, suffix: "", locale: locale)
+                ? setRow(label: "Logged", sets: loggedSets, unit: unit, suffix: "", locale: locale,
+                         effort: effort)
                 : nil)
 
         // How many were asked for and how many came back, when they differ and
@@ -1059,8 +1063,8 @@ enum PlanAndLog {
     }
 
     private static func setRow(label: String, sets: [SetValues], unit: String,
-                               suffix: String, locale: Locale) -> SetRow {
-        let groups = setGroups(sets, unit: unit, locale: locale)
+                               suffix: String, locale: Locale, effort: EffortScale) -> SetRow {
+        let groups = setGroups(sets, unit: unit, locale: locale, effort: effort)
         return SetRow(label: label, groups: groups, suffix: suffix,
                       text: groupsText(groups) + suffix,
                       spoken: label + " " + groupsSpoken(groups) + suffix)
@@ -1107,13 +1111,14 @@ enum PlanAndLog {
     /// is sided. Sets are listed, never paired one to one with the asked row:
     /// if they did three of four sets, Coach cannot say which one they
     /// dropped, so it does not.
-    static func setGroups(_ sets: [SetValues], unit: String, locale: Locale = .current) -> [SetGroup] {
+    static func setGroups(_ sets: [SetValues], unit: String, locale: Locale = .current,
+                          effort: EffortScale = .rpe) -> [SetGroup] {
         guard sets.contains(where: { $0.side != nil }) else {
             return sets.isEmpty ? []
                 : [SetGroup(label: "",
-                            text: sets.map { setText($0, unit: unit, locale: locale) }
+                            text: sets.map { setText($0, unit: unit, locale: locale, effort: effort) }
                                 .joined(separator: " · "),
-                            spoken: sets.map { spokenSetText($0, unit: unit, locale: locale) }
+                            spoken: sets.map { spokenSetText($0, unit: unit, locale: locale, effort: effort) }
                                 .joined(separator: ", "))]
         }
         var groups: [SetGroup] = []
@@ -1122,8 +1127,8 @@ enum PlanAndLog {
             guard !mine.isEmpty else { continue }
             groups.append(SetGroup(
                 label: side?.shortLabel ?? "Both",
-                text: mine.map { setText($0, unit: unit, locale: locale) }.joined(separator: " · "),
-                spoken: mine.map { spokenSetText($0, unit: unit, locale: locale) }
+                text: mine.map { setText($0, unit: unit, locale: locale, effort: effort) }.joined(separator: " · "),
+                spoken: mine.map { spokenSetText($0, unit: unit, locale: locale, effort: effort) }
                     .joined(separator: ", ")))
         }
         return groups
@@ -1150,7 +1155,8 @@ enum PlanAndLog {
     /// wrong.
     ///
     /// **Blank stays blank.** `[null, 5]` is "5 reps", never "0 × 5".
-    static func setText(_ set: SetValues, unit: String, locale: Locale = .current) -> String {
+    static func setText(_ set: SetValues, unit: String, locale: Locale = .current,
+                        effort: EffortScale = .rpe) -> String {
         var bits: [String] = []
         if let weight = set.weightLb, let reps = set.reps {
             bits.append("\(weightText(weight, unit: unit, locale: locale)) × \(number(reps))")
@@ -1168,14 +1174,18 @@ enum PlanAndLog {
                 ? String(format: "%d:%02d", minutes, Int(seconds) % 60)
                 : "\(number(seconds))s")
         }
-        if let rpe = set.rpe { bits.append("@\(number(rpe))") }
+        // "@8", or "RIR 2" when Connect shows effort as RIR: the kit's
+        // `Effort`, as Coach web's `plan-log.js` prints it. The stored payload
+        // and the wire stay RPE either way.
+        if let rpe = set.rpe { bits.append(Effort.inline(rpe: rpe, scale: effort)) }
         return bits.isEmpty ? "as written" : bits.joined(separator: " · ")
     }
 
     /// The same set, said. `×` is the only difference that matters: read
     /// literally it is the name of a character, and "225 by 5" is what a
     /// trainer says out loud anyway.
-    static func spokenSetText(_ set: SetValues, unit: String, locale: Locale = .current) -> String {
+    static func spokenSetText(_ set: SetValues, unit: String, locale: Locale = .current,
+                              effort: EffortScale = .rpe) -> String {
         var bits: [String] = []
         if let weight = set.weightLb, let reps = set.reps {
             bits.append("\(weightText(weight, unit: unit, locale: locale)) by \(number(reps))")
@@ -1193,7 +1203,10 @@ enum PlanAndLog {
                 ? String(format: "%d:%02d", minutes, Int(seconds) % 60)
                 : "\(number(seconds))s")
         }
-        if let rpe = set.rpe { bits.append("@\(number(rpe))") }
+        // "@8", or "RIR 2" when Connect shows effort as RIR: the kit's
+        // `Effort`, as Coach web's `plan-log.js` prints it. The stored payload
+        // and the wire stay RPE either way.
+        if let rpe = set.rpe { bits.append(Effort.inline(rpe: rpe, scale: effort)) }
         return bits.isEmpty ? "as written" : bits.joined(separator: ", ")
     }
 

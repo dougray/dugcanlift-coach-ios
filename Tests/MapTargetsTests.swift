@@ -58,8 +58,14 @@ final class MapTargetsTests: XCTestCase {
         XCTAssertEqual(products(in: try projectYML())["CoachShare"], ["LiftCore"])
     }
 
-    func testTheKitIsPinnedToTheMapRelease() throws {
-        XCTAssertTrue(try projectYML().contains("exactVersion: 1.20.0"))
+    /// The week-tools kit (Effort, TapeSite, WireDay.tm), which carries the
+    /// map products too. Pinned by commit while the Train tools PR is a draft;
+    /// before it leaves draft this becomes `exactVersion: 1.22.0` and no
+    /// `revision:`, because a release is an exact tag, never a branch or commit.
+    func testTheKitIsPinnedToTheWeekToolsKit() throws {
+        let yml = try projectYML()
+        XCTAssertTrue(yml.contains("revision: 4764a10927fb7cd8901c104efabc3e0263f33e9b"))
+        XCTAssertFalse(yml.contains("exactVersion:"))
     }
 
     // MARK: the route card's offer

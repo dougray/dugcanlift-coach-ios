@@ -26,6 +26,9 @@ struct WorkoutEditorView: View {
     /// reason `sidesAsked` is not -- Coach web's `kindsAsked`.
     @State private var kindsAsked: Set<UUID> = []
     @State private var width: CGFloat = 0
+    /// Connect's "Show effort as RIR". The template stores RPE whatever it says.
+    @AppStorage(EffortSetting.key) private var effortRaw = EffortScale.rpe.rawValue
+    private var effort: EffortScale { EffortSetting.scale(effortRaw) }
 
     var body: some View {
         let sides = PrescriptionSides(eachSideRows: eachSideRows, sideRows: sideRows)
@@ -47,7 +50,8 @@ struct WorkoutEditorView: View {
                     Section {
                         // What the exercise asks for, in words: "3 × 30 × 8
                         // each side + 1 L", "70 × 12, 50 × 10 drop".
-                        Text(PrescriptionText.summary(exercise, sides: sides, types: types))
+                        Text(PrescriptionText.summary(exercise, sides: sides, types: types,
+                                                      effort: effort))
                             .font(.caption)
                             .foregroundStyle(Theme.textSecondary)
                         // Every set on both sides: "3 × 8 each side" stays
@@ -223,6 +227,10 @@ struct PrescribedSetRow: View {
     /// The weight as it was when this row appeared. An edit that returns the
     /// text to what was shown restores this exact value, not a reconversion.
     @State private var loadedWeightKg: Double?
+    /// Connect's "Show effort as RIR": the effort field's label and what it
+    /// shows. What it stores is RPE either way (`EffortSetting`).
+    @AppStorage(EffortSetting.key) private var effortRaw = EffortScale.rpe.rawValue
+    private var effort: EffortScale { EffortSetting.scale(effortRaw) }
 
     init(set: RoutinePrescribedSet, side: SetSide? = nil, showsSide: Bool = false,
          kind: SetKind? = nil, showsKind: Bool = false,
@@ -284,10 +292,16 @@ struct PrescribedSetRow: View {
                 label: "reps",
                 load: { OptionalNumberField.string(from: set.targetReps.map(Double.init)) },
                 commit: { set.targetReps = OptionalNumberField.value(from: $0).map { Int($0) } })
+            // "RPE", or "RIR" when Connect shows effort as RIR: a typed RIR
+            // is stored as 10 - RIR, so a template is RPE whatever the
+            // setting. Outside 0 to 10 is refused, like any number that isn't
+            // one. Through `OptionalNumberField` both ways, as the others are.
             DraftNumberField(
-                label: "RPE",
-                load: { OptionalNumberField.string(from: set.targetRPE) },
-                commit: { set.targetRPE = OptionalNumberField.value(from: $0) })
+                label: Effort.label(effort),
+                load: { OptionalNumberField.string(
+                    from: EffortSetting.fieldValue(rpe: set.targetRPE, scale: effort)) },
+                commit: { set.targetRPE = EffortSetting.storedRPE(
+                    typed: OptionalNumberField.value(from: $0), scale: effort) })
         }
     }
 
