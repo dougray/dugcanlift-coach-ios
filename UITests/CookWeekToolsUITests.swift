@@ -43,13 +43,22 @@ final class CookWeekToolsUITests: XCTestCase {
         return f.string(from: date)
     }
 
-    /// Swipes the page until `element` can be tapped.
+    /// Scrolls until `element` can be tapped, toward wherever it is, by
+    /// dragging inside the scroll view that holds it: on an iPad the review is
+    /// a form sheet over the page, so a swipe on the whole app moves neither,
+    /// and the suggestion it wants can be above the sheet's top.
     @discardableResult
     private func reveal(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         XCTAssertTrue(element.waitForExistence(timeout: 10), "missing: \(element)", file: file, line: line)
+        let holders = app.scrollViews.containing(NSPredicate(format: "label == %@", element.label))
+        // The outermost: a chip row is a scroll view too, and sideways.
+        let scroller: XCUIElement = holders.count > 0 ? holders.firstMatch : app
         var tries = 0
         while !element.isHittable && tries < 12 {
-            app.swipeUp(velocity: .slow)
+            let up = element.frame.midY < scroller.frame.midY
+            let from = scroller.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.3 : 0.7))
+            let to = scroller.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: up ? 0.7 : 0.3))
+            from.press(forDuration: 0.05, thenDragTo: to)
             tries += 1
         }
         XCTAssertTrue(element.isHittable, "not hittable: \(element)", file: file, line: line)
@@ -58,9 +67,27 @@ final class CookWeekToolsUITests: XCTestCase {
 
     private func button(_ label: String) -> XCUIElement { app.buttons[label].firstMatch }
 
+    /// Waits for `element` before tapping it: nothing here taps what it has
+    /// not first seen exist.
+    private func tapWhenReady(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(element.waitForExistence(timeout: 10), "missing: \(element)", file: file, line: line)
+        element.tap()
+    }
+
+    /// Cook, Train and the other sections. On a phone they are the top tab
+    /// row's buttons; at regular width they are rows of the sidebar
+    /// (`RootView.regularShell`), a cell whose label is static text, so
+    /// `app.buttons["Cook"]` never exists on an iPad.
+    private func section(_ name: String) -> XCUIElement {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            return app.collectionViews["Sidebar"].staticTexts[name].firstMatch
+        }
+        return button(name)
+    }
+
     private func openCook(_ section: String) {
-        button("Cook").tap()
-        button(section).tap()
+        tapWhenReady(self.section("Cook"))
+        tapWhenReady(button(section))
     }
 
     private func pickClient(_ name: String) {
@@ -159,7 +186,7 @@ final class CookWeekToolsUITests: XCTestCase {
     }
 
     func testDuplicateWorkout() throws {
-        button("Train").tap()
+        tapWhenReady(section("Train"))
         reveal(button("Duplicate Push A")).tap()
         let name = app.textFields.matching(NSPredicate(format: "value == 'Push A copy'")).firstMatch
         XCTAssertTrue(name.waitForExistence(timeout: 5))
