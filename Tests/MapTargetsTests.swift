@@ -58,14 +58,23 @@ final class MapTargetsTests: XCTestCase {
         XCTAssertEqual(products(in: try projectYML())["CoachShare"], ["LiftCore"])
     }
 
-    /// The week-tools kit (Effort, TapeSite, WireDay.tm), which carries the
-    /// map products too. Pinned by commit while the Train tools PR is a draft;
-    /// before it leaves draft this becomes `exactVersion: 1.22.0` and no
-    /// `revision:`, because a release is an exact tag, never a branch or commit.
-    func testTheKitIsPinnedToTheWeekToolsKit() throws {
+    /// Vision's photo reader is the app's alone: the share extension links
+    /// `LiftCore` and nothing else (above), and Coach has no widget.
+    func testOnlyTheAppLinksLiftPhotoText() throws {
+        let linked = products(in: try projectYML())
+        XCTAssertTrue(linked["Coach"]?.contains("LiftPhotoText") == true, "Coach must link LiftPhotoText")
+        for (name, list) in linked where name != "Coach" {
+            XCTAssertFalse(list.contains("LiftPhotoText"), "\(name) must not link LiftPhotoText")
+        }
+    }
+
+    /// The week-tools release (FillWeek, CopyName, Recipe/Routine.duplicated,
+    /// ShoppingList.build(portions:), Effort, TapeSite, WireDay.tm), which
+    /// carries the map products too. An exact tag, never a branch or commit.
+    func testTheKitIsPinnedToTheWeekToolsRelease() throws {
         let yml = try projectYML()
-        XCTAssertTrue(yml.contains("revision: 4764a10927fb7cd8901c104efabc3e0263f33e9b"))
-        XCTAssertFalse(yml.contains("exactVersion:"))
+        XCTAssertTrue(yml.contains("exactVersion: 1.22.0"))
+        XCTAssertFalse(yml.contains("revision:"))
     }
 
     // MARK: the route card's offer

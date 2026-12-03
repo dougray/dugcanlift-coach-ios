@@ -272,6 +272,50 @@ final class ShoppingAdditionsTests: XCTestCase {
         XCTAssertEqual(try ctx.fetchCount(FetchDescriptor<ClientShoppingItem>()), planned.count * 2)
     }
 
+    /// "Add all to the list" with search text and a chip: only the recipes
+    /// shown, aggregated once through the kit's `build(portions:)`, as added
+    /// lines that never merge with what is there.
+    func testAddAllUsesTheRecipesShown() throws {
+        let ctx = try context()
+        let turkey = recipe("Roast turkey", servings: 8, lines: ["2 onions", "4000 g turkey"], in: ctx)
+        let stuffing = recipe("Cornbread stuffing", servings: 6, lines: ["1 onions", "300 g cornbread"], in: ctx)
+        let sauce = recipe("Cranberry sauce", servings: 4, lines: ["340 g cranberries"], in: ctx)
+        let weeknight = recipe("Onion soup", servings: 2, lines: ["3 onions"], in: ctx)
+        try ctx.save()
+        let tags: [UUID: [String]] = [turkey.id: ["Thanksgiving"], stuffing.id: ["thanksgiving", "bake"],
+                                      sauce.id: ["Thanksgiving"], weeknight.id: ["soup"]]
+
+        let shown = RecipeSearch.shown([turkey, stuffing, sauce, weeknight], query: "on",
+                                       chip: "Thanksgiving", tags: tags)
+        // "on" matches turkey's and stuffing's onions and the soup; the chip
+        // keeps the first two; the sauce has no "on".
+        XCTAssertEqual(Set(shown.map(\.id)), [turkey.id, stuffing.id])
+
+        ClientShoppingList.add("onions", clientID: "ana", in: ctx)
+        let portions = shown.map { (recipe: $0, servings: $0.servings) }
+        let count = ClientShoppingList.addAll(portions, clientID: "ana", in: ctx)
+        try ctx.save()
+
+        let expected = ShoppingList.build(portions: portions).map(ShoppingList.addedItemText)
+        XCTAssertEqual(count, expected.count)
+        XCTAssertEqual(count, 3, "one onion line for both recipes, turkey, cornbread")
+        let texts = try ctx.fetch(FetchDescriptor<ClientShoppingItem>()).map(\.text)
+        XCTAssertEqual(texts.sorted(), (expected + ["onions"]).sorted(),
+                       "added beside the typed line, never merged with it")
+        XCTAssertFalse(texts.contains { $0.contains("cranberries") })
+        XCTAssertEqual(ClientShoppingList.addAllSubtitle(tag: "Thanksgiving", count: 5), "Thanksgiving · 5 recipes")
+        XCTAssertEqual(ClientShoppingList.addAllSubtitle(tag: "bake", count: 1), "bake · 1 recipe")
+    }
+
+    func testAddAllNeedsAClient() throws {
+        let ctx = try context()
+        let soup = recipe("Onion soup", servings: 2, lines: ["3 onions"], in: ctx)
+        XCTAssertEqual(ClientShoppingList.addAll([(recipe: soup, servings: 2)], clientID: "", in: ctx), 0)
+        XCTAssertEqual(try ctx.fetchCount(FetchDescriptor<ClientShoppingItem>()), 0)
+        XCTAssertEqual(ClientShoppingList.noClientsLine, "Add a client first.")
+        XCTAssertEqual(ClientShoppingList.addAllTitle, "Add all to the list")
+    }
+
     func testACountReadBackFromTheStoreIsStillACount() throws {
         let ctx = try context()
         let salad = recipe("Salad", servings: 1, lines: ["2 lemons", "3 eggs"], in: ctx)

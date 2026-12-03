@@ -13,6 +13,7 @@ make doctor     # verify tooling
 make project    # regenerate Coach.xcodeproj from project.yml
 make build      # build for simulator
 make test       # run unit tests
+make uitest     # CoachUITests on a simulator (not in CI); SHOTS=<dir> saves screenshots
 make run        # build, install, launch
 make logs       # tail app logs
 ```
@@ -480,9 +481,10 @@ enum with no view in it, pinned by `ShoppingAdditionsTests`:
 - Remove is a swipe (`SwipeToRemove`, drawn by hand because `.swipeActions` only
   exists in a `List` and this page is an `AdaptiveGrid`), a context menu and an
   accessibility action, all three removing the line and its tick.
-- Share and Print are the kit's `ShoppingListText`, ungrouped until ReciMe's
-  aisles land, through `ShareLink` and `TextPrinting`. Notes are in that text and
-  never in the plan link (`testPlanLinkByteIdenticalWithNotesAndItems`).
+- Share and Print are the kit's `ShoppingListText`, through `ShareLink` and
+  `TextPrinting`, grouped by aisle when "Group by aisle" is on (see "Aisles"
+  below). Notes are in that text and never in the plan link
+  (`testPlanLinkByteIdenticalWithNotesAndItems`).
 - Cook → Shopping has its own client and week card (`PlanClientCard`), since a
   list now holds things only one client's list should.
 
@@ -671,6 +673,137 @@ recipe card and on Dough, never a send: `ShareLink` with the kit's text, and
 `TextPrinting` (`UISimpleTextPrintFormatter`, no PDF code). `dough-cases.json`
 and `.sha256` in `Tests/Fixtures/` are the kit's, pinned by
 `DoughFixtureTests`; copy both together, never regenerate.
+
+## Aisles, Cook mode, tags and photo import
+
+ReciMe (LIFT #5): the binding design is the LIFT superproject's
+`docs/superpowers/specs/2026-11-11-recipe-features-from-recime-design.md`, built
+from `plans/2026-11-30-recime-features.md`. Every rule below is shared by all six
+Cook builds and lives in LiftKit (1.21.0); Coach adds screens and storage. The
+words are the approved ones -- copy them from the constants named here, never
+retype them.
+
+**Aisles.** `ShoppingAisle` (the kit) files a line under one of ten headings,
+Produce to Other, in the kit's order. A derived line takes `ShoppingListLine
+.aisle`, stamped by `ShoppingList.build`; an added line takes
+`ShoppingAisle.aisle(forAddedText:)` on its own text. `ShoppingRow.aisle` carries
+it and `ClientShoppingList.sections(_:grouped:)` is the one place that groups:
+one section per non-empty aisle, the list's own order kept inside it (derived
+before added of one name, then `addedAt`), a note staying with its line. A can,
+jar or tin unit is Canned & jarred whatever the name; no parsed item is Other.
+"Other is fine, a wrong aisle is not" -- the table is the kit's, pinned by its
+`aisles-cases.json`, and never copied here. **Nothing is stored**: the aisle is
+derived each time the list is built. "Group by aisle" is
+`@AppStorage("shoppingGroupByAisle")`, on by default, per device, never in a
+backup; Share and Print pass `grouped:` from it. Grouping changes no number,
+amount or tick, and ticks stay per client (`testGroupingLeavesTicksPerClient`).
+`ShoppingAislesTests` pins Coach's half.
+
+**Cook mode.** "Cook" on every recipe card opens `CookModeView` full screen: one
+step a page (swipe, or Back and Next), "Step 3 of 8", and Ingredients in a sheet
+with a servings stepper by 1, floor 1, starting at the recipe's servings. The
+paging, the label and the scaled lines are the kit's `CookMode`; numbers inside
+a step never scale. A recipe with no steps says `CookMode.noSteps` and offers
+Edit, which opens the editor once the cover has gone (`editAfterCooking`), never
+on top of it. **Coach holds the screen itself**: it has no other screen hold, so
+`CookModeView` sets `isIdleTimerDisabled` while open and active and clears it on
+close and on leaving the foreground (`holdsScreen`). If Coach ever gains a
+second reason to hold the screen, it needs one owner, as LIFT iPhone's
+`ScreenHold` is.
+
+**Tags.** `RecipeTagStore` is a `UserDefaults` side-car, `recipeTags`, `{recipe
+uuidString: [tag]}`, the shape `RoadPicks` has -- never a property on the shared
+`Recipe` `@Model`, which would be a schema change for LIFT iPhone. A recipe with
+no tags has no key at all. Every write goes through the kit's
+`RecipeTags.normalize` (trimmed, blank dropped, first-typed case kept, one tag
+per spelling ignoring case); a junk side-car reads as no tags. The editor stages
+tags in `TagsDraft` and writes them on Done only, so Cancel changes nothing; its
+field stops at 40 characters (`RecipeTagStore.editorLimit`) and the rule itself
+never cuts, so a longer tag from another build's file survives. The library's
+chip row is All plus `RecipeTags.chips`, one at a time, in memory only; it and
+the search text both narrow the list, and a chip whose last recipe is gone reads
+as All (`selection(after:)`). `CookView.delete` sweeps a recipe's tags with its
+meals. **In a backup** `tags` is an array on each recipe, omitted when empty,
+read leniently (`RecipeTagStore.FileTags`: not an array is none, non-strings
+dropped), and **unioned** on restore -- the device's first, then the file's not
+already there ignoring case; nothing is ever removed, and a recipe the device
+already has gains the file's tags though the rest of it is skipped. Written
+after the restore's save, so a failed restore leaves none behind.
+`WebLibraryImporter` reads Coach web's same key the same way. **Tags never
+reach a number**: not the plan link, a total, an amount or the shopping list
+(`testATagNeverReachesAPlanLink`). `RecipeTagsTests` pins all of it, every call
+on an isolated suite.
+
+**Photo import.** "Import from a photo" (Cook → Import, and a row in the paste
+editor) opens the system `PhotosPicker` -- out of process, no permission string,
+no camera button -- for up to four pictures, in the order picked. The kit's
+`LiftPhotoText.VisionRecipeReader` reads them on the device (Vision, accurate,
+language correction on) and `PhotoRecipeText.join` joins them; the text replaces
+the caption box, as `PasteButton` does, and nothing after that changes: the
+coach taps Read it, checks the split, and `IngredientParser` reads every number
+on Save. `PhotoImport` holds the states and the words ("Reading the photo…",
+the "Couldn't read…" line only when every picture is empty, "Check the numbers.
+A photo can misread them." under the box). The picture is decoded once with its
+EXIF orientation passed to Vision, held only for the read, and never stored,
+backed up or sent. **Only the Coach target links `LiftPhotoText`**
+(`testOnlyTheAppLinksLiftPhotoText`); the share extension never does. Vision
+makes no request, so `NoNetworkTests` and the privacy manifest are unchanged.
+
+## Cook week tools
+
+Fill this week, Move, Add all to the list and Duplicate (LIFT build plan items
+19, 20, 30, 31): the binding design is the LIFT superproject's
+`docs/superpowers/specs/2026-12-02-cook-fill-week-drag-collections-duplicate-design.md`.
+The shared rules are LiftKit's (1.22.0): `FillWeek`, `CopyName`,
+`Recipe/Routine.duplicated`, `ShoppingList.build(portions:)`. The words are the
+spec's, held in constants (`FillWeekInput`, `PlanMove`, `Duplication`,
+`ClientShoppingList`); copy them, never retype them. No wire, backup or kit
+`@Model` change, and no new Coach model.
+
+**Fill this week aims at the client's own goal and grades nothing.** The goal
+is the plan client's `Client.goal`, the one day totals read against; no goal or
+0 calories disables the button with "Jordan hasn't sent a goal, so there is
+nothing to aim at.", no recipe with macros with "None of your recipes has
+macros yet.", and no client hides it. `FillWeekInput` builds the kit's request
+(this client's meals in the shown week, their figures as `PlanDayFigures` reads
+them, the recipes' tags, the chip) and `FillWeekReview` is the review: its day
+lines are `PlanDayTotals.lines` over planned plus suggested meals, it books
+nothing until "Add N meals to the plan", and that one save writes a
+`cookPlanOwners` entry for every new meal. Back and Cancel book nothing; nothing
+is sent. No Fill string says best, optimal, perfect, balanced, match or a
+percentage, and nothing is colored (`testFillWordsNeverGrade`). The meals to
+fill are `fillWeekSlots` in `UserDefaults`, per device, never in a backup.
+`Tests/Fixtures/fill-week-cases.json` and `copy-name-cases.json` with their
+`.sha256` are the kit's bytes; copy each pair together, never regenerate.
+
+**Move.** Every booked meal has a visible "Move" (a sheet: Day over the shown
+week, Meal) and drags (`.draggable` with `PlannedMealDrag`, the meal's id only,
+as the private type `com.dugcanlift.coach.planned-meal` exported in
+`project.yml`) onto any slot, outlined in the accent while over it. `PlanMove`
+changes only `dayKey`/`plannedFor` together and the meal type: the id, and so
+the `cookPlanOwners` entry, stays. A drop on its own slot does nothing; on an
+occupied slot it adds beside. VoiceOver hears "Moved Turkey chili to Tuesday,
+dinner."
+
+**Add all to the list** sits under the chips when a tag is picked: the recipes
+shown (chip and search, `RecipeSearch.shown`), each with the Add ingredients
+stepper, aggregated once by `ShoppingList.build(portions:)` into added lines for
+the plan client (`ClientShoppingList.addAll`). A collection is a tag: the word
+"collection" is on no screen.
+
+**Duplicate** follows Edit on a recipe card and a workout card, saves the copy
+at once and opens its editor. `Duplication` names it with `CopyName.next`,
+copies a recipe's tags to the new id, and writes the copy's `EachSideExercise`,
+`PrescribedSetSide`, `ExerciseGroup` and `PrescribedSetKind` rows under its new
+ids in the same save as the copy. Nothing booked is copied: no planned meal,
+owner entry, scheduled session or sent plan. `DuplicationTests` pins that
+deleting either leaves the other whole.
+
+`CoachUITests` (its own scheme, `make uitest`) drives these on a simulator:
+Move with no drag, Fill, Add all, both Duplicates, and the drag on iPad. A debug
+build launched with `-coachUITestSample` opens `UITestSample`, an in-memory
+store with sample clients, recipes and a workout; a release build has no such
+code, and no launch without the argument touches it.
 
 ## Road picks
 

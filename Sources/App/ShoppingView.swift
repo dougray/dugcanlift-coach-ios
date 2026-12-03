@@ -24,6 +24,10 @@ struct ShoppingView: View {
     @Binding var weekStart: String
 
     @AppStorage("cookPlanOwners") private var ownersData = Data()
+    /// "Group by aisle": on by default, per device, never in a backup. It
+    /// changes where a line is drawn and how Share and Print head it, and no
+    /// number, tick or amount.
+    @AppStorage(ClientShoppingList.groupByAisleKey) private var groupByAisle = true
 
     @State private var newItem = ""
     @FocusState private var addFocused: Bool
@@ -63,8 +67,25 @@ struct ShoppingView: View {
                 addField
 
                 if !rows.isEmpty {
-                    AdaptiveGrid(rows, columns: columns) { row in
-                        itemRow(row)
+                    Toggle(ClientShoppingList.groupByAisleTitle, isOn: $groupByAisle)
+                        .foregroundStyle(Theme.textPrimary)
+                        .tint(Theme.accent)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 44)
+                        .liftCardBackground()
+                        .frame(maxWidth: AdaptiveLayout.readableWidth)
+                    ForEach(ClientShoppingList.sections(rows, grouped: groupByAisle), id: \.aisle) { section in
+                        if let aisle = section.aisle {
+                            Text(aisle.title)
+                                .font(Theme.cardTitle)
+                                .foregroundStyle(Theme.textPrimary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.top, 4)
+                                .accessibilityAddTraits(.isHeader)
+                        }
+                        AdaptiveGrid(section.rows, columns: columns) { row in
+                            itemRow(row)
+                        }
                     }
                     listActions(rows)
                 }
@@ -243,10 +264,11 @@ struct ShoppingView: View {
 
     // MARK: - Share and Print
 
-    /// The list as plain text, exactly as the screen shows it. Neither is a
-    /// send, and neither records anything.
+    /// The list as plain text, exactly as the screen shows it -- headed by
+    /// aisle when "Group by aisle" is on. Neither is a send, and neither
+    /// records anything.
     private func listActions(_ rows: [ShoppingRow]) -> some View {
-        let text = ClientShoppingList.text(rows)
+        let text = ClientShoppingList.text(rows, grouped: groupByAisle)
         return HStack(spacing: 24) {
             ShareLink(item: text) { Text("Share") }
                 .accessibilityLabel("Share \(clientName)'s shopping list")

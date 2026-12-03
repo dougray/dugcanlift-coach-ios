@@ -1,6 +1,9 @@
 import SwiftUI
 import SwiftData
+import PhotosUI
+import ImageIO
 import LiftCore
+import LiftPhotoText
 
 /// Import a recipe by pasting the text of one — a social caption, an email, a
 /// card retyped.
@@ -46,12 +49,24 @@ struct RecipePasteImportView: View {
     @State private var note = ""
     @State private var busy = false
 
+    /// Opened from "Import from a photo": the picker comes up at once.
+    let startWithPhotos: Bool
+    @State private var photo = PhotoImport()
+    @State private var choosingPhotos = false
+    @State private var photoItems: [PhotosPickerItem] = []
+    @State private var openedPicker = false
+
+    init(startWithPhotos: Bool = false) {
+        self.startWithPhotos = startWithPhotos
+    }
+
     var body: some View {
         NavigationStack {
             Form {
                 if parsed == nil { entry } else { editor }
             }
-            .navigationTitle(parsed == nil ? "Paste a recipe" : "Check it over")
+            .navigationTitle(parsed != nil ? "Check it over"
+                             : startWithPhotos ? PhotoImport.title : "Paste a recipe")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -62,6 +77,17 @@ struct RecipePasteImportView: View {
                             .disabled(busy || !canSave)
                     }
                 }
+            }
+            // No permission string: the system picker runs out of process and
+            // hands over only the pictures chosen. No camera button.
+            .photosPicker(isPresented: $choosingPhotos, selection: $photoItems,
+                          maxSelectionCount: PhotoRecipeText.maxPictures,
+                          selectionBehavior: .ordered, matching: .images)
+            .onChange(of: photoItems) { _, items in readPhotos(items) }
+            .onAppear {
+                guard startWithPhotos, !openedPicker else { return }
+                openedPicker = true
+                choosingPhotos = true
             }
         }
     }
@@ -86,9 +112,24 @@ struct RecipePasteImportView: View {
             .labelStyle(.titleAndIcon)
             .tint(Theme.accentText)
 
+            Button {
+                choosingPhotos = true
+            } label: {
+                Label(PhotoImport.title, systemImage: "text.viewfinder")
+            }
+            .tint(Theme.accentText)
+            .disabled(!photo.canPick)
+
+            if let photoNote = photo.note {
+                HStack(spacing: 8) {
+                    if photo.isReading { ProgressView() }
+                    Text(photoNote).font(.caption).foregroundStyle(Theme.textSecondary)
+                }
+            }
+
             Button("Read it") { read() }
                 .tint(Theme.accentText)
-                .disabled(pasted.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .disabled(photo.isReading || pasted.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 
             if !note.isEmpty {
                 Text(note).font(.caption).foregroundStyle(Theme.textSecondary)
@@ -180,6 +221,50 @@ struct RecipePasteImportView: View {
 
     private var canSave: Bool {
         !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && ingredientCount > 0
+    }
+
+    // MARK: - Reading a photo
+
+    /// Reads the chosen pictures on the device, in the order they were picked,
+    /// and puts their text in the box. The pictures are held only for the
+    /// read: the picker's items are let go as soon as it returns.
+    private func readPhotos(_ items: [PhotosPickerItem]) {
+        guard !items.isEmpty else { return }
+        photo.picked(count: items.count)
+        guard photo.isReading else { return }
+        Task { @MainActor in
+            var images: [(CGImage, CGImagePropertyOrientation)] = []
+            for item in items.prefix(PhotoRecipeText.maxPictures) {
+                if let data = try? await item.loadTransferable(type: Data.self),
+                   let image = Self.image(from: data) {
+                    images.append(image)
+                }
+            }
+            let text = (try? await VisionRecipeReader.text(from: images)) ?? ""
+            photo.finished(text: text)
+            if let box = photo.boxText { pasted = box }
+            note = ""
+            photoItems = []
+        }
+    }
+
+    /// A picked picture as Vision reads it: decoded once, at most 4096 px on
+    /// its long side, with its EXIF orientation passed along rather than
+    /// applied, so a sideways camera photo reads upright. Not the kit's
+    /// `VisionRecipeReader.image(from:)`, which decodes at full size: four
+    /// 48-megapixel photos held at once is most of a phone's memory.
+    static func image(from data: Data) -> (CGImage, CGImagePropertyOrientation)? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]
+        let raw = (properties?[kCGImagePropertyOrientation] as? UInt32) ?? 1
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceThumbnailMaxPixelSize: 4096,
+            kCGImageSourceCreateThumbnailWithTransform: false,
+        ]
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+        else { return nil }
+        return (image, CGImagePropertyOrientation(rawValue: raw) ?? .up)
     }
 
     // MARK: - Reading

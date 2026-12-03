@@ -64,7 +64,7 @@ DEVICE ?= $(shell xcrun devicectl list devices 2>/dev/null | awk '/iPhone|iPad/ 
 # Falls back to raw output if it isn't installed.
 PRETTY := $(shell command -v xcbeautify 2>/dev/null || echo cat)
 
-.PHONY: help project build test run clean sim logs reset-sim doctor devices device device-build
+.PHONY: help project build test uitest run clean sim logs reset-sim doctor devices device device-build
 
 help:
 	@grep -E '^[a-z-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -85,6 +85,14 @@ test: project ## Run unit tests
 	@set -o pipefail && xcodebuild \
 		-project Coach.xcodeproj \
 		-scheme $(SCHEME) \
+		-destination '$(DEST)' \
+		-derivedDataPath $(DERIVED) \
+		test | $(PRETTY)
+
+uitest: project ## Run the UI tests (Move without a drag; PR screenshots with SHOTS=dir)
+	@set -o pipefail && TEST_RUNNER_SHOTS_DIR='$(SHOTS)' xcodebuild \
+		-project Coach.xcodeproj \
+		-scheme CoachUITests \
 		-destination '$(DEST)' \
 		-derivedDataPath $(DERIVED) \
 		test | $(PRETTY)

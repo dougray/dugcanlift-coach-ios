@@ -51,9 +51,14 @@ enum WebLibraryImporter {
         let haveRecipes = Set(try context.fetch(FetchDescriptor<Recipe>()).map(\.id))
         var recipeIDByWebID: [String: UUID] = [:]
 
+        // Tags: Coach web's `tags`, the same key and the same union as
+        // `BackupCodec` -- a recipe already here keeps its own and gains the
+        // file's not already there ignoring case. Written after the save.
+        var fileTags: [(UUID, [String])] = []
         for row in file.recipes ?? [] {
             let id = stableID(from: row.id)
             recipeIDByWebID[row.id] = id
+            if let tags = row.tags?.values, !tags.isEmpty { fileTags.append((id, tags)) }
             guard !haveRecipes.contains(id) else { continue }
             let recipe = Recipe(name: row.name, servings: row.servings,
                                 steps: row.steps ?? [],
@@ -202,6 +207,8 @@ enum WebLibraryImporter {
         if ownersChanged { MealOwners.save(owners, to: defaults) }
 
         try context.save()
+        let tagStore = RecipeTagStore(defaults: defaults)
+        for (id, tags) in fileTags { tagStore.union(tags, into: id) }
         return summary
     }
 
@@ -270,6 +277,8 @@ enum WebLibraryImporter {
         let steps: [String]?
         let nutritionPerServing: WebNutrition?
         let totalWeightGrams: Double?
+        /// BACKUP-FORMAT.md `recipes[].tags`, read leniently.
+        let tags: RecipeTagStore.FileTags?
     }
 
     private struct WebIngredient: Decodable { let rawText: String }
