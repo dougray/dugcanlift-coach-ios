@@ -159,6 +159,38 @@ the root and on any sheet that needs it, and draw a card with `LiftCard` or
 `.liftCardBackground()` rather than `.background(Theme.surface, ...)`: light
 cards need `Theme.cardBorder`, which a bare background leaves off.
 
+## Languages
+
+English and Spanish (LIFT superproject,
+`docs/superpowers/specs/2026-12-05-languages-design.md` and its Spanish
+glossary, which every build translates from). Each target has its own String
+Catalog: `Sources/App/Localizable.xcstrings` (Coach, which also covers
+`Sources/Shared`) and `Sources/ShareExtension/Localizable.xcstrings`
+(CoachShare, for the four Shared files it compiles). A tester picks Spanish in
+Settings > Coach > Language, without changing the phone's language.
+
+- **A word a person reads goes through the catalog.** SwiftUI literals
+  (`Text("...")`, `Button("...")`) are keys already. Text built as a `String`
+  is not: use `String(localized:)`, and pass a kit view that takes a `String`
+  (`LiftCard(title:)`, `LiftButton`, `LiftChip`) a `String(localized:)`. A
+  sentence is one key with placeholders, never parts joined in code, and a
+  count is a plural entry in the catalog, never `"day\(n == 1 ? "" : "s")"`.
+  An enum's `rawValue` is an identity, not a label: give it a `title`.
+- **Format numbers first, then interpolate the text.** `String(localized:)`
+  formats an interpolated `Double` its own way; every number keeps the
+  formatter it already had, and no parser changes.
+- **Every Spanish entry is "Needs Review"** until a tester's correction or OK
+  lands. `LocalizationTests` fails on a key with no Spanish, on a plain
+  `String(localized:)` literal missing from the catalog, and on an entry marked
+  reviewed, and checks that Spanish resolves under `es`.
+- **Tests run in English**: the scheme's test action sets the language and
+  region, because many tests read English sentences. Change the English of a
+  "same in every build" sentence in all builds or in none, as before; its
+  Spanish is in the glossary.
+- `xcodebuild` does not write new keys into a catalog; Xcode does when it
+  builds. A key added from the command line needs its entry added by hand
+  (the compiler's keys are in the build's `.stringsdata` files).
+
 ## Constraints
 
 - iOS 17.0 minimum (SwiftData).
