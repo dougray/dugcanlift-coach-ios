@@ -1026,13 +1026,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld comida planificada"
+                  "value" : "%lld comida planeada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld comidas planificadas"
+                  "value" : "%lld comidas planeadas"
                 }
               }
             }
@@ -1577,7 +1577,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya planificado:"
+            "value" : "Ya planeado:"
           }
         }
       }
@@ -1607,7 +1607,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "como está escrito"
+            "value" : "tal como está escrito"
           }
         }
       }
@@ -1819,7 +1819,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por %@"
+            "value" : "De %@"
           }
         }
       }
@@ -1959,7 +1959,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quitar"
+            "value" : "Borrar"
           }
         }
       }
@@ -2119,7 +2119,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo leer texto en esa foto. Prueba con una más nítida o más cercana."
+            "value" : "No se pudo leer texto en esa foto. Prueba con una más clara o más cercana."
           }
         }
       }
@@ -2229,7 +2229,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Haz este y el siguiente ejercicio seguidos, y luego descansa"
+            "value" : "Haz este ejercicio y el siguiente seguidos, luego descansa"
           }
         }
       }
@@ -2249,7 +2249,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se hace ronda por ronda con el siguiente ejercicio, y luego el descanso"
+            "value" : "Se hace ronda por ronda con el siguiente ejercicio, y luego el resto"
           }
         }
       }
@@ -2341,7 +2341,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada uno es una parte del peso de la harina, que es el 100%. Un campo vacío cuenta como 0."
+            "value" : "Cada uno es una parte del peso de la harina, que es el 100%. Un campo en blanco cuenta como 0."
           }
         }
       }
@@ -2641,7 +2641,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola! %1$@. Para compartir conmigo tu registro de entrenamiento y nutrición, abre LIFT, ve a Ajustes y usa \"Send to Coach\" con este correo electrónico: %2$@"
+            "value" : "¡Hola! %1$@. Para compartir conmigo tu registro de entrenamiento y nutrición, abre LIFT, ve a Ajustes y usa \"Enviar al entrenador\" con este correo electrónico: %2$@"
           }
         }
       }
@@ -3015,7 +3015,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Más largo"
+            "value" : "Más larga"
           }
         }
       }
@@ -3075,7 +3075,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Macros sin indicar"
+            "value" : "Macros sin definir"
           }
         }
       }
@@ -3395,7 +3395,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin comida registrada ese día"
+            "value" : "No se registró comida ese día"
           }
         }
       }
@@ -3545,7 +3545,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "no reservado"
+            "value" : "sin reservar"
           }
         }
       }
@@ -3615,7 +3615,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada de eso se lee como una receta. Pega los ingredientes y los pasos como texto."
+            "value" : "Nada de eso parece una receta. Pega los ingredientes y los pasos como texto."
           }
         }
       }
@@ -3725,7 +3725,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uno por línea. Se dividió según los encabezados del texto: revisa que los haya leído bien."
+            "value" : "Uno por línea. Dividido según los títulos del texto: revisa que los haya leído bien."
           }
         }
       }
@@ -3735,7 +3735,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uno por línea. El texto no tenía encabezados, así que todo quedó aquí: corta los pasos de preparación y pégalos abajo."
+            "value" : "Uno por línea. El texto no tenía títulos, así que todo quedó aquí: corta los pasos de preparación y pégalos abajo."
           }
         }
       }
@@ -3876,7 +3876,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por porción, con %@."
+            "value" : "Por porción con %@."
           }
         }
       }
@@ -3886,7 +3886,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por porción, como se publicó."
+            "value" : "Por porción, según lo publicado."
           }
         }
       }
@@ -4580,7 +4580,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buscar en más de 600 recetas"
+            "value" : "Buscar entre más de 600 recetas"
           }
         }
       }
@@ -4693,7 +4693,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indicar un lado"
+            "value" : "Elegir un lado"
           }
         }
       }
@@ -5203,7 +5203,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto pide la zona alrededor de la ruta de tu cliente."
+            "value" : "Esto pide el área alrededor de la ruta de tu cliente."
           }
         }
       }
@@ -5273,7 +5273,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo leer esta receta. Comparte la página otra vez, o usa Pegar una receta."
+            "value" : "No se pudo leer esta receta. Comparte la página otra vez o usa Pegar una receta."
           }
         }
       }
