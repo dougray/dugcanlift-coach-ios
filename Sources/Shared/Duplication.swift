@@ -25,10 +25,10 @@ import LiftCore
 /// A value type with no view in it, for the reason `MacroFields` is one.
 enum Duplication {
 
-    static let title = "Duplicate"
+    static let title = String(localized: "Duplicate")
 
     /// "Duplicate Turkey chili": what VoiceOver says for the action.
-    static func accessibilityLabel(_ name: String) -> String { "\(title) \(name)" }
+    static func accessibilityLabel(_ name: String) -> String { String(localized: "Duplicate \(name)") }
 
     /// Copies a recipe and its tags, saves, and returns the copy.
     @discardableResult

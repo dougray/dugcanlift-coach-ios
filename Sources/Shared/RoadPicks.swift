@@ -153,7 +153,8 @@ enum RoadPicks {
             seen.insert(place)
         }
         guard n > 0 else { return "" }
-        return "\(n) \(n == 1 ? "item" : "items") at "
-            + "\(seen.count) \(seen.count == 1 ? "place" : "places")"
+        let itemsText = String(localized: "\(n) items")
+        let placesText = String(localized: "\(seen.count) places")
+        return String(localized: "\(itemsText) at \(placesText)", comment: "Road picks summary: \"3 items at 2 places\"")
     }
 }

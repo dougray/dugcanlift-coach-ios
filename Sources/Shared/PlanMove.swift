@@ -20,17 +20,18 @@ enum PlanMove {
 
     // MARK: - Words
 
-    static let title = "Move"
-    static let dayTitle = "Day"
-    static let mealTitle = "Meal"
+    static let title = String(localized: "Move")
+    static let dayTitle = String(localized: "Day")
+    static let mealTitle = String(localized: "Meal")
 
     /// "Move Turkey chili": the sheet's title and the button's spoken name.
-    static func moveTitle(_ name: String) -> String { "\(title) \(name)" }
+    static func moveTitle(_ name: String) -> String { String(localized: "Move \(name)") }
 
     /// "Moved Turkey chili to Tuesday, dinner.": what VoiceOver hears after a
     /// move. The day as the plan shows it, the meal lowercased.
     static func announcement(_ name: String, day: String, slot: MealType) -> String {
-        "Moved \(name) to \(CookFormat.dayLabel(dayKey: day)), \(slot.rawValue)."
+        let dayText = CookFormat.dayLabel(dayKey: day)
+        return String(localized: "Moved \(name) to \(dayText), \(slot.rawValue).")
     }
 
     // MARK: - The move

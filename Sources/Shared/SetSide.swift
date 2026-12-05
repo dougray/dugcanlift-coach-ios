@@ -22,9 +22,12 @@ enum SetSide: String, Codable, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
 
     /// The one character the session log uses: "185 lb × 5 L".
-    var shortLabel: String { self == .left ? "L" : "R" }
+    var shortLabel: String {
+        self == .left ? String(localized: "L", comment: "One-letter side suffix: left (\"185 lb × 5 L\")")
+            : String(localized: "R", comment: "One-letter side suffix: right (\"185 lb × 5 R\")")
+    }
 
-    var displayName: String { self == .left ? "Left" : "Right" }
+    var displayName: String { self == .left ? String(localized: "Left") : String(localized: "Right") }
 
     var opposite: SetSide { self == .left ? .right : .left }
 

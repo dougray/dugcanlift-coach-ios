@@ -18,7 +18,9 @@ struct LiftSeries: Identifiable, Sendable {
     var id: String { side?.rawValue ?? "both" }
 
     /// "Left", "Right", or "Both" -- what a legend and a caption name a line.
-    var label: String { side?.displayName ?? "Both" }
+    var label: String {
+        side?.displayName ?? String(localized: "Both", comment: "A chart line: sets logged on both sides, or before per-side logging")
+    }
 
     /// The best day in the window -- a caption, and nothing more. **The
     /// imbalance figure does not use this**: it averages each side's last
@@ -135,8 +137,9 @@ struct LiftImbalance: Sendable, Equatable {
     /// stand behind.
     var headline: String {
         guard enough else { return "—" }
-        guard let strongerSide else { return "Sides level" }
-        return "\(strongerSide.displayName) ahead by \(percentText)"
+        guard let strongerSide else { return String(localized: "Sides level") }
+        return String(localized: "\(strongerSide.displayName) ahead by \(percentText)",
+                      comment: "Per-limb imbalance headline: \"Right ahead by 5.3%\"")
     }
 
     /// "Mean estimated 1RM of the last 3 sessions each · gap closing", with
@@ -144,11 +147,17 @@ struct LiftImbalance: Sendable, Equatable {
     /// sessions a side · 2 left, 2 right so far".
     var detail: String {
         guard enough else {
-            return "Needs \(LiftProgression.minimumSessionsPerSide) sessions a side · "
-                + "\(leftSessions) left, \(rightSessions) right so far"
+            return String(localized: "Needs \(LiftProgression.minimumSessionsPerSide) sessions a side · \(leftSessions) left, \(rightSessions) right so far")
         }
-        let basis = "Mean estimated 1RM of the last \(LiftProgression.minimumSessionsPerSide) sessions each"
-        return trend.word.map { "\(basis) · gap \($0)" } ?? basis
+        let basis = String(localized: "Mean estimated 1RM of the last \(LiftProgression.minimumSessionsPerSide) sessions each")
+        // One sentence per trend, so a translation is free to reword the
+        // clause; `trend.word` stays Coach web's own English value.
+        switch trend {
+        case .widening: return String(localized: "\(basis) · gap widening")
+        case .closing: return String(localized: "\(basis) · gap closing")
+        case .steady: return String(localized: "\(basis) · gap steady")
+        case .notEnoughData: return basis
+        }
     }
 }
 

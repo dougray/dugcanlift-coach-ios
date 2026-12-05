@@ -26,9 +26,9 @@ struct RecipeTagStore {
     static let editorLimit = RecipeTags.editorMaxLength
 
     // Words (approved 2026-11-30; every build says the same).
-    static let tagsTitle = "Tags"
-    static let addTagTitle = "Add tag"
-    static let allTitle = "All"
+    static let tagsTitle = String(localized: "Tags")
+    static let addTagTitle = String(localized: "Add tag")
+    static let allTitle = String(localized: "All")
 
     let defaults: UserDefaults
 

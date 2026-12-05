@@ -29,10 +29,10 @@ enum RecipeLink {
     static let host = "recipe"
 
     /// The bookmarklet's shared wording, used in every build.
-    static let unreadableMessage =
-        "That recipe link could not be read, so nothing was added. Open the recipe page and tap Send to Coach again."
-    static let noRecipeMessage =
-        "That page has no recipe Coach can read. Copy the recipe text and use Paste a recipe instead."
+    static let unreadableMessage = String(localized:
+        "That recipe link could not be read, so nothing was added. Open the recipe page and tap Send to Coach again.")
+    static let noRecipeMessage = String(localized:
+        "That page has no recipe Coach can read. Copy the recipe text and use Paste a recipe instead.")
 
     /// Unwraps a recipe link, or the fragment on its own. Reads after the first
     /// `#` when there is one, as the reference does.

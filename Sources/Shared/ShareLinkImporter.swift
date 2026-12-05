@@ -6,8 +6,8 @@ enum ShareLinkImporter {
 
     /// Shown wherever a link fails to import: Paste a Link, a
     /// `dugcanliftcoach://` URL, or a link queued by the share extension.
-    static let invalidLinkMessage =
-        "That doesn't look like a valid LIFT log link. Double-check you copied the whole thing."
+    static let invalidLinkMessage = String(localized:
+        "That doesn't look like a valid LIFT log link. Double-check you copied the whole thing.")
 
     /// The one path from text to store. Paste a Link, `onOpenURL` and the
     /// share extension's queue all come through here, so they accept and

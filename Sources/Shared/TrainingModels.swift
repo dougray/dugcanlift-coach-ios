@@ -63,9 +63,9 @@ extension ScheduledSession {
     /// same, so a coach moving between them is never surprised by an empty
     /// week.
     static func deleteWarning(bookings: Int) -> String {
-        guard bookings > 0 else { return "This cannot be undone." }
-        let times = bookings == 1 ? "once" : "\(bookings) times"
-        return "It is booked \(times) across your clients' weeks; those days will be "
-             + "emptied too. A plan already sent to a client is unaffected — it left as a link."
+        guard bookings > 0 else { return String(localized: "This cannot be undone.") }
+        return bookings == 1
+            ? String(localized: "It is booked once across your clients' weeks; those days will be emptied too. A plan already sent to a client is unaffected — it left as a link.")
+            : String(localized: "It is booked \(bookings) times across your clients' weeks; those days will be emptied too. A plan already sent to a client is unaffected — it left as a link.")
     }
 }

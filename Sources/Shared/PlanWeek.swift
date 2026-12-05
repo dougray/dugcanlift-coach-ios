@@ -22,7 +22,7 @@ struct PlanWeek: Equatable {
     var label: String {
         let all = days
         guard let first = all.first, let last = all.last else { return startDayKey }
-        if all.contains(DayKey.today) { return "This week" }
+        if all.contains(DayKey.today) { return String(localized: "This week") }
         return "\(first) – \(last)"
     }
 }

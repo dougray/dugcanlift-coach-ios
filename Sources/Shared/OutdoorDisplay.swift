@@ -13,14 +13,14 @@ enum OutdoorDisplay {
     static let metersPerMile = 1609.344
 
     /// Shown under the map. The sender trims the route; Coach never does.
-    static let trimNote = "The first and last 200 m are left off by the client's app."
+    static let trimNote = String(localized: "The first and last 200 m are left off by the client's app.")
 
     /// "Run", "Walk", "Hike", or nil for a type no reader could label.
     static func typeLabel(_ type: Int) -> String? {
         switch type {
-        case 0: return "Run"
-        case 1: return "Walk"
-        case 2: return "Hike"
+        case 0: return String(localized: "Run", comment: "An outdoor activity type")
+        case 1: return String(localized: "Walk", comment: "An outdoor activity type")
+        case 2: return String(localized: "Hike", comment: "An outdoor activity type")
         default: return nil
         }
     }
@@ -87,7 +87,7 @@ enum OutdoorDisplay {
     /// "Run · 2 activities".
     static func bestHeading(_ best: WireOutdoorBest) -> String {
         let label = typeLabel(best.type) ?? ""
-        return "\(label) · \(best.count) \(best.count == 1 ? "activity" : "activities")"
+        return "\(label) · " + String(localized: "\(best.count) activities")
     }
 
     /// Farthest, longest and fastest pace, an em dash for each best the client
