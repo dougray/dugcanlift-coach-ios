@@ -45,7 +45,7 @@ settings:
     # nothing. CURRENT_PROJECT_VERSION must be higher than every build ever
     # uploaded, so it only goes up, whatever the version says.
     MARKETING_VERSION: "1.2"
-    CURRENT_PROJECT_VERSION: "3"
+    CURRENT_PROJECT_VERSION: "4"
     # SwiftData @Model classes are not Sendable. `complete` buries real errors
     # under concurrency warnings during scaffolding — tighten once it builds.
     SWIFT_STRICT_CONCURRENCY: minimal
