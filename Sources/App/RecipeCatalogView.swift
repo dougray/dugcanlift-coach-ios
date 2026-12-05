@@ -104,7 +104,7 @@ struct RecipeCatalogView: View {
         let recipe = entry.recipe
         return VStack(alignment: .leading, spacing: 2) {
             Text(recipe.name).foregroundStyle(Theme.textPrimary)
-            Text(CatalogDisplay.listSummary(recipe) + " · \(entry.ingredientLines.count) ingredients")
+            Text(CatalogDisplay.listSummary(recipe) + " · " + String(localized: "\(entry.ingredientLines.count) ingredients"))
                 .font(.caption)
                 .foregroundStyle(Theme.textSecondary)
         }
@@ -219,10 +219,10 @@ struct RecipeCatalogView: View {
                 : try await ReferenceDatabase.shared.browseRecipes(limit: CatalogDisplay.browseLimit)
             guard !Task.isCancelled else { return }
             entries = found
-            note = found.isEmpty && trimmed.count >= 2 ? "Nothing matches that." : ""
+            note = found.isEmpty && trimmed.count >= 2 ? String(localized: "Nothing matches that.") : ""
         } catch {
             entries = []
-            note = "The recipe catalog could not be opened."
+            note = String(localized: "The recipe catalog could not be opened.")
         }
     }
 

@@ -118,9 +118,7 @@ struct RecipeEditorView: View {
                 } header: {
                     Text("Weight")
                 } footer: {
-                    Text("The whole finished dish. Optional — a recipe without it plans by "
-                         + "servings as before. With it, a serving has a weight a client can "
-                         + "put on a scale, which a count never gives them.")
+                    Text("The whole finished dish. Optional — a recipe without it plans by servings as before. With it, a serving has a weight a client can put on a scale, which a count never gives them.")
                         .font(.caption)
                 }
 
@@ -155,8 +153,7 @@ struct RecipeEditorView: View {
                     if !tallyNote.isEmpty {
                         Text(tallyNote).font(.caption).foregroundStyle(Theme.textSecondary)
                     }
-                    Text("Leave these blank if you don't know them. A blank travels as "
-                         + "\"unknown\"; a zero would log as a zero-calorie meal.")
+                    Text("Leave these blank if you don't know them. A blank travels as \"unknown\"; a zero would log as a zero-calorie meal.")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -197,10 +194,7 @@ struct RecipeEditorView: View {
             ForEach(matches, id: \.id) { record in
                 VStack(alignment: .leading, spacing: 4) {
                     Text(record.name).foregroundStyle(Theme.textPrimary)
-                    Text("\(CookFormat.trimmed(record.caloriesPer100g.rounded())) kcal per 100 g"
-                         + " · P \(CookFormat.trimmed(record.proteinPer100g.rounded()))"
-                         + " C \(CookFormat.trimmed(record.carbsPer100g.rounded()))"
-                         + " F \(CookFormat.trimmed(record.fatPer100g.rounded()))")
+                    Text("\(CookFormat.trimmed(record.caloriesPer100g.rounded())) kcal per 100 g · P \(CookFormat.trimmed(record.proteinPer100g.rounded())) C \(CookFormat.trimmed(record.carbsPer100g.rounded())) F \(CookFormat.trimmed(record.fatPer100g.rounded()))")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
                     HStack {
@@ -231,7 +225,7 @@ struct RecipeEditorView: View {
     ///
     /// The unit is shown too, because "Calories" and the four gram figures are
     /// not in the same units and a column of numbers does not say so.
-    private func macroField(_ label: String,
+    private func macroField(_ label: LocalizedStringKey,
                             unit: String,
                             text: Binding<String>,
                             field: MacroFields.Field) -> some View {
@@ -270,7 +264,7 @@ struct RecipeEditorView: View {
         }
         guard !Task.isCancelled else { return }
         matches = found
-        searchNote = found.isEmpty ? "Nothing found for that." : ""
+        searchNote = found.isEmpty ? String(localized: "Nothing found for that.") : ""
     }
 
     /// Barcodes are recognised by shape rather than by a source toggle, which
@@ -312,8 +306,8 @@ struct RecipeEditorView: View {
         guard tally.lines > 0 else { return "" }
         let total = CookFormat.trimmed(tally.total.calories.rounded())
         let each = CookFormat.trimmed(tally.perServing(servings).calories.rounded())
-        return "\(tally.lines) looked-up ingredient\(tally.lines == 1 ? "" : "s") · "
-             + "\(total) kcal for the whole recipe, \(each) a serving."
+        let looked = String(localized: "\(tally.lines) looked-up ingredients")
+        return String(localized: "\(looked) · \(total) kcal for the whole recipe, \(each) a serving.")
     }
 
     private var servings: Double {
@@ -371,8 +365,9 @@ struct RecipeEditorView: View {
               let count = OptionalNumberField.value(from: servingsText), count > 0
         else { return nil }
         let each = entered / count
-        return "\(CookFormat.servingsLabel(count)) · "
-            + "\(CookFormat.trimmed((each * 10).rounded() / 10)) \(weightUnit.abbreviation) each"
+        let servingsLabel = CookFormat.servingsLabel(count)
+        let weight = CookFormat.trimmed((each * 10).rounded() / 10)
+        return String(localized: "\(servingsLabel) · \(weight) \(weightUnit.abbreviation) each")
     }
 
     private func save() {

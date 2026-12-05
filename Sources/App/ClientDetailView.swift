@@ -224,7 +224,7 @@ struct ClientDetailView: View {
             }
             return (date, ClientDisplay.weightValue(lb: volume, unit: unit))
         }
-        return LiftCard(title: "Training Volume") {
+        return LiftCard(title: String(localized: "Training Volume")) {
             Chart(points, id: \.0) { point in
                 BarMark(x: .value("Day", point.0, unit: .day), y: .value("Volume (\(unit))", point.1))
                     .foregroundStyle(Theme.accent)
@@ -244,7 +244,7 @@ struct ClientDetailView: View {
             let total = day.foodEntries.reduce(0.0) { $0 + $1.calories }
             return (date, total)
         }
-        return LiftCard(title: "Fuel") {
+        return LiftCard(title: String(localized: "Fuel")) {
             VStack(alignment: .leading, spacing: 12) {
                 Chart {
                     ForEach(points, id: \.0) { point in
@@ -286,10 +286,10 @@ struct ClientDetailView: View {
                 nutrientBlock(title: latest.dayKey,
                               lines: NutrientDisplay.dayLines(latest.nutrientTotals))
                 if !week.isEmpty {
-                    nutrientBlock(title: "Last 7 days", lines: week.map { NutrientDisplay.averageLine($0) })
+                    nutrientBlock(title: String(localized: "Last 7 days"), lines: week.map { NutrientDisplay.averageLine($0) })
                 }
                 if !month.isEmpty {
-                    nutrientBlock(title: "Last 4 weeks", lines: month.map { NutrientDisplay.averageLine($0) })
+                    nutrientBlock(title: String(localized: "Last 4 weeks"), lines: month.map { NutrientDisplay.averageLine($0) })
                 }
             }
         }
@@ -315,7 +315,7 @@ struct ClientDetailView: View {
             guard let weight = day.bodyweightLb, let date = Self.plotted(day.dayKey) else { return nil }
             return (date, ClientDisplay.weightValue(lb: weight, unit: unit))
         }
-        return LiftCard(title: "Bodyweight") {
+        return LiftCard(title: String(localized: "Bodyweight")) {
             Chart(points, id: \.0) { point in
                 LineMark(x: .value("Day", point.0, unit: .day), y: .value("Weight (\(unit))", point.1))
                     .foregroundStyle(Theme.accent)
@@ -346,7 +346,7 @@ struct ClientDetailView: View {
     private var tapeCard: some View {
         let lines = tapeLines
         if !lines.isEmpty {
-            LiftCard(title: "Tape measurements") {
+            LiftCard(title: String(localized: "Tape measurements")) {
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(lines, id: \.self) { line in
                         Text(line)
@@ -373,7 +373,7 @@ struct ClientDetailView: View {
     private var oneRepMaxChart: some View {
         let lifts = LiftProgression.byLift(in: sortedDays)
 
-        return LiftCard(title: "Estimated 1RM") {
+        return LiftCard(title: String(localized: "Estimated 1RM")) {
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(lifts) { lift in
                     let plotted = lift.plottedSeries
@@ -519,7 +519,7 @@ struct ClientDetailView: View {
     }
 
     private func recentCard(_ recent: [TrainingDay]) -> some View {
-        LiftCard(title: "Recent") {
+        LiftCard(title: String(localized: "Recent")) {
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(recent) { day in
                     ForEach(Array(OutdoorDisplay.activities(day.outdoor).enumerated()), id: \.offset) { _, activity in
@@ -541,7 +541,7 @@ struct ClientDetailView: View {
     private func routeCard(_ route: WireLastRoute, points: [OutdoorShareCoordinate],
                            mapHeight: CGFloat) -> some View {
         let stats = OutdoorDisplay.routeStats(route, unit: distanceUnit)
-        return LiftCard(title: "Last route") {
+        return LiftCard(title: String(localized: "Last route")) {
             VStack(alignment: .leading, spacing: 10) {
                 // The streets under the route when the coach has downloaded
                 // them, the plain line when not. Drawn from this device's
@@ -581,7 +581,7 @@ struct ClientDetailView: View {
     }
 
     private func bestsCard(_ bests: [WireOutdoorBest]) -> some View {
-        LiftCard(title: "Personal bests") {
+        LiftCard(title: String(localized: "Personal bests")) {
             VStack(alignment: .leading, spacing: 14) {
                 ForEach(bests, id: \.type) { best in
                     let stats = OutdoorDisplay.bestStats(best, unit: distanceUnit)
@@ -601,7 +601,7 @@ struct ClientDetailView: View {
         }
     }
 
-    private func outdoorStat(_ label: String, _ value: String) -> some View {
+    private func outdoorStat(_ label: LocalizedStringKey, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
                 .font(.caption)
@@ -618,7 +618,7 @@ struct ClientDetailView: View {
     // MARK: - Week table
 
     private var weekTable: some View {
-        LiftCard(title: "Weeks") {
+        LiftCard(title: String(localized: "Weeks")) {
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(sortedDays) { day in
                     HStack {
@@ -636,7 +636,7 @@ struct ClientDetailView: View {
     // MARK: - Session log
 
     private var sessionLog: some View {
-        LiftCard(title: "Sessions") {
+        LiftCard(title: String(localized: "Sessions")) {
             VStack(alignment: .leading, spacing: 8) {
                 ForEach(sessionDays.reversed()) { day in
                     // The date leads, always. A day named "Push Day" used to

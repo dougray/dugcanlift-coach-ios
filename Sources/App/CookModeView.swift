@@ -34,12 +34,12 @@ struct CookModeView: View {
 
     // MARK: - Words (approved 2026-11-30; every build says the same)
 
-    static let cookTitle = "Cook"
-    static let backTitle = "Back"
-    static let nextTitle = "Next"
-    static let ingredientsTitle = "Ingredients"
-    static let editTitle = "Edit"
-    static let doneTitle = "Done"
+    static let cookTitle = String(localized: "Cook")
+    static let backTitle = String(localized: "Back")
+    static let nextTitle = String(localized: "Next")
+    static let ingredientsTitle = String(localized: "Ingredients")
+    static let editTitle = String(localized: "Edit")
+    static let doneTitle = String(localized: "Done")
 
     /// Whether Cook mode holds the screen on: while it is open and the app is
     /// in the foreground, and never otherwise.

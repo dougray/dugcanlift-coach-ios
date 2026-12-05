@@ -63,7 +63,8 @@ struct RosterView: View {
         } else if !clients.isEmpty {
             if !silentClients.isEmpty {
                 Section {
-                    Text("\(silentClients.count) client\(silentClients.count == 1 ? "" : "s") logged nothing in a week: \(silentClients.map(\.name).joined(separator: ", "))")
+                    Text(String(localized: "\(silentClients.count) clients logged nothing in a week") + ": "
+                         + silentClients.map(\.name).joined(separator: ", "))
                         .font(.caption)
                         .foregroundStyle(Theme.accentText)
                 }
@@ -129,10 +130,10 @@ struct RosterView: View {
     }
 
     private func silenceText(for client: Client) -> String {
-        guard let days = client.daysSinceLastLoggedDay else { return "Nothing logged yet" }
-        if days <= 0 { return "Logged today" }
-        if days == 1 { return "Logged yesterday" }
-        return "Logged \(days) days ago"
+        guard let days = client.daysSinceLastLoggedDay else { return String(localized: "Nothing logged yet") }
+        if days <= 0 { return String(localized: "Logged today") }
+        if days == 1 { return String(localized: "Logged yesterday") }
+        return String(localized: "Logged \(days) days ago")
     }
 
     /// Quietest first, so the person who most needs attention is at the top
@@ -196,7 +197,7 @@ struct RosterSplitView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .background(Theme.background)
-            .navigationTitle(selected?.name ?? "Roster")
+            .navigationTitle(selected?.name ?? String(localized: "Roster"))
             .navigationBarTitleDisplayMode(.inline)
         }
         .onAppear(perform: restoreSelection)

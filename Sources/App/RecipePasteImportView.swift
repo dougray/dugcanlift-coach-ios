@@ -65,8 +65,8 @@ struct RecipePasteImportView: View {
             Form {
                 if parsed == nil { entry } else { editor }
             }
-            .navigationTitle(parsed != nil ? "Check it over"
-                             : startWithPhotos ? PhotoImport.title : "Paste a recipe")
+            .navigationTitle(parsed != nil ? String(localized: "Check it over")
+                             : startWithPhotos ? PhotoImport.title : String(localized: "Paste a recipe"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -139,9 +139,7 @@ struct RecipePasteImportView: View {
             // better way in whenever a page has a recipe card and the coach
             // should not paste a URL in here and wonder why it read as one
             // ingredient.
-            Text("For a recipe written out as text — a video caption, an email, a "
-                 + "handwritten card. No connection needed. A recipe website's address will "
-                 + "not work here. Use Send recipes from your browser for a website instead.")
+            Text("For a recipe written out as text — a video caption, an email, a handwritten card. No connection needed. A recipe website's address will not work here. Use Send recipes from your browser for a website instead.")
                 .font(.caption)
         }
     }
@@ -189,9 +187,7 @@ struct RecipePasteImportView: View {
         }
 
         Section("Macros") {
-            Text("The text states none. The ingredients will be costed against the "
-                 + "food database on save, and the recipe will record how much of the "
-                 + "dish that covered.")
+            Text("The text states none. The ingredients will be costed against the food database on save, and the recipe will record how much of the dish that covered.")
                 .font(.caption)
                 .foregroundStyle(Theme.textSecondary)
         }
@@ -207,13 +203,11 @@ struct RecipePasteImportView: View {
     private var splitAdvice: String {
         switch parsed?.split {
         case .labelled:
-            return "One per line. Split on the headings in the text — check it read them right."
+            return String(localized: "One per line. Split on the headings in the text — check it read them right.")
         case .inferred:
-            return "One per line. The text labeled one section and this worked out the "
-                 + "rest, so check the division before saving."
+            return String(localized: "One per line. The text labeled one section and this worked out the rest, so check the division before saving.")
         case .unsorted, .none:
-            return "One per line. The text had no headings, so everything landed here — "
-                 + "cut any method steps out and paste them below."
+            return String(localized: "One per line. The text had no headings, so everything landed here — cut any method steps out and paste them below.")
         }
     }
 
@@ -272,7 +266,7 @@ struct RecipePasteImportView: View {
     private func read() {
         let found = CaptionRecipe.parse(pasted)
         guard !found.isEmpty else {
-            note = "Nothing in that reads as a recipe. Paste the ingredients and steps as text."
+            note = String(localized: "Nothing in that reads as a recipe. Paste the ingredients and steps as text.")
             return
         }
 
@@ -328,7 +322,7 @@ struct RecipePasteImportView: View {
             context.insert(ingredient)
         }
 
-        note = "Costing the ingredients\u{2026}"
+        note = String(localized: "Costing the ingredients\u{2026}")
         let costed = await RecipeCosting.cost(lines: ingredientLines,
                                              lookup: RecipeCosting.databaseLookup)
 

@@ -18,8 +18,8 @@ import LiftMapCore
 /// presented from a view that is always on screen (the route card), through the
 /// binding this button sets.
 struct RouteStreetsOffer: View {
-    static let title = "Download streets for this route"
-    static let note = "This asks for the area around your client's route."
+    static let title = String(localized: "Download streets for this route")
+    static let note = String(localized: "This asks for the area around your client's route.")
 
     let points: [OutdoorShareCoordinate]
     @Binding var presenting: Bool

@@ -12,7 +12,7 @@ struct FromSafariView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.cardSpacing) {
-                    LiftCard(title: "Import from Safari") {
+                    LiftCard(title: String(localized: "Import from Safari")) {
                         VStack(alignment: .leading, spacing: 8) {
                             step(1, "Open the recipe in Safari.")
                             step(2, "Tap Share, then Coach.")
@@ -38,9 +38,9 @@ struct FromSafariView: View {
         .liftAppearance()
     }
 
-    private func step(_ number: Int, _ text: String) -> some View {
+    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("\(number).")
+            Text(verbatim: "\(number).")
                 .font(Theme.body.weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(Theme.accentText)

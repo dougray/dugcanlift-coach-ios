@@ -62,7 +62,7 @@ struct CookPlanView: View {
             fillButton
 
             if recipes.isEmpty {
-                LiftCard(title: "Plan") {
+                LiftCard(title: String(localized: "Plan")) {
                     Text("Write a recipe first — the plan is built from them.")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
@@ -493,14 +493,14 @@ struct CookPlanView: View {
     private func contentsLabel(mineCount: Int, pickCount: Int) -> String {
         var parts: [String] = []
         if mineCount > 0 || pickCount == 0 {
-            parts.append("\(mineCount) meal\(mineCount == 1 ? "" : "s") this week")
+            parts.append(String(localized: "\(mineCount) meals this week"))
         }
         if pickCount > 0 {
-            parts.append("\(pickCount) road pick\(pickCount == 1 ? "" : "s")")
+            parts.append(String(localized: "\(pickCount) road picks"))
         }
-        return parts.joined(separator: " and ") + ". "
-             + "Nothing in that link goes to a server — it travels in the part of the "
-             + "address browsers never send."
+        let contents = parts.count == 2
+            ? String(localized: "\(parts[0]) and \(parts[1])") : parts.joined()
+        return String(localized: "\(contents). Nothing in that link goes to a server — it travels in the part of the address browsers never send.")
     }
 
     private func link(mine: [PlannedMeal], used: [Recipe]) -> String {

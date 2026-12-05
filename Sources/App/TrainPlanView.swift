@@ -181,7 +181,7 @@ struct TrainPlanView: View {
             })
     }
 
-    private func bookMenu(on day: String, title: String) -> some View {
+    private func bookMenu(on day: String, title: LocalizedStringKey) -> some View {
         Menu(title) {
             ForEach(routines) { routine in
                 Button(routine.name) { book(routine, on: day) }
@@ -197,7 +197,7 @@ struct TrainPlanView: View {
     }
 
     private func name(of routineID: UUID) -> String {
-        routines.first { $0.id == routineID }?.name ?? "Removed workout"
+        routines.first { $0.id == routineID }?.name ?? String(localized: "Removed workout")
     }
 
     private func book(_ routine: Routine, on day: String) {
@@ -227,7 +227,7 @@ struct TrainPlanView: View {
     }
 
     private func writePrintout() -> PrintoutFile? {
-        let clientName = clients.first { $0.id == clientID }?.name ?? "Plan"
+        let clientName = clients.first { $0.id == clientID }?.name ?? String(localized: "Plan")
         let days = PlanPrintout.days(weekDays: days, sessions: mineSessions, routines: routines,
                                      sides: PrescriptionSides.load(from: context),
                                      types: PrescriptionTypes.load(from: context),

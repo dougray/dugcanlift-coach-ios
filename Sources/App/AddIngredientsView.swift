@@ -53,7 +53,7 @@ struct AddIngredientsView: View {
                         }
                     }
 
-                    LiftCard(title: "Goes on the list") {
+                    LiftCard(title: String(localized: "Goes on the list")) {
                         VStack(alignment: .leading, spacing: 4) {
                             if texts.isEmpty {
                                 Text("This recipe has no ingredients to add.")

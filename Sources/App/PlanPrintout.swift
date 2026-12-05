@@ -35,7 +35,7 @@ enum PlanPrintout {
             guard !booked.isEmpty else { return nil }
             return Day(dayKey: day, workouts: booked.map { session in
                 guard let routine = routines.first(where: { $0.id == session.routineID }) else {
-                    return Workout(name: "Removed workout", exercises: [])
+                    return Workout(name: String(localized: "Removed workout"), exercises: [])
                 }
                 return Workout(name: routine.name, exercises: routine.orderedExercises.map { exercise in
                     Exercise(name: exercise.displayName,
@@ -57,7 +57,8 @@ enum PlanPrintout {
 
     static func fileName(clientName: String, weekStart: String) -> String {
         let safe = clientName.components(separatedBy: CharacterSet(charactersIn: "/\\:?*\"<>|")).joined()
-        return "\(safe.isEmpty ? "Plan" : safe) – week of \(weekStart).pdf"
+        let name = safe.isEmpty ? String(localized: "Plan") : safe
+        return String(localized: "\(name) – week of \(weekStart).pdf")
     }
 
     // MARK: - The page
@@ -90,9 +91,10 @@ enum PlanPrintout {
         }
 
         add(clientName, title)
-        add("Week of \(dayTitle(weekStart))" + (coachName.map { " · from \($0)" } ?? ""), small,
-            color: .darkGray)
-        if days.isEmpty { add("Nothing is booked this week.", body, before: 12) }
+        let week = dayTitle(weekStart)
+        add(coachName.map { String(localized: "Week of \(week) · from \($0)") } ?? String(localized: "Week of \(week)"),
+            small, color: .darkGray)
+        if days.isEmpty { add(String(localized: "Nothing is booked this week."), body, before: 12) }
         for day in days {
             add(dayTitle(day.dayKey), heading, before: 16)
             for item in day.workouts {

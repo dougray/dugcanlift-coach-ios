@@ -29,6 +29,10 @@ struct BookedSection: View {
         case day = "By day"
         case lift = "By lift"
         var id: String { rawValue }
+
+        var title: String {
+            self == .day ? String(localized: "By day") : String(localized: "By lift")
+        }
     }
 
     @State private var mode: Mode = .day
@@ -46,7 +50,7 @@ struct BookedSection: View {
 
             if !result.byLift.isEmpty {
                 Picker("How to read it", selection: $mode) {
-                    ForEach(Mode.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(Mode.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .frame(maxWidth: AdaptiveLayout.readableWidth)

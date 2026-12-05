@@ -33,6 +33,16 @@ struct RootView: View {
         case connect = "Connect"
         var id: String { rawValue }
 
+        /// The section's name on screen; `rawValue` is only an identity.
+        var title: String {
+            switch self {
+            case .roster: return String(localized: "Roster")
+            case .cook: return String(localized: "Cook")
+            case .train: return String(localized: "Train")
+            case .connect: return String(localized: "Connect")
+            }
+        }
+
         var systemImage: String {
             switch self {
             case .roster: "person.2"
@@ -152,7 +162,7 @@ struct RootView: View {
             header
             LiftTabBar {
                 ForEach(Tab.allCases) { item in
-                    LiftTabButton(label: item.rawValue, isSelected: tab == item) {
+                    LiftTabButton(label: item.title, isSelected: tab == item) {
                         withAnimation(.easeOut(duration: 0.18)) { tab = item }
                     }
                 }
@@ -209,7 +219,7 @@ struct RootView: View {
         List(selection: Binding<Tab?>(get: { tab }, set: { if let new = $0 { tab = new } })) {
             Section {
                 ForEach(Tab.allCases) { item in
-                    Label(item.rawValue, systemImage: item.systemImage)
+                    Label(item.title, systemImage: item.systemImage)
                         .font(.headline)
                         .foregroundStyle(tab == item ? Theme.onAccent : Theme.textPrimary)
                         .tag(item)
@@ -256,13 +266,13 @@ struct RootView: View {
         let message: String
 
         /// A log link Coach could not read.
-        static let couldNotImport = IntakeReport(title: "Couldn't import",
+        static let couldNotImport = IntakeReport(title: String(localized: "Couldn't import"),
                                                  message: ShareLinkImporter.invalidLinkMessage)
         /// A "Send to Coach" link that did not decode, and one with no recipe
         /// in it -- the bookmarklet's shared wording, the same in every build.
-        static let recipeLinkUnreadable = IntakeReport(title: "Couldn't read that recipe",
+        static let recipeLinkUnreadable = IntakeReport(title: String(localized: "Couldn't read that recipe"),
                                                        message: RecipeLink.unreadableMessage)
-        static let recipeLinkHoldsNoRecipe = IntakeReport(title: "Couldn't read that recipe",
+        static let recipeLinkHoldsNoRecipe = IntakeReport(title: String(localized: "Couldn't read that recipe"),
                                                           message: RecipeLink.noRecipeMessage)
     }
 
@@ -282,13 +292,13 @@ struct RootView: View {
         tab = .roster
         let made: IntakeReport
         if failed == 0 {
-            made = IntakeReport(title: "Log imported", message: added.joined(separator: "\n"))
+            made = IntakeReport(title: String(localized: "Log imported"), message: added.joined(separator: "\n"))
         } else if added.isEmpty {
             made = .couldNotImport
         } else {
             made = IntakeReport(
-                title: "Some links didn't import",
-                message: (added + ["\(failed) link\(failed == 1 ? "" : "s") could not be read."]).joined(separator: "\n"))
+                title: String(localized: "Some links didn't import"),
+                message: (added + [String(localized: "\(failed) links could not be read.")]).joined(separator: "\n"))
         }
         show(made)
     }
@@ -302,11 +312,11 @@ struct RootView: View {
     /// `h1 span` renders it on the web.
     private var header: some View {
         HStack(spacing: 6) {
-            Text("LIFT")
+            Text(verbatim: "LIFT")
                 .font(.system(size: wordmarkSize, weight: .bold))
                 .tracking(-0.5)
                 .foregroundStyle(Theme.accent)
-            Text("Coach")
+            Text(verbatim: "Coach")
                 .font(.system(size: wordmarkSize, weight: .regular))
                 .tracking(-0.5)
                 .foregroundStyle(Theme.textSecondary)
