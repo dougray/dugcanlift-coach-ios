@@ -13,10 +13,10 @@ packages:
   # this line, never something that happens on a `swift package update`.
   LiftKit:
     url: https://github.com/dougray/dugcanlift-kit
-    # 1.22.0 is the week-tools release (FillWeek, CopyName,
-    # Recipe/Routine.duplicated, ShoppingList.build(portions:), Effort,
-    # TapeSite, WireDay.tm).
-    exactVersion: 1.22.0
+    # 1.23.0 is the Spanish release: LiftCore's and LiftMap's own words
+    # (meal types, dough, day totals, shopping and recipe text, the map
+    # sheet) read from the kit's String Catalogs, in the app's language.
+    exactVersion: 1.23.0
 
 options:
   bundleIdPrefix: com.dugcanlift

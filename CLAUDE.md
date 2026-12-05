@@ -187,6 +187,10 @@ Settings > Coach > Language, without changing the phone's language.
   region, because many tests read English sentences. Change the English of a
   "same in every build" sentence in all builds or in none, as before; its
   Spanish is in the glossary.
+- **The kit's own words are the kit's** (LiftKit 1.23.0 on): meal types,
+  dough, day totals, shopping and recipe text and the map sheet read from
+  LiftCore's and LiftMap's String Catalogs, in the language this app shows.
+  Their Spanish is corrected in the kit, never copied into this catalog.
 - `xcodebuild` does not write new keys into a catalog; Xcode does when it
   builds. A key added from the command line needs its entry added by hand
   (the compiler's keys are in the build's `.stringsdata` files).
