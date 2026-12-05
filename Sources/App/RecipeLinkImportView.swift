@@ -106,7 +106,7 @@ struct RecipeLinkImportView: View {
         if !imported.steps.isEmpty {
             Section("Method (\(imported.steps.count))") {
                 ForEach(Array(imported.steps.enumerated()), id: \.offset) { index, step in
-                    Text("\(index + 1). \(step)")
+                    Text(verbatim: "\(index + 1). \(step)")
                         .font(.caption)
                         .foregroundStyle(Theme.textPrimary)
                 }
@@ -167,7 +167,7 @@ struct RecipeLinkImportView: View {
 
         var costed: CostingResult?
         if LinkImportMacros.needsCosting(imported) {
-            note = "Costing the ingredients\u{2026}"
+            note = String(localized: "Costing the ingredients\u{2026}")
             costed = await RecipeCosting.cost(lines: imported.ingredientLines,
                                               lookup: RecipeCosting.databaseLookup)
         }

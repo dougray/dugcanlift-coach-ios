@@ -42,17 +42,21 @@ enum CatalogDisplay {
     /// The list row's macro line.
     static func listSummary(_ recipe: CatalogRecipe) -> String {
         if let calories = recipe.caloriesPerServing {
-            return "\(whole(calories)) kcal per serving"
+            let kcal = whole(calories)
+            return String(localized: "\(kcal) kcal per serving")
         }
         // Said in the list, not only the detail, so a browsing eye never reads
         // a whole-dish figure as a portion.
-        if recipe.needsServings { return "Macros for the whole dish" }
-        return "No macros"
+        if recipe.needsServings { return String(localized: "Macros for the whole dish") }
+        return String(localized: "No macros")
     }
 
     /// The detail's per-serving macro line.
     static func macroLine(_ facts: NutritionFacts) -> String {
-        "\(whole(facts.calories)) kcal · P \(whole(facts.proteinG)) · C \(whole(facts.carbsG)) · F \(whole(facts.fatG))"
+        let kcal = whole(facts.calories), protein = whole(facts.proteinG)
+        let carbs = whole(facts.carbsG), fat = whole(facts.fatG)
+        return String(localized: "\(kcal) kcal · P \(protein) · C \(carbs) · F \(fat)",
+                      comment: "Macros: calories, then protein, carbs and fat by initial")
     }
 
     /// True whenever the source stated no yield. Wider than the kit's
@@ -69,8 +73,8 @@ enum CatalogDisplay {
     /// builds or in neither.
     static func servingsNote(_ recipe: CatalogRecipe) -> String {
         recipe.needsServings
-            ? "This book states no yield, so the macros are for the whole dish. Set how many it serves before sending it to anyone."
-            : "This book states no yield. Set how many it serves before sending it to anyone."
+            ? String(localized: "This book states no yield, so the macros are for the whole dish. Set how many it serves before sending it to anyone.")
+            : String(localized: "This book states no yield. Set how many it serves before sending it to anyone.")
     }
 
     /// Where the stepper starts: the stated yield, or the default.

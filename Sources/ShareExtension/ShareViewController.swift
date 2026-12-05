@@ -161,7 +161,7 @@ struct ShareConfirmView: View {
             .padding(16)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(Theme.background)
-            .navigationTitle("Coach")
+            .navigationTitle(Text(verbatim: "Coach"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -196,7 +196,7 @@ struct ShareConfirmView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, 24)
         case .ready(let summary, _):
-            LiftCard(title: "Add to Coach") {
+            LiftCard(title: String(localized: "Add to Coach")) {
                 Text("Add \(summary)")
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
@@ -205,7 +205,7 @@ struct ShareConfirmView: View {
                     .foregroundStyle(Theme.textSecondary)
             }
         case let .recipe(name, servings, _):
-            LiftCard(title: "Add to Coach") {
+            LiftCard(title: String(localized: "Add to Coach")) {
                 Text("Add \(name)")
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
@@ -232,8 +232,9 @@ struct ShareConfirmView: View {
                 Text("That doesn't look like a LIFT link")
                     .font(.headline)
                     .foregroundStyle(Theme.textPrimary)
-                // Verbatim, or SwiftUI turns the address into a tappable link.
-                Text(verbatim: "Share the log link a client sent from LIFT. It starts with www.dugcanlift.com/coach/#.")
+                // A String, not a key, or SwiftUI turns the address into a
+                // tappable link.
+                Text(String(localized: "Share the log link a client sent from LIFT. It starts with www.dugcanlift.com/coach/#."))
                     .font(.subheadline)
                     .foregroundStyle(Theme.textSecondary)
             }

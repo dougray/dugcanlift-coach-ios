@@ -61,8 +61,8 @@ enum LinkImportMacros {
                 // own nutrition.
                 isEstimated: true,
                 transcript: source.isEmpty
-                    ? "Macros are the site's own figures, per serving."
-                    : source + "\n\nMacros are the site's own figures, per serving."
+                    ? String(localized: "Macros are the site's own figures, per serving.")
+                    : source + "\n\n" + String(localized: "Macros are the site's own figures, per serving.")
             )
         }
 
@@ -96,14 +96,12 @@ enum LinkImportMacros {
     /// implied by a number that looks complete.
     private static func costingNote(_ costed: CostingResult, of total: Int) -> String {
         guard costed.tally.lines > 0 else {
-            return "No macros came with this recipe, and nothing here could be weighed "
-                 + "automatically, so it has none. Add them by hand before sending it."
+            return String(localized: "No macros came with this recipe, and nothing here could be weighed automatically, so it has none. Add them by hand before sending it.")
         }
         guard !costed.unpriced.isEmpty else {
-            return "No macros came with this recipe. Every ingredient was costed here."
+            return String(localized: "No macros came with this recipe. Every ingredient was costed here.")
         }
-        return "No macros came with this recipe. \(costed.unpriced.count) of \(total) "
-             + "ingredients could not be weighed automatically, so the macros are short:\n"
-             + costed.unpriced.joined(separator: "\n")
+        return String(localized: "No macros came with this recipe. \(costed.unpriced.count) of \(total) ingredients could not be weighed automatically, so the macros are short:")
+             + "\n" + costed.unpriced.joined(separator: "\n")
     }
 }

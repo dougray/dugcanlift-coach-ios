@@ -37,7 +37,7 @@ struct RoadPicksView: View {
         AdaptiveScrollPage { width in
             let columns = AdaptiveLayout.columns(for: width, maxColumns: 2)
 
-            LiftCard(title: "Picking for") {
+            LiftCard(title: String(localized: "Picking for")) {
                 VStack(alignment: .leading, spacing: 8) {
                     Picker("Client", selection: $clientID) {
                         Text("Pick a client").tag("")
@@ -64,9 +64,8 @@ struct RoadPicksView: View {
                     placeCard(place)
                 }
             } else if catalog == nil {
-                LiftCard(title: "Road") {
-                    Text("The Road Food list isn't in this build. It ships with the app, "
-                         + "so this is a bad install rather than something to wait out.")
+                LiftCard(title: String(localized: "Road")) {
+                    Text("The Road Food list isn't in this build. It ships with the app, so this is a bad install rather than something to wait out.")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -78,21 +77,18 @@ struct RoadPicksView: View {
             Button("Cancel", role: .cancel) {}
             Button("Clear", role: .destructive) { setPicks([]) }
         } message: {
-            Text("They stay picked in LIFT until this client's next plan link, which carries "
-                 + "whatever is marked here.")
+            Text("They stay picked in LIFT until this client's next plan link, which carries whatever is marked here.")
         }
     }
 
     private var note: String {
         if clients.isEmpty {
-            return "No clients yet. Picks are made for one person, so add a client first."
+            return String(localized: "No clients yet. Picks are made for one person, so add a client first.")
         }
         if clientID.isEmpty {
-            return "Picks are made for one person. Choose the client you are marking for."
+            return String(localized: "Picks are made for one person. Choose the client you are marking for.")
         }
-        return "Marked here, sent with the plan link. In LIFT they sit at the top of that "
-            + "place's list, named as yours. The ranking underneath is unchanged, and nothing "
-            + "that fits is hidden."
+        return String(localized: "Marked here, sent with the plan link. In LIFT they sit at the top of that place's list, named as yours. The ranking underneath is unchanged, and nothing that fits is hidden.")
     }
 
     // MARK: - What is picked
@@ -101,7 +97,7 @@ struct RoadPicksView: View {
         let ids = picks
         let summary = RoadPicks.summary(ids, in: catalog)
         let missing = RoadPicks.missing(ids, in: catalog)
-        return LiftCard(title: "Picked") {
+        return LiftCard(title: String(localized: "Picked")) {
             VStack(alignment: .leading, spacing: 8) {
                 Text(summary.isEmpty
                      ? "Nothing picked for \(clientName) yet."
@@ -113,9 +109,7 @@ struct RoadPicksView: View {
                 // its own menus hold, and it skips what it cannot find rather
                 // than drawing a broken row.
                 if !missing.isEmpty {
-                    Text("\(missing.count) more \(missing.count == 1 ? "pick is" : "picks are") "
-                         + "not on the menus this copy has. They still travel; an app skips what "
-                         + "it cannot find.")
+                    Text("\(missing.count) more picks are not on the menus this copy has. They still travel; an app skips what it cannot find.")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -240,8 +234,9 @@ struct RoadPicksView: View {
     private func detailLine(_ item: RoadFoodItem, showsCategory: Bool) -> String {
         var parts: [String] = []
         if showsCategory, let category = item.category { parts.append(category) }
-        parts.append(item.kcal.map { "\(Int($0.rounded())) kcal" } ?? "kcal not listed")
-        parts.append(item.proteinG.map { "P \(Int($0.rounded())) g" } ?? "protein not listed")
+        parts.append(item.kcal.map { "\(Int($0.rounded())) kcal" } ?? String(localized: "kcal not listed"))
+        parts.append(item.proteinG.map { String(localized: "P \(Int($0.rounded())) g", comment: "Protein by initial") }
+                     ?? String(localized: "protein not listed"))
         if let serving = item.serving { parts.append(serving) }
         return parts.joined(separator: " · ")
     }
@@ -275,6 +270,6 @@ struct RoadPicksView: View {
     }
 
     private var clientName: String {
-        clients.first { $0.id == clientID }?.name ?? "this client"
+        clients.first { $0.id == clientID }?.name ?? String(localized: "this client")
     }
 }

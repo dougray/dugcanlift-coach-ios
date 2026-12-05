@@ -7,9 +7,9 @@ import LiftCore
 /// text is MapLibre Native 6.31.0's, word for word, because that licence asks
 /// for it to travel with the binary.
 struct MapCreditsView: View {
-    static let streetData = "Street data © OpenStreetMap contributors, Open Database License (ODbL) 1.0 — openstreetmap.org/copyright. Vector tiles from OpenFreeMap — openfreemap.org."
-    static let fonts = "Map labels use Noto Sans Regular, SIL Open Font License 1.1."
-    static let mapLibre = "Maps are drawn with MapLibre Native, BSD 2-Clause License."
+    static let streetData = String(localized: "Street data © OpenStreetMap contributors, Open Database License (ODbL) 1.0 — openstreetmap.org/copyright. Vector tiles from OpenFreeMap — openfreemap.org.")
+    static let fonts = String(localized: "Map labels use Noto Sans Regular, SIL Open Font License 1.1.")
+    static let mapLibre = String(localized: "Maps are drawn with MapLibre Native, BSD 2-Clause License.")
 
     /// MapLibre Native's license, as the release the kit links ships it.
     static let mapLibreLicense = """

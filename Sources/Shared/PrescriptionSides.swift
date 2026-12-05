@@ -236,7 +236,7 @@ enum PrescriptionText {
         let lb = set.targetWeightKg.map(PrescribedWeightField.displayedPounds(kilograms:))
         switch (lb, set.targetReps) {
         case let (lb?, reps?): bits.append("\(whole(lb, locale)) × \(reps)")
-        case let (nil, reps?): bits.append("\(reps) reps")
+        case let (nil, reps?): bits.append(String(localized: "\(reps) reps"))
         case let (lb?, nil): bits.append("\(whole(lb, locale)) lb")
         case (nil, nil): break
         }
@@ -245,7 +245,7 @@ enum PrescriptionText {
         // "@8", or "RIR 2" when Connect shows effort as RIR. The template
         // still stores RPE (`EffortSetting`).
         if let rpe = set.targetRPE { bits.append(Effort.inline(rpe: rpe, scale: effort)) }
-        return bits.isEmpty ? "as written" : bits.joined(separator: " · ")
+        return bits.isEmpty ? String(localized: "as written") : bits.joined(separator: " · ")
     }
 
     /// "10:00" from a minute up, "45s" under one -- web's rule, so 60 is
@@ -314,7 +314,7 @@ enum PrescriptionText {
                         types: PrescriptionTypes, locale: Locale = .current,
                         effort: EffortScale = .rpe) -> String {
         let sets = exercise.orderedSets
-        guard !sets.isEmpty else { return "no sets yet" }
+        guard !sets.isEmpty else { return String(localized: "no sets yet") }
         let named = sets.map { sides.side(of: $0) }
         let kinds = types.kinds(of: exercise)
         let rows: [Row] = sets.indices.map { (set: sets[$0], side: named[$0], kind: kinds[$0]) }
@@ -347,7 +347,7 @@ enum PrescriptionText {
             return " + " + (group.count > 1 ? "\(group.count) × " : "") + group.text
                 + " " + group.side.shortLabel + group.kind
         }
-        return list(plain, plainText) + " each side" + extras.joined()
+        return list(plain, plainText) + String(localized: " each side", comment: "Booked card: appended to an asked row, leading space kept") + extras.joined()
     }
 }
 

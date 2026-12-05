@@ -20,10 +20,10 @@ struct PhotoImport: Equatable {
     private(set) var phase: Phase = .idle
 
     // Words (approved 2026-11-30; every build says the same).
-    static let title = "Import from a photo"
-    static let reading = "Reading the photo\u{2026}"
-    static let nothingRead = "Couldn't read any text in that photo. Try a clearer or closer one."
-    static let checkNumbers = "Check the numbers. A photo can misread them."
+    static let title = String(localized: "Import from a photo")
+    static let reading = String(localized: "Reading the photo\u{2026}")
+    static let nothingRead = String(localized: "Couldn't read any text in that photo. Try a clearer or closer one.")
+    static let checkNumbers = String(localized: "Check the numbers. A photo can misread them.")
 
     /// The picker closed with `count` pictures. None is a cancel: the box and
     /// the note stay as they were.

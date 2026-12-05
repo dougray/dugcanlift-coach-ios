@@ -55,9 +55,11 @@ enum ShareLinkExtractor {
     /// coach to confirm, and what the app reports after importing.
     static func summary(of payload: ShareLinkPayload) -> String {
         let name = payload.c.n.trimmingCharacters(in: .whitespacesAndNewlines)
-        let owner = name.isEmpty ? "A client's" : "\(name)'s"
-        let days = payload.d.count
-        return "\(owner) log · \(days) day\(days == 1 ? "" : "s")"
+        let count = payload.d.count
+        let days = String(localized: "\(count) days")
+        return name.isEmpty
+            ? String(localized: "A client's log · \(days)")
+            : String(localized: "\(name)'s log · \(days)")
     }
 
     /// True for the web Coach's address with no log fragment. The web app

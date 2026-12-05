@@ -113,15 +113,15 @@ enum ClientShoppingList {
 
     // MARK: - Words (the six builds' shared wording)
 
-    static let addPlaceholder = "Add an item"
-    static let notePlaceholder = "Add a note"
-    static let addIngredientsTitle = "Add ingredients to the list"
-    static let noClientsLine = "Add a client first."
-    static let clearTicksFootnote = "Ticked items you added are removed."
-    static let shareTitle = "Shopping list"
+    static let addPlaceholder = String(localized: "Add an item")
+    static let notePlaceholder = String(localized: "Add a note")
+    static let addIngredientsTitle = String(localized: "Add ingredients to the list")
+    static let noClientsLine = String(localized: "Add a client first.")
+    static let clearTicksFootnote = String(localized: "Ticked items you added are removed.")
+    static let shareTitle = String(localized: "Shopping list")
 
     static func addedMessage(_ count: Int) -> String {
-        count == 1 ? "Added 1 item to the list" : "Added \(count) items to the list"
+        String(localized: "Added \(count) items to the list")
     }
 
     // MARK: - Reading
@@ -170,7 +170,7 @@ enum ClientShoppingList {
     /// The `@AppStorage` key for "Group by aisle": per device, on by default,
     /// never in a backup. The same spelling LIFT iPhone uses.
     static let groupByAisleKey = "shoppingGroupByAisle"
-    static let groupByAisleTitle = "Group by aisle"
+    static let groupByAisleTitle = String(localized: "Group by aisle")
 
     /// The list as it is drawn, shared and printed. Grouped: one section per
     /// aisle that has a line, in the kit's aisle order, each keeping the list's
@@ -214,12 +214,12 @@ enum ClientShoppingList {
 
     // MARK: - Add all to the list (a tag's recipes at once)
 
-    static let addAllTitle = "Add all to the list"
-    static let noIngredientsLine = "No ingredients"
+    static let addAllTitle = String(localized: "Add all to the list")
+    static let noIngredientsLine = String(localized: "No ingredients")
 
     /// "Thanksgiving · 5 recipes", under the sheet's title.
     static func addAllSubtitle(tag: String, count: Int) -> String {
-        "\(tag) · \(count) \(count == 1 ? "recipe" : "recipes")"
+        "\(tag) · " + String(localized: "\(count) recipes")
     }
 
     /// What "Add all to the list" adds: the recipes shown, each at its own

@@ -14,7 +14,7 @@ struct CoachCommands: Commands {
 
     var body: some Commands {
         CommandGroup(replacing: .newItem) {
-            Button(newItem?.title ?? "New") { newItem?.action() }
+            Button(newItem?.title ?? String(localized: "New")) { newItem?.action() }
                 .keyboardShortcut("n")
                 .disabled(newItem == nil)
             // ⇧⌘V, not ⌘V: plain ⌘V belongs to whichever text field has focus,
@@ -25,7 +25,7 @@ struct CoachCommands: Commands {
         }
         CommandMenu("Go") {
             ForEach(Array(RootView.Tab.allCases.enumerated()), id: \.element) { index, tab in
-                Button(tab.rawValue) { navigation?.select(tab) }
+                Button(tab.title) { navigation?.select(tab) }
                     .keyboardShortcut(KeyEquivalent(Character(String(index + 1))))
                     .disabled(navigation == nil)
             }

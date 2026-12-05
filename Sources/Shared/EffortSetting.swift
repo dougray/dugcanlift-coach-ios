@@ -19,11 +19,10 @@ import LiftCore
 enum EffortSetting {
     static let key = "effort"
 
-    static let toggleLabel = "Show effort as RIR"
+    static let toggleLabel = String(localized: "Show effort as RIR")
 
     /// Coach web's sentence, word for word, as Coach Android's is.
-    static let footer = "RIR is reps in reserve: how many more they could have done. Coach shows it "
-        + "as 10 − RPE and still saves and sends RPE, so you and your clients read the same log."
+    static let footer = String(localized: "RIR is reps in reserve: how many more they could have done. Coach shows it as 10 − RPE and still saves and sends RPE, so you and your clients read the same log.")
 
     /// The stored value read leniently: anything but "rir" is RPE, the default.
     static func scale(_ raw: String?) -> EffortScale {

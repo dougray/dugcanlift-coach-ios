@@ -34,13 +34,17 @@ struct TrainView: View {
         case workouts = "Workouts"
         case plan = "Plan"
         var id: String { rawValue }
+
+        var title: String {
+            self == .workouts ? String(localized: "Workouts") : String(localized: "Plan")
+        }
     }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
                 Picker("Section", selection: $section) {
-                    ForEach(Section.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(Section.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 // Capped so the segments do not spread across an iPad;
@@ -60,11 +64,11 @@ struct TrainView: View {
             // The tab row above already names this screen, and the browser build
             // goes straight from its tabs into the content.
             .navigationBarTitleDisplayMode(.inline)
-            .regularWidthTitle("Train")
+            .regularWidthTitle(String(localized: "Train"))
             .focusedSceneValue(\.coachNewItem, section == .workouts
-                               ? CoachNewItem(title: "New Workout", action: newWorkout) : nil)
+                               ? CoachNewItem(title: String(localized: "New Workout"), action: newWorkout) : nil)
             .sheet(item: $editing) { WorkoutEditorView(routine: $0).liftAppearance() }
-            .alert(confirmingDelete.map { "Delete \($0.name)?" } ?? "",
+            .alert(confirmingDelete.map { String(localized: "Delete \($0.name)?") } ?? "",
                    isPresented: Binding(get: { confirmingDelete != nil },
                                         set: { if !$0 { confirmingDelete = nil } }),
                    presenting: confirmingDelete) { routine in
@@ -86,9 +90,8 @@ struct TrainView: View {
         return AdaptiveScrollPage { width in
             let columns = AdaptiveLayout.columns(for: width, maxColumns: 3)
             if routines.isEmpty {
-                LiftCard(title: "Workouts") {
-                    Text("No workouts yet. Build one and you can schedule it "
-                         + "across a client's week as often as you like.")
+                LiftCard(title: String(localized: "Workouts")) {
+                    Text("No workouts yet. Build one and you can schedule it across a client's week as often as you like.")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -197,7 +200,7 @@ struct TrainView: View {
 
     private func newWorkout() {
         section = .workouts
-        let routine = Routine(name: "New workout")
+        let routine = Routine(name: String(localized: "New workout"))
         context.insert(routine)
         editing = routine
     }
@@ -219,7 +222,6 @@ struct TrainView: View {
     private func summary(of routine: Routine) -> String {
         let exercises = routine.orderedExercises
         let sets = exercises.reduce(0) { $0 + $1.orderedSets.count }
-        return "\(exercises.count) exercise\(exercises.count == 1 ? "" : "s") · "
-             + "\(sets) set\(sets == 1 ? "" : "s")"
+        return String(localized: "\(exercises.count) exercises") + " · " + String(localized: "\(sets) sets")
     }
 }

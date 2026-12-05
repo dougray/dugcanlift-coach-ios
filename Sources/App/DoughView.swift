@@ -86,11 +86,9 @@ struct DoughView: View {
     // MARK: - Inputs
 
     private var inputs: some View {
-        LiftCard(title: "Dough") {
+        LiftCard(title: String(localized: "Dough")) {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Worked out from baker's percentages: the flour is 100%, and every other "
-                     + "ingredient is a share of its weight. Nothing is kept until you save it "
-                     + "as a recipe.")
+                Text("Worked out from baker's percentages: the flour is 100%, and every other ingredient is a share of its weight. Nothing is kept until you save it as a recipe.")
                     .font(.caption)
                     .foregroundStyle(Theme.textSecondary)
 
@@ -111,7 +109,7 @@ struct DoughView: View {
                     HStack {
                         Text("Pieces").foregroundStyle(Theme.textPrimary)
                         Spacer()
-                        Text("\(form.input.pieces)")
+                        Text(verbatim: "\(form.input.pieces)")
                             .monospacedDigit()
                             .foregroundStyle(Theme.textPrimary)
                     }
@@ -177,7 +175,7 @@ struct DoughView: View {
                     .multilineTextAlignment(.trailing)
                     .focused($focus, equals: .weight)
                     .frame(maxWidth: 120)
-                    .accessibilityLabel("Piece weight, \(unit == .ounces ? "ounces" : "grams")")
+                    .accessibilityLabel(unit == .ounces ? "Piece weight, ounces" : "Piece weight, grams")
                 Text(unit.rawValue)
                     .font(.caption)
                     .foregroundStyle(Theme.textSecondary)
@@ -211,7 +209,7 @@ struct DoughView: View {
         }
     }
 
-    private func percentField(_ label: String, text: Binding<String>, field: Field) -> some View {
+    private func percentField(_ label: LocalizedStringKey, text: Binding<String>, field: Field) -> some View {
         HStack {
             Text(label).foregroundStyle(Theme.textPrimary)
             Spacer()
@@ -224,7 +222,7 @@ struct DoughView: View {
         }
     }
 
-    private func row<Control: View>(_ label: String, @ViewBuilder control: () -> Control) -> some View {
+    private func row<Control: View>(_ label: LocalizedStringKey, @ViewBuilder control: () -> Control) -> some View {
         HStack {
             Text(label).foregroundStyle(Theme.textPrimary)
             Spacer()
@@ -276,7 +274,7 @@ struct DoughView: View {
 
                 Spacer(minLength: 0)
 
-                LiftButton("Save as recipe") {
+                LiftButton(String(localized: "Save as recipe")) {
                     onSaved(DoughSave.recipe(from: form.input, unit: unit, context: context))
                 }
                 // Share and Print are not sends: nothing is recorded.

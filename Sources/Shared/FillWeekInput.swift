@@ -25,34 +25,33 @@ enum FillWeekInput {
 
     // MARK: - Words (the spec's, every build the same)
 
-    static let title = "Fill this week"
-    static let mealsToFill = "Meals to fill"
-    static let recipesTitle = "Recipes"
+    static let title = String(localized: "Fill this week")
+    static let mealsToFill = String(localized: "Meals to fill")
+    static let recipesTitle = String(localized: "Recipes")
     static let rules = [
-        "Only empty meals are filled. A recipe is used at most once a day and twice a week.",
-        "A recipe tagged breakfast, lunch, dinner or snack is used only for that meal.",
+        String(localized: "Only empty meals are filled. A recipe is used at most once a day and twice a week."),
+        String(localized: "A recipe tagged breakfast, lunch, dinner or snack is used only for that meal."),
     ]
-    static let suggestTitle = "Suggest"
-    static let alreadyPlanned = "Already planned:"
-    static let changeTitle = "Change"
-    static let removeTitle = "Remove"
-    static let backTitle = "Back"
-    static let cancelTitle = "Cancel"
-    static let noMacrosLine = "None of your recipes has macros yet."
+    static let suggestTitle = String(localized: "Suggest")
+    static let alreadyPlanned = String(localized: "Already planned:")
+    static let changeTitle = String(localized: "Change")
+    static let removeTitle = String(localized: "Remove")
+    static let backTitle = String(localized: "Back")
+    static let cancelTitle = String(localized: "Cancel")
+    static let noMacrosLine = String(localized: "None of your recipes has macros yet.")
 
     /// "Picks from your recipes to come close to Jordan's goal each day.
     /// Nothing is planned until you add it."
     static func intro(clientName: String) -> String {
-        "Picks from your recipes to come close to \(clientName)'s goal each day. "
-            + "Nothing is planned until you add it."
+        String(localized: "Picks from your recipes to come close to \(clientName)'s goal each day. Nothing is planned until you add it.")
     }
 
     static func noGoalLine(clientName: String) -> String {
-        "\(clientName) hasn't sent a goal, so there is nothing to aim at."
+        String(localized: "\(clientName) hasn't sent a goal, so there is nothing to aim at.")
     }
 
     static func addTitle(_ count: Int) -> String {
-        count == 1 ? "Add 1 meal to the plan" : "Add \(count) meals to the plan"
+        String(localized: "Add \(count) meals to the plan")
     }
 
     // MARK: - When it is offered

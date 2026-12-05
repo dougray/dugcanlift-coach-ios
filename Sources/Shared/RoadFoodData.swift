@@ -46,7 +46,7 @@ struct RoadFoodCatalog: Decodable, Equatable {
     /// The gas station, as a place beside the chains: a snack belongs to no
     /// chain, and "Gas station" is the name web and Android both give it.
     static let gasStationID = "snacks"
-    static let gasStationName = "Gas station"
+    static let gasStationName = String(localized: "Gas station")
 
     /// Every item in the file, chain items and snacks alike, keyed by id --
     /// the lookup a picks summary runs.
@@ -221,9 +221,9 @@ enum RoadFoodDates {
         let published = documentText(publishedOn, locale: locale)
         let checked = dayText(checkedOn, locale: locale)
         switch (published, checked) {
-        case let (published?, checked?): return "Published \(published) · checked \(checked)"
-        case let (published?, nil): return "Published \(published)"
-        case let (nil, checked?): return "Checked \(checked)"
+        case let (published?, checked?): return String(localized: "Published \(published) · checked \(checked)")
+        case let (published?, nil): return String(localized: "Published \(published)")
+        case let (nil, checked?): return String(localized: "Checked \(checked)")
         case (nil, nil): return nil
         }
     }

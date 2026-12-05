@@ -80,6 +80,17 @@ struct CookView: View {
         case road = "Road"
         case dough = "Dough"
         var id: String { rawValue }
+
+        /// The chip's word on screen; `rawValue` is only an identity.
+        var title: String {
+            switch self {
+            case .recipes: return String(localized: "Recipes")
+            case .plan: return String(localized: "Plan")
+            case .shopping: return String(localized: "Shopping")
+            case .road: return String(localized: "Road", comment: "Cook section: Road Food picks for a client")
+            case .dough: return String(localized: "Dough", comment: "Cook section: the dough calculator")
+            }
+        }
     }
 
     var body: some View {
@@ -108,9 +119,9 @@ struct CookView: View {
             // The tab row above already names this screen, and the browser build
             // goes straight from its tabs into the content.
             .navigationBarTitleDisplayMode(.inline)
-            .regularWidthTitle("Cook")
+            .regularWidthTitle(String(localized: "Cook"))
             .focusedSceneValue(\.coachNewItem, section == .recipes
-                               ? CoachNewItem(title: "New Recipe", action: newRecipe) : nil)
+                               ? CoachNewItem(title: String(localized: "New Recipe"), action: newRecipe) : nil)
             // `.liftAppearance()` on every sheet: a sheet is its own
             // presentation and does not inherit the app's Light/Dark choice.
             .sheet(item: $editing) { RecipeEditorView(recipe: $0, isNew: editingIsNew).liftAppearance() }
@@ -146,7 +157,7 @@ struct CookView: View {
                     announceAdded(count, from: recipe)
                 }
             }
-            .alert(confirmingDelete.map { "Delete \($0.name)?" } ?? "",
+            .alert(confirmingDelete.map { String(localized: "Delete \($0.name)?") } ?? "",
                    isPresented: Binding(get: { confirmingDelete != nil },
                                         set: { if !$0 { confirmingDelete = nil } }),
                    presenting: confirmingDelete) { recipe in
@@ -169,7 +180,7 @@ struct CookView: View {
     private var sectionPicker: some View {
         ViewThatFits(in: .horizontal) {
             Picker("Section", selection: $section) {
-                ForEach(Section.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(Section.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
 
@@ -177,7 +188,7 @@ struct CookView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(Section.allCases) { item in
-                            LiftChip(label: item.rawValue, isSelected: section == item) { section = item }
+                            LiftChip(label: item.title, isSelected: section == item) { section = item }
                                 .id(item)
                         }
                     }
@@ -209,9 +220,8 @@ struct CookView: View {
             let chip = RecipeTags.selection(after: tagChip, chips: chips)
             let shown = RecipeSearch.shown(recipes, query: recipeQuery, chip: chip, tags: tagsByID)
             if recipes.isEmpty {
-                LiftCard(title: "Recipes") {
-                    Text("No recipes yet. Write the ones you actually give clients — "
-                         + "the plan and their shopping list build themselves from here.")
+                LiftCard(title: String(localized: "Recipes")) {
+                    Text("No recipes yet. Write the ones you actually give clients — the plan and their shopping list build themselves from here.")
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -387,9 +397,9 @@ struct CookView: View {
     private func noMatchLine(chip: String?) -> String {
         let query = recipeQuery.trimmingCharacters(in: .whitespaces)
         switch (query.isEmpty, chip) {
-        case (false, nil): return "No recipe matches \"\(query)\"."
-        case (false, let tag?): return "No recipe tagged \(tag) matches \"\(query)\"."
-        case (true, let tag?): return "No recipe is tagged \(tag)."
+        case (false, nil): return String(localized: "No recipe matches \"\(query)\".")
+        case (false, let tag?): return String(localized: "No recipe tagged \(tag) matches \"\(query)\".")
+        case (true, let tag?): return String(localized: "No recipe is tagged \(tag).")
         case (true, nil): return ""
         }
     }
@@ -490,7 +500,7 @@ struct CookView: View {
 
     private func newRecipe() {
         section = .recipes
-        let recipe = Recipe(name: "New recipe")
+        let recipe = Recipe(name: String(localized: "New recipe"))
         context.insert(recipe)
         editingIsNew = true
         editing = recipe
@@ -502,12 +512,14 @@ struct CookView: View {
         // reads it, never a zero-calorie dish.
         guard let n = recipe.nutritionPerServing,
               n.calories != 0 || n.proteinG != 0 || n.carbsG != 0 || n.fatG != 0
-        else { return "Macros not set" }
-        let line = "\(CookFormat.trimmed(n.calories.rounded())) kcal  "
-             + "P \(CookFormat.trimmed(n.proteinG.rounded()))  "
-             + "C \(CookFormat.trimmed(n.carbsG.rounded()))  "
-             + "F \(CookFormat.trimmed(n.fatG.rounded()))"
-        return recipe.nutritionIsEstimated ? line + " · estimated" : line
+        else { return String(localized: "Macros not set") }
+        let kcal = CookFormat.trimmed(n.calories.rounded())
+        let protein = CookFormat.trimmed(n.proteinG.rounded())
+        let carbs = CookFormat.trimmed(n.carbsG.rounded())
+        let fat = CookFormat.trimmed(n.fatG.rounded())
+        let line = String(localized: "\(kcal) kcal  P \(protein)  C \(carbs)  F \(fat)",
+                          comment: "A recipe card's macros: calories, then protein, carbs and fat by initial")
+        return recipe.nutritionIsEstimated ? line + " · " + String(localized: "estimated") : line
     }
 
     private func libraryLink(for client: Client) -> String {
@@ -549,10 +561,9 @@ struct CookView: View {
     /// Static and pure so `CookViewOwnershipTests` can pin it, as Train's
     /// `ScheduledSession.deleteWarning` is pinned.
     static func deleteWarning(planned: Int) -> String {
-        guard planned > 0 else { return "This cannot be undone." }
-        let meals = planned == 1 ? "1 planned meal" : "\(planned) planned meals"
-        return "This also removes \(meals) built from it. "
-             + "A week already sent to a client is unaffected — it left as a link."
+        guard planned > 0 else { return String(localized: "This cannot be undone.") }
+        let meals = String(localized: "\(planned) planned meals")
+        return String(localized: "This also removes \(meals) built from it. A week already sent to a client is unaffected — it left as a link.")
     }
 
     /// Removes the given meal IDs' entries from a `cookPlanOwners`-shaped

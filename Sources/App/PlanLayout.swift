@@ -13,7 +13,7 @@ struct PlanClientCard: View {
     let wide: Bool
 
     var body: some View {
-        LiftCard(title: "Client") {
+        LiftCard(title: String(localized: "Client")) {
             if wide {
                 HStack(spacing: 24) {
                     picker

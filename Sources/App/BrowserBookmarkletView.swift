@@ -26,7 +26,7 @@ struct BrowserBookmarkletView: View {
                         .foregroundStyle(Theme.textPrimary)
 
                     if let bookmarklet {
-                        LiftCard(title: "Send to Coach") {
+                        LiftCard(title: String(localized: "Send to Coach")) {
                             VStack(alignment: .leading, spacing: 12) {
                                 Text(Self.characterWrapped(bookmarklet))
                                     .font(.caption.monospaced())
@@ -83,9 +83,9 @@ struct BrowserBookmarkletView: View {
         text.map(String.init).joined(separator: "\u{200B}")
     }
 
-    private func step(_ number: Int, _ text: String) -> some View {
+    private func step(_ number: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("\(number).")
+            Text(verbatim: "\(number).")
                 .font(Theme.body.weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(Theme.accentText)

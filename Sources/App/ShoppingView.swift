@@ -50,7 +50,7 @@ struct ShoppingView: View {
                            clients: clients, wide: columns > 1)
 
             if !hasClient {
-                LiftCard(title: "Shopping") {
+                LiftCard(title: String(localized: "Shopping")) {
                     Text(clients.isEmpty
                          ? "No clients yet. A list is made for one person, so add a client first."
                          : "A list is made for one person. Choose the client you are shopping for.")
@@ -58,7 +58,7 @@ struct ShoppingView: View {
                         .foregroundStyle(Theme.textSecondary)
                 }
             } else {
-                LiftCard(title: "Shopping") {
+                LiftCard(title: String(localized: "Shopping")) {
                     Text(intro(derivedCount: derivedCount))
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
@@ -118,11 +118,9 @@ struct ShoppingView: View {
 
     private func intro(derivedCount: Int) -> String {
         if derivedCount == 0 {
-            return "Nothing is planned for \(clientName)'s week. Anything you add stays on "
-                 + "this list until you remove it."
+            return String(localized: "Nothing is planned for \(clientName)'s week. Anything you add stays on this list until you remove it.")
         }
-        return "What \(clientName) needs for the week you planned, which goes with the plan "
-             + "link. Items and notes you add stay on this device: Share sends the whole list."
+        return String(localized: "What \(clientName) needs for the week you planned, which goes with the plan link. Items and notes you add stay on this device: Share sends the whole list.")
     }
 
     // MARK: - Adding
@@ -273,7 +271,7 @@ struct ShoppingView: View {
             ShareLink(item: text) { Text("Share") }
                 .accessibilityLabel("Share \(clientName)'s shopping list")
             Button("Print") {
-                TextPrinting.present(title: "\(ClientShoppingList.shareTitle) for \(clientName)", text: text)
+                TextPrinting.present(title: String(localized: "Shopping list for \(clientName)"), text: text)
             }
             .accessibilityLabel("Print \(clientName)'s shopping list")
             Spacer(minLength: 0)
@@ -310,6 +308,6 @@ struct ShoppingView: View {
     }
 
     private var clientName: String {
-        clients.first { $0.id == clientID }?.name ?? "this client"
+        clients.first { $0.id == clientID }?.name ?? String(localized: "this client")
     }
 }

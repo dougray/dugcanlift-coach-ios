@@ -118,11 +118,7 @@ struct ConnectView: View {
             .listRowBackground(Theme.surface)
 
             Section {
-                Text("Everything stays on this device. There's no account and no server — "
-                     + "a backup file is the only way to move your roster, your recipes and "
-                     + "your workouts to another device. The one request Coach ever makes is "
-                     + "a street download you start yourself, and OpenFreeMap learns which area "
-                     + "you asked for, once.")
+                Text("Everything stays on this device. There's no account and no server — a backup file is the only way to move your roster, your recipes and your workouts to another device. The one request Coach ever makes is a street download you start yourself, and OpenFreeMap learns which area you asked for, once.")
                     .font(.caption)
                     .foregroundStyle(Theme.textSecondary)
             }
@@ -137,7 +133,7 @@ struct ConnectView: View {
         // The tab row above already names this screen, and the browser build
         // goes straight from its tabs into the content.
         .navigationBarTitleDisplayMode(.inline)
-        .regularWidthTitle("Connect")
+        .regularWidthTitle(String(localized: "Connect"))
         .alert("Replace your clients?", isPresented: $confirmingRestore) {
             Button("Choose Backup", role: .destructive) {
                 importKind = .backup
@@ -166,13 +162,14 @@ struct ConnectView: View {
 
     private var inviteText: String {
         // With no name set, "I'm your coach, your coach on LIFT" said it twice.
-        let intro = coachName.isEmpty ? "I'm your coach on LIFT" : "I'm \(coachName), your coach on LIFT"
-        let email = coachEmail.isEmpty ? "[enter your email above]" : coachEmail
-        return """
+        let intro = coachName.isEmpty ? String(localized: "I'm your coach on LIFT")
+            : String(localized: "I'm \(coachName), your coach on LIFT")
+        let email = coachEmail.isEmpty ? String(localized: "[enter your email above]") : coachEmail
+        return String(localized: """
         Hi! \(intro). To share your training and \
         nutrition log with me, open LIFT, go to Settings, and use \
         "Send to Coach" with this email address: \(email)
-        """
+        """)
     }
 
     private func exportBackup() {
@@ -181,7 +178,7 @@ struct ConnectView: View {
             exportDocument = BackupDocument(data: data)
             showingExporter = true
         } catch {
-            errorMessage = "Couldn't create a backup: \(error.localizedDescription)"
+            errorMessage = String(localized: "Couldn't create a backup: \(error.localizedDescription)")
         }
     }
 
@@ -189,7 +186,7 @@ struct ConnectView: View {
         do {
             let url = try result.get()
             guard url.startAccessingSecurityScopedResource() else {
-                errorMessage = "Couldn't access that file."
+                errorMessage = String(localized: "Couldn't access that file.")
                 return
             }
             defer { url.stopAccessingSecurityScopedResource() }
@@ -200,7 +197,7 @@ struct ConnectView: View {
             importNote = Self.restoredNote(clients: (try? context.fetchCount(FetchDescriptor<Client>())) ?? 0)
             errorMessage = nil
         } catch {
-            errorMessage = "That doesn't look like a valid backup file."
+            errorMessage = String(localized: "That doesn't look like a valid backup file.")
             importNote = nil
         }
     }
@@ -209,23 +206,20 @@ struct ConnectView: View {
     /// workout library merges by id (see `BackupCodec.restore`), so only the
     /// roster is at stake. Static and pure so it can be tested.
     static func restoreWarning(clients: Int) -> String {
-        let roster = clients == 0 ? "your roster"
-            : clients == 1 ? "your 1 client and their logs" : "your \(clients) clients and their logs"
-        return "Restoring replaces \(roster) with the backup's. This can't be undone, so save "
-             + "a backup of this device first if you might want it back. Recipes and workouts "
-             + "are merged: nothing in your library is deleted."
+        let roster = clients == 0 ? String(localized: "your roster")
+            : String(localized: "your \(clients) clients and their logs")
+        return String(localized: "Restoring replaces \(roster) with the backup's. This can't be undone, so save a backup of this device first if you might want it back. Recipes and workouts are merged: nothing in your library is deleted.")
     }
 
     static func restoredNote(clients: Int) -> String {
-        "Restored \(clients) client\(clients == 1 ? "" : "s"). Recipes and workouts in the backup "
-            + "were added to your library."
+        String(localized: "Restored \(clients) clients. Recipes and workouts in the backup were added to your library.")
     }
 
     private func importWebLibrary(_ result: Result<URL, Error>) {
         do {
             let url = try result.get()
             guard url.startAccessingSecurityScopedResource() else {
-                errorMessage = "Couldn't access that file."
+                errorMessage = String(localized: "Couldn't access that file.")
                 importNote = nil
                 return
             }
@@ -233,30 +227,32 @@ struct ConnectView: View {
             let summary = try WebLibraryImporter.importLibrary(
                 from: try Data(contentsOf: url), into: context)
             importNote = summary.isEmpty
-                ? "That backup had no library in it. Save a fresh one from the web app first."
-                : "Brought in \(summary.recipes) recipes, \(summary.meals) planned meals, "
-                  + "\(summary.routines) workouts and \(summary.sessions) sessions."
+                ? String(localized: "That backup had no library in it. Save a fresh one from the web app first.")
+                : String(localized: "Brought in \(summary.recipes) recipes, \(summary.meals) planned meals, \(summary.routines) workouts and \(summary.sessions) sessions.")
                   // Said only when there are any: a coach who has never sent a
                   // plan from the browser should read the sentence they always
                   // read.
                   + (summary.sentPlans > 0
-                     ? " Plus \(summary.sentPlans) plan\(summary.sentPlans == 1 ? "" : "s") "
-                       + "you sent from the browser."
+                     ? " " + String(localized: "Plus \(summary.sentPlans) plans you sent from the browser.")
                      : "")
                   // The same rule: said only when the file carried any.
                   + shoppingSentence(items: summary.shoppingItems, notes: summary.shoppingNotes)
             errorMessage = nil
         } catch {
-            errorMessage = "That doesn't look like a LIFT Coach backup."
+            errorMessage = String(localized: "That doesn't look like a LIFT Coach backup.")
             importNote = nil
         }
     }
 
     private func shoppingSentence(items: Int, notes: Int) -> String {
         var parts: [String] = []
-        if items > 0 { parts.append("\(items) shopping-list item\(items == 1 ? "" : "s")") }
-        if notes > 0 { parts.append("\(notes) shopping-list note\(notes == 1 ? "" : "s")") }
-        return parts.isEmpty ? "" : " Plus " + parts.joined(separator: " and ") + "."
+        if items > 0 { parts.append(String(localized: "\(items) shopping-list items")) }
+        if notes > 0 { parts.append(String(localized: "\(notes) shopping-list notes")) }
+        switch parts.count {
+        case 0: return ""
+        case 1: return " " + String(localized: "Plus \(parts[0]).")
+        default: return " " + String(localized: "Plus \(parts[0]) and \(parts[1]).")
+        }
     }
 }
 

@@ -16,9 +16,9 @@ enum NutrientDisplay {
 
         var label: String {
             switch self {
-            case .saturatedFat: return "Saturated fat"
-            case .sugar: return "Sugar"
-            case .sodium: return "Sodium"
+            case .saturatedFat: return String(localized: "Saturated fat")
+            case .sugar: return String(localized: "Sugar")
+            case .sodium: return String(localized: "Sodium")
             }
         }
 
@@ -87,7 +87,8 @@ enum NutrientDisplay {
             guard let total = nutrient.total(totals) else { return nil }
             let base = "\(nutrient.label) \(amount(total, nutrient, locale: locale))"
             let covered = nutrient.covered(totals)
-            return covered < totals.foods ? "\(base) · from \(covered) of \(totals.foods) foods" : base
+            return covered < totals.foods
+                ? String(localized: "\(base) · from \(covered) of \(totals.foods) foods") : base
         }
     }
 
@@ -120,8 +121,10 @@ enum NutrientDisplay {
     /// an average of two days and of seven otherwise read the same. Partial days
     /// are named too: "· 4 days, 1 from only some foods".
     static func averageLine(_ average: Average, locale: Locale = .autoupdatingCurrent) -> String {
-        let days = average.days == 1 ? "1 day" : "\(average.days) days"
-        let partial = average.partialDays > 0 ? ", \(average.partialDays) from only some foods" : ""
-        return "\(average.nutrient.label) \(amount(average.perDay, average.nutrient, locale: locale)) a day · \(days)\(partial)"
+        let days = String(localized: "\(average.days) days")
+        let amount = amount(average.perDay, average.nutrient, locale: locale)
+        let head = String(localized: "\(average.nutrient.label) \(amount) a day · \(days)")
+        return average.partialDays > 0
+            ? String(localized: "\(head), \(average.partialDays) from only some foods") : head
     }
 }

@@ -85,10 +85,10 @@ enum SetKind: String, CaseIterable, Identifiable {
 
     /// The word a set's text ends with: "50 × 10 drop". Coach web's
     /// `kindLabel`.
-    var label: String { self == .drop ? "drop" : "rest-pause" }
+    var label: String { self == .drop ? String(localized: "drop", comment: "Set kind, the word after a set: \"50 × 10 drop\"") : String(localized: "rest-pause", comment: "Set kind, the word after a set") }
 
     /// The editor's control: "Drop", "Rest-pause".
-    var displayName: String { self == .drop ? "Drop" : "Rest-pause" }
+    var displayName: String { self == .drop ? String(localized: "Drop") : String(localized: "Rest-pause") }
 
     /// `"drop"` / `"restPause"` in a backup file, omitted entirely when
     /// straight -- not `"straight"`, not `null`.
@@ -263,7 +263,7 @@ enum ExerciseGrouping {
             let letter = letters(g - 1)
             seen[g, default: 0] += 1
             let size = sizes[g] ?? 0
-            return GroupLabel(group: (size >= 3 ? "Circuit " : "Superset ") + letter,
+            return GroupLabel(group: size >= 3 ? String(localized: "Circuit \(letter)") : String(localized: "Superset \(letter)"),
                               member: letter + String(seen[g] ?? 0),
                               first: seen[g] == 1, size: size)
         }

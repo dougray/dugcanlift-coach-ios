@@ -1,0 +1,5637 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    " each side" : {
+      "comment" : "Booked card: appended to an asked row, leading space kept",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : " por lado"
+          }
+        }
+      }
+    },
+    "%@ %@" : {
+      "shouldTranslate" : false
+    },
+    "%@ %@ a day · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ %2$@ al día · %3$@"
+          }
+        }
+      }
+    },
+    "%@ %lld %@" : {
+      "comment" : "A day read aloud: weekday, day, month",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ %lld de %@"
+          }
+        }
+      }
+    },
+    "%@ ahead by %@" : {
+      "comment" : "Per-limb imbalance headline: \"Right ahead by 5.3%\"",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ adelante por %@"
+          }
+        }
+      }
+    },
+    "%@ and %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ y %2$@"
+          }
+        }
+      }
+    },
+    "%@ at %@" : {
+      "comment" : "Road picks summary: \"3 items at 2 places\"",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ en %2$@"
+          }
+        }
+      }
+    },
+    "%@ by %@" : {
+      "comment" : "A set read aloud: \"225 by 5\"",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ por %@"
+          }
+        }
+      }
+    },
+    "%@ hasn't sent a goal, so there is nothing to aim at." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ no ha enviado un objetivo, así que no hay nada a qué apuntar."
+          }
+        }
+      }
+    },
+    "%@ kcal  P %@  C %@  F %@" : {
+      "comment" : "A recipe card's macros: calories, then protein, carbs and fat by initial",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ kcal  P %2$@  C %3$@  G %4$@"
+          }
+        }
+      }
+    },
+    "%@ kcal per 100 g · P %@ C %@ F %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ kcal por 100 g · P %2$@ C %3$@ G %4$@"
+          }
+        }
+      }
+    },
+    "%@ kcal per serving" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kcal por porción"
+          }
+        }
+      }
+    },
+    "%@ kcal · P %@ · C %@ · F %@" : {
+      "comment" : "Macros: calories, then protein, carbs and fat by initial",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ kcal · P %2$@ · C %3$@ · G %4$@"
+          }
+        }
+      }
+    },
+    "%@ picked for %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ elegidos para %2$@."
+          }
+        }
+      }
+    },
+    "%@ reps" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ reps"
+          }
+        }
+      }
+    },
+    "%@ serving" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ porción"
+          }
+        }
+      }
+    },
+    "%@ servings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ porciones"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "shouldTranslate" : false
+    },
+    "%@ · %@ %@ each" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ · %2$@ %3$@ cada una"
+          }
+        }
+      }
+    },
+    "%@ · %@ kcal for the whole recipe, %@ a serving." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ · %2$@ kcal por toda la receta, %3$@ por porción."
+          }
+        }
+      }
+    },
+    "%@ · %lld both" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ · %lld ambos"
+          }
+        }
+      }
+    },
+    "%@ · %lld not tied to a meal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ · %lld sin asignar a una comida"
+          }
+        }
+      }
+    },
+    "%@ · each side" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ · por lado"
+          }
+        }
+      }
+    },
+    "%@ · from %lld of %lld foods" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ · de %lld de %lld alimentos"
+          }
+        }
+      }
+    },
+    "%@ · gap closing" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ · la brecha se cierra"
+          }
+        }
+      }
+    },
+    "%@ · gap steady" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ · la brecha se mantiene"
+          }
+        }
+      }
+    },
+    "%@ · gap widening" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ · la brecha se abre"
+          }
+        }
+      }
+    },
+    "%@ – week of %@.pdf" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ – semana del %2$@.pdf"
+          }
+        }
+      }
+    },
+    "%@'s log · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registro de %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@, %lld both" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, %lld ambos"
+          }
+        }
+      }
+    },
+    "%@, %lld from only some foods" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, %lld solo de algunos alimentos"
+          }
+        }
+      }
+    },
+    "%@, %lld logged" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, %lld registrados"
+          }
+        }
+      }
+    },
+    "%@. Nothing in that link goes to a server — it travels in the part of the address browsers never send." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@. Nada de ese enlace va a un servidor: viaja en la parte de la dirección que los navegadores nunca envían."
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "shouldTranslate" : false
+    },
+    "%lld %@" : {
+      "comment" : "A date read aloud: day, month",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld de %@"
+          }
+        }
+      }
+    },
+    "%lld %@ to %lld %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "del %lld de %@ al %lld de %@"
+          }
+        }
+      }
+    },
+    "%lld activities" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld activity"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld activities"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld actividad"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld actividades"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld booked sessions" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld booked session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld booked sessions"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld sesión reservada"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld sesiones reservadas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld clients logged nothing in a week" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld client logged nothing in a week"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld clients logged nothing in a week"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cliente no registró nada en una semana"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld clientes no registraron nada en una semana"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld día"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld días"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld exercises" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld exercise"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld exercises"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ejercicio"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ejercicios"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld foods logged that day" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld food logged that day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld foods logged that day"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alimento registrado ese día"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld alimentos registrados ese día"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld ingredients" : {
+      "localizations" : {
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ingrediente"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ingredientes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld items" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld items"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld artículo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld artículos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld kcal · P %lld · C %lld · F %lld" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld kcal · P %2$lld · C %3$lld · G %4$lld"
+          }
+        }
+      }
+    },
+    "%lld links could not be read." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld link could not be read."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld links could not be read."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "No se pudo leer %lld enlace."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "No se pudieron leer %lld enlaces."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld logged days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld logged day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld logged days"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld día registrado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld días registrados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld looked-up ingredients" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld looked-up ingredient"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld looked-up ingredients"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ingrediente buscado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ingredientes buscados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld meals booked" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld meal booked"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld meals booked"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld comida reservada"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld comidas reservadas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld meals this week" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld meal this week"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld meals this week"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld comida esta semana"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld comidas esta semana"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld more picks are not on the menus this copy has. They still travel; an app skips what it cannot find." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more pick is not on the menus this copy has. They still travel; an app skips what it cannot find."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more picks are not on the menus this copy has. They still travel; an app skips what it cannot find."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld elegido más no está en los menús que tiene esta copia. Igual se envía; una app omite lo que no encuentra."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld elegidos más no están en los menús que tiene esta copia. Igual se envían; una app omite lo que no encuentra."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld picked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld de %lld elegidos"
+          }
+        }
+      }
+    },
+    "%lld other days logged" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld other day logged"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld other days logged"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld otro día registrado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld otros días registrados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld outside the log they sent" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld fuera del registro que enviaron"
+          }
+        }
+      }
+    },
+    "%lld places" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld place"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld places"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lugar"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lugares"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld planned meals" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld planned meal"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld planned meals"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld comida planeada"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld comidas planeadas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld recipes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld recipe"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld recipes"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld receta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld recetas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld reps" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld reps"
+          }
+        }
+      }
+    },
+    "%lld road picks" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld road pick"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld road picks"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld elegido en ruta"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld elegidos en ruta"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld sets" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld set"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sets"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld serie"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld series"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld shopping-list items" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld shopping-list item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld shopping-list items"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld artículo de la lista de compras"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld artículos de la lista de compras"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld shopping-list notes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld shopping-list note"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld shopping-list notes"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld nota de la lista de compras"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld notas de la lista de compras"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld to %lld %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "del %lld al %lld de %@"
+          }
+        }
+      }
+    },
+    "%lld training days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld training day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld training days"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld día de entrenamiento"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld días de entrenamiento"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld. %@" : {
+      "shouldTranslate" : false
+    },
+    "0" : {
+      "shouldTranslate" : false
+    },
+    "249" : {
+      "shouldTranslate" : false
+    },
+    "4" : {
+      "shouldTranslate" : false
+    },
+    "[enter your email above]" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "[escribe tu correo electrónico arriba]"
+          }
+        }
+      }
+    },
+    "A client's log · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registro de un cliente · %@"
+          }
+        }
+      }
+    },
+    "A list is made for one person. Choose the client you are shopping for." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una lista es para una persona. Elige el cliente para quien compras."
+          }
+        }
+      }
+    },
+    "A meal row says what the log holds at that meal. Whether it was this dish, only they know." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una fila de comida dice lo que el registro tiene en esa comida. Si fue este plato, solo ellos lo saben."
+          }
+        }
+      }
+    },
+    "A recipe tagged breakfast, lunch, dinner or snack is used only for that meal." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una receta con la etiqueta desayuno, almuerzo, cena o refrigerio se usa solo para esa comida."
+          }
+        }
+      }
+    },
+    "A size sets a suggested piece weight. You can change it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un tamaño fija un peso sugerido por pieza. Puedes cambiarlo."
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar"
+          }
+        }
+      }
+    },
+    "Add %@ on %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar %1$@ el %2$@"
+          }
+        }
+      }
+    },
+    "Add %lld meals to the plan" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Add %lld meal to the plan"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Add %lld meals to the plan"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Agregar %lld comida al plan"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Agregar %lld comidas al plan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Add a client first." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Primero agrega un cliente."
+          }
+        }
+      }
+    },
+    "Add a note" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar una nota"
+          }
+        }
+      }
+    },
+    "Add a set" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar una serie"
+          }
+        }
+      }
+    },
+    "Add all to the list" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar todo a la lista"
+          }
+        }
+      }
+    },
+    "Add an exercise" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar un ejercicio"
+          }
+        }
+      }
+    },
+    "Add an item" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar un artículo"
+          }
+        }
+      }
+    },
+    "Add ingredients to the list" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar ingredientes a la lista"
+          }
+        }
+      }
+    },
+    "Add recipe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar receta"
+          }
+        }
+      }
+    },
+    "Add tag" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar etiqueta"
+          }
+        }
+      }
+    },
+    "Added %lld items to the list" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Added %lld item to the list"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Added %lld items to the list"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Se agregó %lld artículo a la lista"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Se agregaron %lld artículos a la lista"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "All" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todas"
+          }
+        }
+      }
+    },
+    "Already planned:" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya planeado:"
+          }
+        }
+      }
+    },
+    "Also logged" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "También registrado"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apariencia"
+          }
+        }
+      }
+    },
+    "as written" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "tal como está escrito"
+          }
+        }
+      }
+    },
+    "Asked" : {
+      "comment" : "Booked card: the row of what the coach prescribed",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pedido"
+          }
+        }
+      }
+    },
+    "Asked %@ · logged %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pedido %1$@ · registrado %2$@"
+          }
+        }
+      }
+    },
+    "Asked %@ · logged %lld" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pedido %@ · registrado %lld"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atrás"
+          }
+        }
+      }
+    },
+    "Backup" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copia de seguridad"
+          }
+        }
+      }
+    },
+    "Baker's %" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "% de panadero"
+          }
+        }
+      }
+    },
+    "Beef chili" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chili con carne"
+          }
+        }
+      }
+    },
+    "Bodyweight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Peso corporal"
+          }
+        }
+      }
+    },
+    "Book" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reservar"
+          }
+        }
+      }
+    },
+    "Book a workout" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reservar un entrenamiento"
+          }
+        }
+      }
+    },
+    "Booked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reservado"
+          }
+        }
+      }
+    },
+    "Booked %lld days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Booked %lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Booked %lld days"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld día reservado"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld días reservados"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Bookmark any page." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guarda cualquier página como marcador."
+          }
+        }
+      }
+    },
+    "Both" : {
+      "comment" : "A chart line: sets logged on both sides, or before per-side logging",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ambos"
+          }
+        }
+      }
+    },
+    "Both sides" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ambos lados"
+          }
+        }
+      }
+    },
+    "Breakfast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desayuno"
+          }
+        }
+      }
+    },
+    "Brought in %lld recipes, %lld planned meals, %lld workouts and %lld sessions." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se importaron %lld recetas, %lld comidas planificadas, %lld entrenamientos y %lld sesiones."
+          }
+        }
+      }
+    },
+    "By %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %@"
+          }
+        }
+      }
+    },
+    "By day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por día"
+          }
+        }
+      }
+    },
+    "By lift" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por levantamiento"
+          }
+        }
+      }
+    },
+    "Calories" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calorías"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Carbs" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Carbohidratos"
+          }
+        }
+      }
+    },
+    "Change" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar"
+          }
+        }
+      }
+    },
+    "Check it over" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Revísala"
+          }
+        }
+      }
+    },
+    "Check the numbers. A photo can misread them." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Revisa los números. Una foto puede leerlos mal."
+          }
+        }
+      }
+    },
+    "Check this recipe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Revisa esta receta"
+          }
+        }
+      }
+    },
+    "Checked %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Revisado %@"
+          }
+        }
+      }
+    },
+    "Chicken breast, oats, or a barcode" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pechuga de pollo, avena o un código de barras"
+          }
+        }
+      }
+    },
+    "Choose Backup" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegir copia de seguridad"
+          }
+        }
+      }
+    },
+    "Circuit %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Circuito %@"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar"
+          }
+        }
+      }
+    },
+    "Clear every road pick for %@?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Quitar todos los elegidos en ruta de %@?"
+          }
+        }
+      }
+    },
+    "Clear search" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar búsqueda"
+          }
+        }
+      }
+    },
+    "Clear these picks" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quitar estos elegidos"
+          }
+        }
+      }
+    },
+    "Clear ticks" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quitar marcas"
+          }
+        }
+      }
+    },
+    "Client" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cliente"
+          }
+        }
+      }
+    },
+    "Come back to Coach. The recipe opens for review." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vuelve a Coach. La receta se abre para que la revises."
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conectar"
+          }
+        }
+      }
+    },
+    "Cook" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cocina"
+          }
+        }
+      }
+    },
+    "Cook %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cocinar %@"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiado"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copiar"
+          }
+        }
+      }
+    },
+    "Costing the ingredients…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calculando los ingredientes…"
+          }
+        }
+      }
+    },
+    "Couldn't access that file." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo acceder a ese archivo."
+          }
+        }
+      }
+    },
+    "Couldn't create a backup: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo crear una copia de seguridad: %@"
+          }
+        }
+      }
+    },
+    "Couldn't import" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo importar"
+          }
+        }
+      }
+    },
+    "Couldn't read any text in that photo. Try a clearer or closer one." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo leer texto en esa foto. Prueba con una más clara o más cercana."
+          }
+        }
+      }
+    },
+    "Couldn't read that recipe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo leer esa receta"
+          }
+        }
+      }
+    },
+    "Couldn't Remove" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo quitar"
+          }
+        }
+      }
+    },
+    "Couldn't remove %@. Nothing was changed." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo quitar a %@. No se cambió nada."
+          }
+        }
+      }
+    },
+    "Credits" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Créditos"
+          }
+        }
+      }
+    },
+    "Day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Día"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar"
+          }
+        }
+      }
+    },
+    "Delete %@?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Eliminar %@?"
+          }
+        }
+      }
+    },
+    "Diameter" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diámetro"
+          }
+        }
+      }
+    },
+    "Dinner" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cena"
+          }
+        }
+      }
+    },
+    "Distance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Distancia"
+          }
+        }
+      }
+    },
+    "Do this and the next exercise back to back, then rest" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Haz este ejercicio y el siguiente seguidos, luego descansa"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Listo"
+          }
+        }
+      }
+    },
+    "Done round by round with the next exercise, then the rest" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se hace ronda por ronda con el siguiente ejercicio, y luego el resto"
+          }
+        }
+      }
+    },
+    "Dough" : {
+      "comment" : "Cook section: the dough calculator",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Masa"
+          }
+        }
+      }
+    },
+    "Download streets for this route" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Descargar las calles de esta ruta"
+          }
+        }
+      }
+    },
+    "drop" : {
+      "comment" : "Set kind, the word after a set: \"50 × 10 drop\"",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "descendente"
+          }
+        }
+      }
+    },
+    "Drop" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Descendente"
+          }
+        }
+      }
+    },
+    "Drop / rest-pause" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Descendente / descanso-pausa"
+          }
+        }
+      }
+    },
+    "Drop set: no rest before it" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serie descendente: sin descanso antes"
+          }
+        }
+      }
+    },
+    "Duplicate" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Duplicar"
+          }
+        }
+      }
+    },
+    "Duplicate %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Duplicar %@"
+          }
+        }
+      }
+    },
+    "Each is a share of the flour's weight, which is 100%. A blank field counts as 0." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cada uno es una parte del peso de la harina, que es el 100%. Un campo en blanco cuenta como 0."
+          }
+        }
+      }
+    },
+    "Each line is added as it reads here. Adding a recipe twice adds its lines twice." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cada línea se agrega tal como se lee aquí. Si agregas una receta dos veces, sus líneas se agregan dos veces."
+          }
+        }
+      }
+    },
+    "Each side" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por lado"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Editar"
+          }
+        }
+      }
+    },
+    "Edit percentages" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Editar porcentajes"
+          }
+        }
+      }
+    },
+    "Edit the bookmark. Name it Send to Coach, and paste over its address." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Edita el marcador. Llámalo Send to Coach y pega sobre su dirección."
+          }
+        }
+      }
+    },
+    "Email" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Correo electrónico"
+          }
+        }
+      }
+    },
+    "Est. 1RM (%@)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1RM est. (%@)"
+          }
+        }
+      }
+    },
+    "estimated" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "estimado"
+          }
+        }
+      }
+    },
+    "Estimated 1RM" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1RM estimado"
+          }
+        }
+      }
+    },
+    "Estimated from an import — check these before sending." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estimados a partir de una importación: revísalos antes de enviar."
+          }
+        }
+      }
+    },
+    "Everything stays on this device. There's no account and no server — a backup file is the only way to move your roster, your recipes and your workouts to another device. The one request Coach ever makes is a street download you start yourself, and OpenFreeMap learns which area you asked for, once." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todo se queda en este dispositivo. No hay cuenta ni servidor: una copia de seguridad es la única forma de pasar tus clientes, tus recetas y tus entrenamientos a otro dispositivo. La única solicitud que Coach hace es una descarga de calles que tú inicias, y OpenFreeMap sabe qué zona pediste, una sola vez."
+          }
+        }
+      }
+    },
+    "Farthest" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Más lejos"
+          }
+        }
+      }
+    },
+    "Fastest pace" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ritmo más rápido"
+          }
+        }
+      }
+    },
+    "Fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grasa"
+          }
+        }
+      }
+    },
+    "Fermentation" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fermentación"
+          }
+        }
+      }
+    },
+    "Fiber" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fibra"
+          }
+        }
+      }
+    },
+    "Fill this week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llenar esta semana"
+          }
+        }
+      }
+    },
+    "Food logged that day, not itemized" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comida registrada ese día, sin detallar"
+          }
+        }
+      }
+    },
+    "For a recipe written out as text — a video caption, an email, a handwritten card. No connection needed. A recipe website's address will not work here. Use Send recipes from your browser for a website instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para una receta escrita como texto: el texto de un video, un correo, una tarjeta escrita a mano. No necesita conexión. La dirección de un sitio de recetas no funciona aquí. Para un sitio web, usa Enviar recetas desde tu navegador."
+          }
+        }
+      }
+    },
+    "From Chrome, use Send recipes from your browser. From another app, copy the recipe's text and use Paste a recipe." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desde Chrome, usa Enviar recetas desde tu navegador. Desde otra app, copia el texto de la receta y usa Pegar una receta."
+          }
+        }
+      }
+    },
+    "From Safari" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desde Safari"
+          }
+        }
+      }
+    },
+    "From the catalog" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Del catálogo"
+          }
+        }
+      }
+    },
+    "Fuel" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alimentación"
+          }
+        }
+      }
+    },
+    "Gas station" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gasolinera"
+          }
+        }
+      }
+    },
+    "Go" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ir"
+          }
+        }
+      }
+    },
+    "Goal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Objetivo"
+          }
+        }
+      }
+    },
+    "Goes on the list" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Va a la lista"
+          }
+        }
+      }
+    },
+    "Grams" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gramos"
+          }
+        }
+      }
+    },
+    "Group by aisle" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agrupar por pasillo"
+          }
+        }
+      }
+    },
+    "Hi! %@. To share your training and nutrition log with me, open LIFT, go to Settings, and use \"Send to Coach\" with this email address: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola! %1$@. Para compartir conmigo tu registro de entrenamiento y nutrición, abre LIFT, ve a Ajustes y usa \"Enviar al entrenador\" con este correo electrónico: %2$@"
+          }
+        }
+      }
+    },
+    "Hike" : {
+      "comment" : "An outdoor activity type",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Senderismo"
+          }
+        }
+      }
+    },
+    "How to read it" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo leerlo"
+          }
+        }
+      }
+    },
+    "I'm %@, your coach on LIFT" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soy %@, tu entrenador en LIFT"
+          }
+        }
+      }
+    },
+    "I'm your coach on LIFT" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Soy tu entrenador en LIFT"
+          }
+        }
+      }
+    },
+    "Imbalance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desequilibrio"
+          }
+        }
+      }
+    },
+    "Import" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importar"
+          }
+        }
+      }
+    },
+    "Import from a photo" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importar desde una foto"
+          }
+        }
+      }
+    },
+    "Import from Safari" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importar desde Safari"
+          }
+        }
+      }
+    },
+    "Import from the web app" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importar desde la app web"
+          }
+        }
+      }
+    },
+    "Import Log" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Importar registro"
+          }
+        }
+      }
+    },
+    "In Safari, Share → Coach does the same." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En Safari, Compartir → Coach hace lo mismo."
+          }
+        }
+      }
+    },
+    "Ingredient" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingrediente"
+          }
+        }
+      }
+    },
+    "Ingredients" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingredientes"
+          }
+        }
+      }
+    },
+    "Ingredients (%lld)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingredientes (%lld)"
+          }
+        }
+      }
+    },
+    "Invite a Client" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Invitar a un cliente"
+          }
+        }
+      }
+    },
+    "It is booked %lld times across your clients' weeks; those days will be emptied too. A plan already sent to a client is unaffected — it left as a link." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Está reservado %lld veces en las semanas de tus clientes; esos días también se vaciarán. Un plan ya enviado a un cliente no cambia: salió como enlace."
+          }
+        }
+      }
+    },
+    "It is booked once across your clients' weeks; those days will be emptied too. A plan already sent to a client is unaffected — it left as a link." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Está reservado una vez en las semanas de tus clientes; esos días también se vaciarán. Un plan ya enviado a un cliente no cambia: salió como enlace."
+          }
+        }
+      }
+    },
+    "kcal not listed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "kcal sin indicar"
+          }
+        }
+      }
+    },
+    "Keep" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conservar"
+          }
+        }
+      }
+    },
+    "L" : {
+      "comment" : "One-letter side suffix: left (\"185 lb × 5 L\")",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I"
+          }
+        }
+      }
+    },
+    "L %lld/%lld · R %lld/%lld" : {
+      "comment" : "Booked card side counts: logged over asked, left then right",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I %lld/%lld · D %lld/%lld"
+          }
+        }
+      }
+    },
+    "Last 4 weeks" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Últimas 4 semanas"
+          }
+        }
+      }
+    },
+    "Last 7 days" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Últimos 7 días"
+          }
+        }
+      }
+    },
+    "Last route" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Última ruta"
+          }
+        }
+      }
+    },
+    "Leave these blank if you don't know them. A blank travels as \"unknown\"; a zero would log as a zero-calorie meal." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déjalos vacíos si no los conoces. Un campo vacío viaja como \"desconocido\"; un cero se registraría como una comida de cero calorías."
+          }
+        }
+      }
+    },
+    "left" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "izquierda"
+          }
+        }
+      }
+    },
+    "Left" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Izquierda"
+          }
+        }
+      }
+    },
+    "left %lld of %lld, right %lld of %lld" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "izquierda %lld de %lld, derecha %lld de %lld"
+          }
+        }
+      }
+    },
+    "Log imported" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registro importado"
+          }
+        }
+      }
+    },
+    "logged" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "registrado"
+          }
+        }
+      }
+    },
+    "Logged" : {
+      "comment" : "Booked card: the row of what the client logged",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registrado"
+          }
+        }
+      }
+    },
+    "logged %lld" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "registrados %lld"
+          }
+        }
+      }
+    },
+    "Logged %lld days ago" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registró hace %lld días"
+          }
+        }
+      }
+    },
+    "Logged at %@ · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registrado en %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "Logged today" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registró hoy"
+          }
+        }
+      }
+    },
+    "Logged yesterday" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registró ayer"
+          }
+        }
+      }
+    },
+    "Longest" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Más larga"
+          }
+        }
+      }
+    },
+    "Look one up" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscar uno"
+          }
+        }
+      }
+    },
+    "Lunch" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Almuerzo"
+          }
+        }
+      }
+    },
+    "Macros" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Macros"
+          }
+        }
+      }
+    },
+    "Macros are the site's own figures, per serving." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los macros son las cifras del propio sitio, por porción."
+          }
+        }
+      }
+    },
+    "Macros for the whole dish" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Macros del plato completo"
+          }
+        }
+      }
+    },
+    "Macros not set" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Macros sin definir"
+          }
+        }
+      }
+    },
+    "Macros, per serving" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Macros, por porción"
+          }
+        }
+      }
+    },
+    "Map credits" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Créditos del mapa"
+          }
+        }
+      }
+    },
+    "Map labels use Noto Sans Regular, SIL Open Font License 1.1." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las etiquetas del mapa usan Noto Sans Regular, SIL Open Font License 1.1."
+          }
+        }
+      }
+    },
+    "MapLibre license" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Licencia de MapLibre"
+          }
+        }
+      }
+    },
+    "Maps are drawn with MapLibre Native, BSD 2-Clause License." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los mapas se dibujan con MapLibre Native, BSD 2-Clause License."
+          }
+        }
+      }
+    },
+    "Mark a set as a drop set or rest-pause" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar una serie como descendente o descanso-pausa"
+          }
+        }
+      }
+    },
+    "Mark a set as left or right only" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar una serie como solo izquierda o solo derecha"
+          }
+        }
+      }
+    },
+    "Marked here, sent with the plan link. In LIFT they sit at the top of that place's list, named as yours. The ranking underneath is unchanged, and nothing that fits is hidden." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se marcan aquí y se envían con el enlace del plan. En LIFT aparecen arriba en la lista de ese lugar, marcados como tuyos. La clasificación de abajo no cambia, y no se oculta nada que encaje."
+          }
+        }
+      }
+    },
+    "Meal" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comida"
+          }
+        }
+      }
+    },
+    "Meals" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comidas"
+          }
+        }
+      }
+    },
+    "Meals to fill" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comidas por llenar"
+          }
+        }
+      }
+    },
+    "Mean estimated 1RM of the last %lld sessions each" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Media del 1RM estimado de las últimas %lld sesiones de cada lado"
+          }
+        }
+      }
+    },
+    "Method" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preparación"
+          }
+        }
+      }
+    },
+    "Method (%lld)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Preparación (%lld)"
+          }
+        }
+      }
+    },
+    "Move" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover"
+          }
+        }
+      }
+    },
+    "Move %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover %@"
+          }
+        }
+      }
+    },
+    "Moved %@ to %@, %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se movió %1$@ a %2$@, %3$@."
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nombre"
+          }
+        }
+      }
+    },
+    "Needs %lld sessions a side · %lld left, %lld right so far" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Necesita %lld sesiones por lado · %lld izquierda, %lld derecha hasta ahora"
+          }
+        }
+      }
+    },
+    "New" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuevo"
+          }
+        }
+      }
+    },
+    "New Recipe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nueva receta"
+          }
+        }
+      }
+    },
+    "New recipe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nueva receta"
+          }
+        }
+      }
+    },
+    "New Workout" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuevo entrenamiento"
+          }
+        }
+      }
+    },
+    "New workout" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuevo entrenamiento"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Siguiente"
+          }
+        }
+      }
+    },
+    "No Client Selected" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ningún cliente seleccionado"
+          }
+        }
+      }
+    },
+    "No clients yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todavía no hay clientes"
+          }
+        }
+      }
+    },
+    "No Clients Yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todavía no hay clientes"
+          }
+        }
+      }
+    },
+    "No clients yet. A list is made for one person, so add a client first." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todavía no hay clientes. Una lista es para una persona, así que primero agrega un cliente."
+          }
+        }
+      }
+    },
+    "No clients yet. Picks are made for one person, so add a client first." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todavía no hay clientes. Los elegidos son para una persona, así que primero agrega un cliente."
+          }
+        }
+      }
+    },
+    "no equipment" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "sin equipo"
+          }
+        }
+      }
+    },
+    "No food logged that day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se registró comida ese día"
+          }
+        }
+      }
+    },
+    "No ingredients" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin ingredientes"
+          }
+        }
+      }
+    },
+    "no log covering them" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ningún registro los cubre"
+          }
+        }
+      }
+    },
+    "No macros" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin macros"
+          }
+        }
+      }
+    },
+    "No macros came with this recipe, and nothing here could be weighed automatically, so it has none. Add them by hand before sending it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta receta no trajo macros, y nada aquí se pudo pesar automáticamente, así que no tiene. Agrégalos a mano antes de enviarla."
+          }
+        }
+      }
+    },
+    "No macros came with this recipe. %lld of %lld ingredients could not be weighed automatically, so the macros are short:" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta receta no trajo macros. %lld de %lld ingredientes no se pudieron pesar automáticamente, así que a los macros les falta:"
+          }
+        }
+      }
+    },
+    "No macros came with this recipe. Every ingredient was costed here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta receta no trajo macros. Aquí se calculó cada ingrediente."
+          }
+        }
+      }
+    },
+    "No recipe is tagged %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ninguna receta tiene la etiqueta %@."
+          }
+        }
+      }
+    },
+    "No recipe matches \"%@\"." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ninguna receta coincide con \"%@\"."
+          }
+        }
+      }
+    },
+    "No recipe tagged %@ matches \"%@\"." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ninguna receta con la etiqueta %1$@ coincide con \"%2$@\"."
+          }
+        }
+      }
+    },
+    "No recipes yet. Write the ones you actually give clients — the plan and their shopping list build themselves from here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todavía no hay recetas. Escribe las que de verdad les das a tus clientes: el plan y su lista de compras se arman desde aquí."
+          }
+        }
+      }
+    },
+    "no sets yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "todavía sin series"
+          }
+        }
+      }
+    },
+    "No workouts yet. Build one and you can schedule it across a client's week as often as you like." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todavía no hay entrenamientos. Crea uno y podrás programarlo en la semana de un cliente tantas veces como quieras."
+          }
+        }
+      }
+    },
+    "None of your recipes has macros yet." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ninguna de tus recetas tiene macros todavía."
+          }
+        }
+      }
+    },
+    "None." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ninguno."
+          }
+        }
+      }
+    },
+    "not booked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "sin reservar"
+          }
+        }
+      }
+    },
+    "not logged" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "sin registrar"
+          }
+        }
+      }
+    },
+    "Not picked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No elegido"
+          }
+        }
+      }
+    },
+    "Not ticked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin marcar"
+          }
+        }
+      }
+    },
+    "Note" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nota"
+          }
+        }
+      }
+    },
+    "Note on %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nota sobre %@"
+          }
+        }
+      }
+    },
+    "Nothing found for that." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se encontró nada."
+          }
+        }
+      }
+    },
+    "Nothing in that reads as a recipe. Paste the ingredients and steps as text." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada de eso parece una receta. Pega los ingredientes y los pasos como texto."
+          }
+        }
+      }
+    },
+    "Nothing is booked this week." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No hay nada reservado esta semana."
+          }
+        }
+      }
+    },
+    "Nothing is planned for %@'s week. Anything you add stays on this list until you remove it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No hay nada planificado para la semana de %@. Lo que agregues se queda en esta lista hasta que lo quites."
+          }
+        }
+      }
+    },
+    "Nothing logged at %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada registrado en %@"
+          }
+        }
+      }
+    },
+    "Nothing logged yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todavía no hay nada registrado"
+          }
+        }
+      }
+    },
+    "Nothing matches that." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada coincide con eso."
+          }
+        }
+      }
+    },
+    "Nothing picked for %@ yet." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todavía no hay nada elegido para %@."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Olive oil %" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aceite de oliva %"
+          }
+        }
+      }
+    },
+    "On a recipe page, type Send to Coach in the address bar and tap the bookmark." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En una página de receta, escribe Send to Coach en la barra de direcciones y toca el marcador."
+          }
+        }
+      }
+    },
+    "One per line, as you'd write them — \"500 g lean beef mince\"." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uno por línea, como los escribirías: \"500 g carne molida magra\"."
+          }
+        }
+      }
+    },
+    "One per line. Split on the headings in the text — check it read them right." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uno por línea. Dividido según los títulos del texto: revisa que los haya leído bien."
+          }
+        }
+      }
+    },
+    "One per line. The text had no headings, so everything landed here — cut any method steps out and paste them below." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uno por línea. El texto no tenía títulos, así que todo quedó aquí: corta los pasos de preparación y pégalos abajo."
+          }
+        }
+      }
+    },
+    "One per line. The text labeled one section and this worked out the rest, so check the division before saving." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uno por línea. El texto marcaba una sección y esto dedujo el resto, así que revisa la división antes de guardar."
+          }
+        }
+      }
+    },
+    "One step per line. Optional." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un paso por línea. Opcional."
+          }
+        }
+      }
+    },
+    "Only empty meals are filled. A recipe is used at most once a day and twice a week." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solo se llenan las comidas vacías. Una receta se usa como máximo una vez al día y dos veces por semana."
+          }
+        }
+      }
+    },
+    "Open the recipe in Safari." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre la receta en Safari."
+          }
+        }
+      }
+    },
+    "Ounces" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Onzas"
+          }
+        }
+      }
+    },
+    "Outdoor" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Al aire libre"
+          }
+        }
+      }
+    },
+    "outside the log they sent" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "fuera del registro que enviaron"
+          }
+        }
+      }
+    },
+    "P %lld g" : {
+      "comment" : "Protein by initial",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "P %lld g"
+          }
+        }
+      }
+    },
+    "Pace" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ritmo"
+          }
+        }
+      }
+    },
+    "Paste a Link" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pegar un enlace"
+          }
+        }
+      }
+    },
+    "Paste a log link from a client to get started." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pega el enlace de registro de un cliente para empezar."
+          }
+        }
+      }
+    },
+    "Paste a recipe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pegar una receta"
+          }
+        }
+      }
+    },
+    "Paste the link a client sent you" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pega el enlace que te envió un cliente"
+          }
+        }
+      }
+    },
+    "Per serving at %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por porción con %@."
+          }
+        }
+      }
+    },
+    "Per serving, as published." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por porción, según lo publicado."
+          }
+        }
+      }
+    },
+    "Per serving, as the site states them. Not resolved against the food database, so they save as an estimate." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por porción, como los indica el sitio. No se comprobaron con la base de datos de alimentos, así que se guardan como estimado."
+          }
+        }
+      }
+    },
+    "Personal bests" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcas personales"
+          }
+        }
+      }
+    },
+    "Pick a client" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige un cliente"
+          }
+        }
+      }
+    },
+    "Pick a client from the list." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige un cliente de la lista."
+          }
+        }
+      }
+    },
+    "Pick all" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegir todo"
+          }
+        }
+      }
+    },
+    "Picked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegidos"
+          }
+        }
+      }
+    },
+    "Picking for" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eligiendo para"
+          }
+        }
+      }
+    },
+    "Picks are made for one person. Choose the client you are marking for." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los elegidos son para una persona. Elige el cliente para quien marcas."
+          }
+        }
+      }
+    },
+    "Picks from your recipes to come close to %@'s goal each day. Nothing is planned until you add it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige de tus recetas para acercarse al objetivo de %@ cada día. No se planifica nada hasta que lo agregues."
+          }
+        }
+      }
+    },
+    "Piece weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Peso por pieza"
+          }
+        }
+      }
+    },
+    "Piece weight, grams" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Peso por pieza, gramos"
+          }
+        }
+      }
+    },
+    "Piece weight, ounces" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Peso por pieza, onzas"
+          }
+        }
+      }
+    },
+    "Pieces" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Piezas"
+          }
+        }
+      }
+    },
+    "Plan" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plan"
+          }
+        }
+      }
+    },
+    "Plus %@ and %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Además, %1$@ y %2$@."
+          }
+        }
+      }
+    },
+    "Plus %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Además, %@."
+          }
+        }
+      }
+    },
+    "Plus %lld plans you sent from the browser." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Plus %lld plan you sent from the browser."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Plus %lld plans you sent from the browser."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Además, %lld plan que enviaste desde el navegador."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Además, %lld planes que enviaste desde el navegador."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Print" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imprimir"
+          }
+        }
+      }
+    },
+    "Print %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imprimir %@"
+          }
+        }
+      }
+    },
+    "Print %@'s shopping list" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imprimir la lista de compras de %@"
+          }
+        }
+      }
+    },
+    "Print or save as PDF" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imprimir o guardar como PDF"
+          }
+        }
+      }
+    },
+    "Protein" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Proteína"
+          }
+        }
+      }
+    },
+    "protein not listed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "proteína sin indicar"
+          }
+        }
+      }
+    },
+    "Published %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publicado %@"
+          }
+        }
+      }
+    },
+    "Published %@ · checked %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publicado %1$@ · revisado %2$@"
+          }
+        }
+      }
+    },
+    "R" : {
+      "comment" : "One-letter side suffix: right (\"185 lb × 5 R\")",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "D"
+          }
+        }
+      }
+    },
+    "Read it" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leerla"
+          }
+        }
+      }
+    },
+    "Reading the photo…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leyendo la foto…"
+          }
+        }
+      }
+    },
+    "Recent" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recientes"
+          }
+        }
+      }
+    },
+    "Recipe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Receta"
+          }
+        }
+      }
+    },
+    "Recipe catalog" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Catálogo de recetas"
+          }
+        }
+      }
+    },
+    "Recipes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recetas"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quitar"
+          }
+        }
+      }
+    },
+    "Remove %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quitar %@"
+          }
+        }
+      }
+    },
+    "Remove %@ from the suggestions" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quitar %@ de las sugerencias"
+          }
+        }
+      }
+    },
+    "Remove %@?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Quitar a %@?"
+          }
+        }
+      }
+    },
+    "Remove client" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quitar cliente"
+          }
+        }
+      }
+    },
+    "Remove this client" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quitar este cliente"
+          }
+        }
+      }
+    },
+    "Remove this tag" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quitar esta etiqueta"
+          }
+        }
+      }
+    },
+    "Removed %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se quitó a %@."
+          }
+        }
+      }
+    },
+    "Removed workout" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entrenamiento eliminado"
+          }
+        }
+      }
+    },
+    "Replace your clients?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Reemplazar tus clientes?"
+          }
+        }
+      }
+    },
+    "rest-pause" : {
+      "comment" : "Set kind, the word after a set",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "descanso-pausa"
+          }
+        }
+      }
+    },
+    "Rest-pause" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Descanso-pausa"
+          }
+        }
+      }
+    },
+    "Rest-pause: a short pause before it" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Descanso-pausa: una pausa corta antes"
+          }
+        }
+      }
+    },
+    "Restore from Backup" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Restaurar desde una copia de seguridad"
+          }
+        }
+      }
+    },
+    "Restored %lld clients. Recipes and workouts in the backup were added to your library." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Restored %lld client. Recipes and workouts in the backup were added to your library."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Restored %lld clients. Recipes and workouts in the backup were added to your library."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Se restauró %lld cliente. Las recetas y los entrenamientos de la copia se agregaron a tu biblioteca."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Se restauraron %lld clientes. Las recetas y los entrenamientos de la copia se agregaron a tu biblioteca."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Restoring replaces %@ with the backup's. This can't be undone, so save a backup of this device first if you might want it back. Recipes and workouts are merged: nothing in your library is deleted." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Restaurar reemplaza %@ con los de la copia de seguridad. Esto no se puede deshacer, así que primero guarda una copia de este dispositivo si podrías querer recuperarlos. Las recetas y los entrenamientos se combinan: no se elimina nada de tu biblioteca."
+          }
+        }
+      }
+    },
+    "right" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "derecha"
+          }
+        }
+      }
+    },
+    "Right" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Derecha"
+          }
+        }
+      }
+    },
+    "RIR is reps in reserve: how many more they could have done. Coach shows it as 10 − RPE and still saves and sends RPE, so you and your clients read the same log." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "RIR son las repeticiones en reserva: cuántas más podrían haber hecho. Coach lo muestra como 10 − RPE y sigue guardando y enviando RPE, así que tú y tus clientes leen el mismo registro."
+          }
+        }
+      }
+    },
+    "Road" : {
+      "comment" : "Cook section: Road Food picks for a client",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En ruta"
+          }
+        }
+      }
+    },
+    "Roster" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clientes"
+          }
+        }
+      }
+    },
+    "Run" : {
+      "comment" : "An outdoor activity type",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Carrera"
+          }
+        }
+      }
+    },
+    "Salt %" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sal %"
+          }
+        }
+      }
+    },
+    "Saturated fat" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Grasa saturada"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar"
+          }
+        }
+      }
+    },
+    "Save as recipe" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar como receta"
+          }
+        }
+      }
+    },
+    "Save Backup" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar copia de seguridad"
+          }
+        }
+      }
+    },
+    "Save Backup First" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar copia primero"
+          }
+        }
+      }
+    },
+    "Save this as a bookmark once. On any recipe page, tap the bookmark and the recipe opens here for you to check. Coach never visits the page." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guarda esto como marcador una vez. En cualquier página de receta, toca el marcador y la receta se abre aquí para que la revises. Coach nunca visita la página."
+          }
+        }
+      }
+    },
+    "Search" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscar"
+          }
+        }
+      }
+    },
+    "Search 600+ recipes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscar entre más de 600 recetas"
+          }
+        }
+      }
+    },
+    "Search recipes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscar recetas"
+          }
+        }
+      }
+    },
+    "Section" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sección"
+          }
+        }
+      }
+    },
+    "Send program" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar programa"
+          }
+        }
+      }
+    },
+    "Send recipes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar recetas"
+          }
+        }
+      }
+    },
+    "Send recipes from your browser" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar recetas desde tu navegador"
+          }
+        }
+      }
+    },
+    "Send this week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar esta semana"
+          }
+        }
+      }
+    },
+    "Send to Coach" : {
+      "shouldTranslate" : false
+    },
+    "Servings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Porciones"
+          }
+        }
+      }
+    },
+    "Servings of %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Porciones de %@"
+          }
+        }
+      }
+    },
+    "Session" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sesión"
+          }
+        }
+      }
+    },
+    "Sessions" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sesiones"
+          }
+        }
+      }
+    },
+    "Set a side" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegir un lado"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compartir"
+          }
+        }
+      }
+    },
+    "Share %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compartir %@"
+          }
+        }
+      }
+    },
+    "Share %@'s shopping list" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compartir la lista de compras de %@"
+          }
+        }
+      }
+    },
+    "Share Invite" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compartir invitación"
+          }
+        }
+      }
+    },
+    "Ships with Coach; no connection needed. Nothing is added to your library until you tap Add." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Viene con Coach; no necesita conexión. No se agrega nada a tu biblioteca hasta que toques Agregar."
+          }
+        }
+      }
+    },
+    "Shopping" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compras"
+          }
+        }
+      }
+    },
+    "Shopping list" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista de compras"
+          }
+        }
+      }
+    },
+    "Shopping list for %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lista de compras de %@"
+          }
+        }
+      }
+    },
+    "Show effort as RIR" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar el esfuerzo como RIR"
+          }
+        }
+      }
+    },
+    "Side" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lado"
+          }
+        }
+      }
+    },
+    "Sides level" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lados parejos"
+          }
+        }
+      }
+    },
+    "Snack" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Refrigerio"
+          }
+        }
+      }
+    },
+    "Sodium" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sodio"
+          }
+        }
+      }
+    },
+    "Some links didn't import" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algunos enlaces no se importaron"
+          }
+        }
+      }
+    },
+    "Source" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuente"
+          }
+        }
+      }
+    },
+    "Start over" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Empezar de nuevo"
+          }
+        }
+      }
+    },
+    "Straight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Normal"
+          }
+        }
+      }
+    },
+    "Straight set" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Serie normal"
+          }
+        }
+      }
+    },
+    "Street data © OpenStreetMap contributors, Open Database License (ODbL) 1.0 — openstreetmap.org/copyright. Vector tiles from OpenFreeMap — openfreemap.org." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos de calles © colaboradores de OpenStreetMap, Open Database License (ODbL) 1.0 — openstreetmap.org/copyright. Teselas vectoriales de OpenFreeMap — openfreemap.org."
+          }
+        }
+      }
+    },
+    "Style" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estilo"
+          }
+        }
+      }
+    },
+    "Sugar" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Azúcar"
+          }
+        }
+      }
+    },
+    "Sugar %" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Azúcar %"
+          }
+        }
+      }
+    },
+    "Suggest" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sugerir"
+          }
+        }
+      }
+    },
+    "Superset %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Superserie %@"
+          }
+        }
+      }
+    },
+    "Superset with next" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Superserie con el siguiente"
+          }
+        }
+      }
+    },
+    "System follows your phone's light or dark setting." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sistema sigue el ajuste claro u oscuro de tu teléfono."
+          }
+        }
+      }
+    },
+    "Tags" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Etiquetas"
+          }
+        }
+      }
+    },
+    "Tap Add." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toca Agregar."
+          }
+        }
+      }
+    },
+    "Tap Copy." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toca Copiar."
+          }
+        }
+      }
+    },
+    "Tap Share, then Coach." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toca Compartir y luego Coach."
+          }
+        }
+      }
+    },
+    "Tape measurements" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Medidas con cinta"
+          }
+        }
+      }
+    },
+    "That backup had no library in it. Save a fresh one from the web app first." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esa copia de seguridad no tenía biblioteca. Primero guarda una nueva desde la app web."
+          }
+        }
+      }
+    },
+    "That doesn't look like a LIFT Coach backup." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eso no parece una copia de seguridad de LIFT Coach."
+          }
+        }
+      }
+    },
+    "That doesn't look like a valid backup file." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eso no parece un archivo de copia de seguridad válido."
+          }
+        }
+      }
+    },
+    "That doesn't look like a valid LIFT log link. Double-check you copied the whole thing." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eso no parece un enlace de registro de LIFT válido. Revisa que lo hayas copiado completo."
+          }
+        }
+      }
+    },
+    "That page has no recipe Coach can read. Copy the recipe text and use Paste a recipe instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esa página no tiene una receta que Coach pueda leer. Copia el texto de la receta y usa Pegar una receta."
+          }
+        }
+      }
+    },
+    "That recipe link could not be read, so nothing was added. Open the recipe page and tap Send to Coach again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo leer ese enlace de receta, así que no se agregó nada. Abre la página de la receta y toca Send to Coach otra vez."
+          }
+        }
+      }
+    },
+    "The first and last 200 m are left off by the client's app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La app del cliente deja fuera los primeros y los últimos 200 m."
+          }
+        }
+      }
+    },
+    "The page didn't say how many this serves. Set it before saving." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La página no decía cuántas porciones rinde. Indícalo antes de guardar."
+          }
+        }
+      }
+    },
+    "The page published none. The ingredients will be costed against the food database on save, and the recipe will record how much of the dish that covered." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La página no publicó ninguno. Al guardar, los ingredientes se calcularán con la base de datos de alimentos, y la receta registrará cuánto del plato cubrió eso."
+          }
+        }
+      }
+    },
+    "The recipe catalog could not be opened." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo abrir el catálogo de recetas."
+          }
+        }
+      }
+    },
+    "The Road Food list isn't in this build. It ships with the app, so this is a bad install rather than something to wait out." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La lista de Road Food no está en esta compilación. Viene con la app, así que es una instalación dañada y no algo que se arregle esperando."
+          }
+        }
+      }
+    },
+    "The text didn't say how many this serves. Set it before saving." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El texto no decía cuántas porciones rinde. Indícalo antes de guardar."
+          }
+        }
+      }
+    },
+    "The text states none. The ingredients will be costed against the food database on save, and the recipe will record how much of the dish that covered." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El texto no indica ninguno. Al guardar, los ingredientes se calcularán con la base de datos de alimentos, y la receta registrará cuánto del plato cubrió eso."
+          }
+        }
+      }
+    },
+    "The whole finished dish. Optional — a recipe without it plans by servings as before. With it, a serving has a weight a client can put on a scale, which a count never gives them." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El plato completo terminado. Opcional: una receta sin él se planifica por porciones como antes. Con él, una porción tiene un peso que un cliente puede poner en una báscula, algo que un conteo nunca le da."
+          }
+        }
+      }
+    },
+    "Their %@ will be removed from this device, and the %@ and %@ you made for them. Your recipes and routines stay. A backup file you saved earlier still has them. This can't be undone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se quitarán de este dispositivo: %1$@, y %2$@ y %3$@ que preparaste para este cliente. Tus recetas y rutinas se quedan. Una copia de seguridad que guardaste antes todavía los tiene. Esto no se puede deshacer."
+          }
+        }
+      }
+    },
+    "Their %@ will be removed from this device, and the %@ you made for them. Your recipes and routines stay. A backup file you saved earlier still has them. This can't be undone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se quitarán de este dispositivo: %1$@, y %2$@ que preparaste para este cliente. Tus recetas y rutinas se quedan. Una copia de seguridad que guardaste antes todavía los tiene. Esto no se puede deshacer."
+          }
+        }
+      }
+    },
+    "Their %@ will be removed from this device. Your recipes and routines stay. A backup file you saved earlier still has them. This can't be undone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se quitarán de este dispositivo: %@. Tus recetas y rutinas se quedan. Una copia de seguridad que guardaste antes todavía los tiene. Esto no se puede deshacer."
+          }
+        }
+      }
+    },
+    "They stay picked in LIFT until this client's next plan link, which carries whatever is marked here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Siguen elegidos en LIFT hasta el próximo enlace de plan de este cliente, que lleva lo que esté marcado aquí."
+          }
+        }
+      }
+    },
+    "This also removes %@ built from it. A week already sent to a client is unaffected — it left as a link." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esto también quita %@ hechas con ella. Una semana ya enviada a un cliente no cambia: salió como enlace."
+          }
+        }
+      }
+    },
+    "This asks for the area around your client's route." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esto pide el área alrededor de la ruta de tu cliente."
+          }
+        }
+      }
+    },
+    "This book states no yield, so the macros are for the whole dish. Set how many it serves before sending it to anyone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este libro no indica el rendimiento, así que los macros son del plato completo. Indica cuántas porciones rinde antes de enviarla a alguien."
+          }
+        }
+      }
+    },
+    "This book states no yield. Set how many it serves before sending it to anyone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este libro no indica el rendimiento. Indica cuántas porciones rinde antes de enviarla a alguien."
+          }
+        }
+      }
+    },
+    "This cannot be undone." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esto no se puede deshacer."
+          }
+        }
+      }
+    },
+    "this client" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "este cliente"
+          }
+        }
+      }
+    },
+    "This client is no longer on this device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este cliente ya no está en este dispositivo."
+          }
+        }
+      }
+    },
+    "This is what you shared. Whether it arrived, and whether they opened it, only they know." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esto es lo que compartiste. Si llegó, y si lo abrieron, solo ellos lo saben."
+          }
+        }
+      }
+    },
+    "This recipe couldn't be read. Share the page again, or use Paste a recipe." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo leer esta receta. Comparte la página otra vez o usa Pegar una receta."
+          }
+        }
+      }
+    },
+    "This recipe has no ingredients to add." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta receta no tiene ingredientes para agregar."
+          }
+        }
+      }
+    },
+    "This week" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta semana"
+          }
+        }
+      }
+    },
+    "Tick off" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar"
+          }
+        }
+      }
+    },
+    "Ticked" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcado"
+          }
+        }
+      }
+    },
+    "Ticked items you added are removed." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se quitan los artículos marcados que agregaste."
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tiempo"
+          }
+        }
+      }
+    },
+    "Total weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Peso total"
+          }
+        }
+      }
+    },
+    "Train" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entrenar"
+          }
+        }
+      }
+    },
+    "Training" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entrenamiento"
+          }
+        }
+      }
+    },
+    "Training Volume" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Volumen de entrenamiento"
+          }
+        }
+      }
+    },
+    "Type" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tipo"
+          }
+        }
+      }
+    },
+    "Untick" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desmarcar"
+          }
+        }
+      }
+    },
+    "Use the style's percentages" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usar los porcentajes del estilo"
+          }
+        }
+      }
+    },
+    "Volume (%@)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Volumen (%@)"
+          }
+        }
+      }
+    },
+    "Walk" : {
+      "comment" : "An outdoor activity type",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Caminata"
+          }
+        }
+      }
+    },
+    "Water %" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agua %"
+          }
+        }
+      }
+    },
+    "Week of %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semana del %@"
+          }
+        }
+      }
+    },
+    "Week of %@ · from %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semana del %1$@ · de %2$@"
+          }
+        }
+      }
+    },
+    "Weeks" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semanas"
+          }
+        }
+      }
+    },
+    "Weigh in" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pesar en"
+          }
+        }
+      }
+    },
+    "Weight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Peso"
+          }
+        }
+      }
+    },
+    "Weight (%@)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Peso (%@)"
+          }
+        }
+      }
+    },
+    "What %@ needs for the week you planned, which goes with the plan link. Items and notes you add stay on this device: Share sends the whole list." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lo que %@ necesita para la semana que planificaste, que va con el enlace del plan. Los artículos y notas que agregues se quedan en este dispositivo: Compartir envía la lista completa."
+          }
+        }
+      }
+    },
+    "Worked out from baker's percentages: the flour is 100%, and every other ingredient is a share of its weight. Nothing is kept until you save it as a recipe." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Calculado con porcentajes de panadero: la harina es el 100%, y cada otro ingrediente es una parte de su peso. No se guarda nada hasta que lo guardes como receta."
+          }
+        }
+      }
+    },
+    "Workout" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entrenamiento"
+          }
+        }
+      }
+    },
+    "Workouts" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entrenamientos"
+          }
+        }
+      }
+    },
+    "Write a recipe first — the plan is built from them." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Primero escribe una receta: el plan se arma con ellas."
+          }
+        }
+      }
+    },
+    "Yeast" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Levadura"
+          }
+        }
+      }
+    },
+    "Yeast %" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Levadura %"
+          }
+        }
+      }
+    },
+    "your %lld clients and their logs" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "your %lld client and their logs"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "your %lld clients and their logs"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "tu %lld cliente y sus registros"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "tus %lld clientes y sus registros"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Your Info" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu información"
+          }
+        }
+      }
+    },
+    "your roster" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "tus clientes"
+          }
+        }
+      }
+    },
+    "—" : {
+      "shouldTranslate" : false
+    }
+  },
+  "version" : "1.0"
+}

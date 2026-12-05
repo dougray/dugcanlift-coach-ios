@@ -123,7 +123,7 @@ enum ClientRemoval {
             // worse than a removal that did not happen and says so.
             context.rollback()
             return RemovalOutcome(removed: false,
-                                  message: "Couldn't remove \(name). Nothing was changed.")
+                                  message: String(localized: "Couldn't remove \(name). Nothing was changed."))
         }
 
         // Swept only after the store has committed, so a rollback leaves each
@@ -138,7 +138,7 @@ enum ClientRemoval {
         // after the commit, so a rolled-back removal keeps them.
         RoadPicks.remove(clientID: clientID, in: defaults)
 
-        return RemovalOutcome(removed: true, message: "Removed \(name).")
+        return RemovalOutcome(removed: true, message: String(localized: "Removed \(name)."))
     }
 
     // MARK: - What the coach reads
@@ -147,7 +147,7 @@ enum ClientRemoval {
     /// view can hand it whatever it currently holds.
     static func confirmationTitle(_ impact: RemovalImpact?) -> String {
         guard let impact else { return "" }
-        return "Remove \(impact.clientName)?"
+        return String(localized: "Remove \(impact.clientName)?")
     }
 
     /// Names what goes and what stays, with counts. Coach Android's sentence,
@@ -157,26 +157,31 @@ enum ClientRemoval {
     /// when it is zero, rather than reading "and the 0 planned meals you made
     /// for them".
     static func confirmationText(_ impact: RemovalImpact) -> String {
-        let days = impact.loggedDays == 1 ? "1 logged day" : "\(impact.loggedDays) logged days"
+        // Each count is a plural entry in the String Catalog, and each of the
+        // three shapes is one whole sentence, so a translation can reorder it.
+        let days = String(localized: "\(impact.loggedDays) logged days")
         var planned: [String] = []
         if impact.plannedMeals > 0 {
-            planned.append(impact.plannedMeals == 1 ? "1 planned meal"
-                                                    : "\(impact.plannedMeals) planned meals")
+            planned.append(String(localized: "\(impact.plannedMeals) planned meals"))
         }
         if impact.bookedSessions > 0 {
-            planned.append(impact.bookedSessions == 1 ? "1 booked session"
-                                                      : "\(impact.bookedSessions) booked sessions")
+            planned.append(String(localized: "\(impact.bookedSessions) booked sessions"))
         }
-        let also = planned.isEmpty ? ""
-            : ", and the " + planned.joined(separator: " and ") + " you made for them"
-        return "Their \(days) will be removed from this device\(also). "
-             + "Your recipes and routines stay. A backup file you saved earlier still has them. "
-             + "This can't be undone."
+        switch planned.count {
+        case 0:
+            return String(localized: "Their \(days) will be removed from this device. Your recipes and routines stay. A backup file you saved earlier still has them. This can't be undone.")
+        case 1:
+            let one = planned[0]
+            return String(localized: "Their \(days) will be removed from this device, and the \(one) you made for them. Your recipes and routines stay. A backup file you saved earlier still has them. This can't be undone.")
+        default:
+            let first = planned[0], second = planned[1]
+            return String(localized: "Their \(days) will be removed from this device, and the \(first) and \(second) you made for them. Your recipes and routines stay. A backup file you saved earlier still has them. This can't be undone.")
+        }
     }
 
     /// Said when the client is not there to remove -- the iPad's two panes, or
     /// a restore that landed in between.
-    static let alreadyGoneMessage = "This client is no longer on this device."
+    static let alreadyGoneMessage = String(localized: "This client is no longer on this device.")
 
     // MARK: - Finding what belongs to one client
 
