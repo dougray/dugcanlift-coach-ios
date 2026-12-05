@@ -1,0 +1,216 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@'s log · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registro de %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld día"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld días"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "A client's log · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registro de un cliente · %@"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar"
+          }
+        }
+      }
+    },
+    "Add %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar: %@"
+          }
+        }
+      }
+    },
+    "Add to Coach" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar a Coach"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Coach imports it the next time you open the app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Coach lo importa la próxima vez que abras la app."
+          }
+        }
+      }
+    },
+    "Coach shows it for review the next time you open it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Coach la muestra para revisarla la próxima vez que lo abras."
+          }
+        }
+      }
+    },
+    "Copy the recipe's text and use Paste a recipe in Coach instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Copia el texto de la receta y usa Pegar una receta en Coach."
+          }
+        }
+      }
+    },
+    "Serves %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rinde %@"
+          }
+        }
+      }
+    },
+    "Share the log link a client sent from LIFT. It starts with www.dugcanlift.com/coach/#." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comparte el enlace de registro que un cliente envió desde LIFT. Empieza con www.dugcanlift.com/coach/#."
+          }
+        }
+      }
+    },
+    "That doesn't look like a LIFT link" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eso no parece un enlace de LIFT"
+          }
+        }
+      }
+    },
+    "The log isn't in this address" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El registro no está en esta dirección"
+          }
+        }
+      }
+    },
+    "There's no recipe card on this page" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No hay una tarjeta de receta en esta página"
+          }
+        }
+      }
+    },
+    "This build of Coach can't pass links from the share sheet. Copy the link and use Paste a Link in Coach instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta compilación de Coach no puede pasar enlaces desde la hoja de compartir. Copia el enlace y usa Pegar un enlace en Coach."
+          }
+        }
+      }
+    },
+    "This build of Coach can't pass recipes from the share sheet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta compilación de Coach no puede pasar recetas desde la hoja de compartir"
+          }
+        }
+      }
+    },
+    "This page has already opened the log, which removes it from the address. Share the link from the message or email it arrived in instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta página ya abrió el registro, lo que lo quita de la dirección. Comparte el enlace desde el mensaje o el correo en que llegó."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
