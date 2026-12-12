@@ -11,3 +11,4 @@
 - Shopping list: add items and notes, add a recipe's ingredients, share or print, grouped by aisle
 - Fill this week toward a client's own goal, move or drag planned meals, add a tag's recipes to the list, and duplicate recipes and workouts
 - A client's tape measurements, and effort shown as RIR if you prefer it
+- Coach is now in Spanish
