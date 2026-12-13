@@ -330,7 +330,8 @@ struct PrescribedSetRow: View {
         }
         .pickerStyle(.segmented)
         .labelsHidden()
-        .frame(maxWidth: 280)
+        // 280 cut "Descanso-pausa" off in Spanish.
+        .frame(maxWidth: 340)
         .tint(Theme.accentText)
     }
 }

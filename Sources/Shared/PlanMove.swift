@@ -31,7 +31,7 @@ enum PlanMove {
     /// move. The day as the plan shows it, the meal lowercased.
     static func announcement(_ name: String, day: String, slot: MealType) -> String {
         let dayText = CookFormat.dayLabel(dayKey: day)
-        return String(localized: "Moved \(name) to \(dayText), \(slot.rawValue).")
+        return String(localized: "Moved \(name) to \(dayText), \(slot.displayName.lowercased()).")
     }
 
     // MARK: - The move
