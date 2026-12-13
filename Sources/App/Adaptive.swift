@@ -46,7 +46,7 @@ enum AdaptiveLayout {
     /// than every iPhone in portrait.
     static let sideControlInlineMinWidth: CGFloat = 560
     /// With both a set's side and its kind control showing, the pair sits
-    /// beside the numbers from this width -- 180 pt of Both / L / R and 280
+    /// beside the numbers from this width -- 180 pt of Both / L / R and 340
     /// of Straight / Drop / Rest-pause leave three number fields too little
     /// below it -- and under them otherwise. One control alone keeps
     /// `sideControlInlineMinWidth`.

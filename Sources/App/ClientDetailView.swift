@@ -380,37 +380,44 @@ struct ClientDetailView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(ClientDisplay.liftDisplayName(key: lift.exerciseKey))
                             .font(.subheadline).foregroundStyle(Theme.textSecondary)
-                        Chart {
-                            ForEach(plotted) { line in
-                                ForEach(line.points.compactMap { point in
-                                    Self.plotted(point.dayKey).map { (date: $0, point: point) }
-                                }, id: \.point.dayKey) { dated in
-                                    let point = dated.point
-                                    LineMark(
-                                        x: .value("Day", dated.date, unit: .day),
-                                        y: .value("Est. 1RM (\(unit))",
-                                                  ClientDisplay.weightValue(
-                                                    lb: point.estimatedOneRepMaxLb, unit: unit)),
-                                        series: .value("Side", line.label))
-                                    .foregroundStyle(by: .value("Side", line.label))
+                        // A line needs two sessions (`plottedSeries`). Say so,
+                        // in Coach web's words, rather than leave an empty box.
+                        if plotted.isEmpty {
+                            Text("Not enough logged yet to chart.")
+                                .font(.caption).foregroundStyle(Theme.textSecondary)
+                        } else {
+                            Chart {
+                                ForEach(plotted) { line in
+                                    ForEach(line.points.compactMap { point in
+                                        Self.plotted(point.dayKey).map { (date: $0, point: point) }
+                                    }, id: \.point.dayKey) { dated in
+                                        let point = dated.point
+                                        LineMark(
+                                            x: .value("Day", dated.date, unit: .day),
+                                            y: .value("Est. 1RM (\(unit))",
+                                                      ClientDisplay.weightValue(
+                                                        lb: point.estimatedOneRepMaxLb, unit: unit)),
+                                            series: .value("Side", line.label))
+                                        .foregroundStyle(by: .value("Side", line.label))
+                                    }
                                 }
                             }
+                            // Built from the lines actually drawn, not from all
+                            // three possible ones: a fixed domain puts "Both" in
+                            // the legend of a lift that has no two-sided sets. A
+                            // lift whose client turned per-side logging on halfway
+                            // through really does draw all three, and two of them
+                            // must not be the same colour.
+                            .chartForegroundStyleScale(
+                                domain: plotted.map(\.label),
+                                range: plotted.map {
+                                    colour(for: $0.side, sided: lift.hasSides)
+                                })
+                            // One line needs no legend; it only earns its space
+                            // when there is something to tell apart.
+                            .chartLegend(plotted.count > 1 ? .visible : .hidden)
+                            .frame(height: 100)
                         }
-                        // Built from the lines actually drawn, not from all
-                        // three possible ones: a fixed domain puts "Both" in
-                        // the legend of a lift that has no two-sided sets. A
-                        // lift whose client turned per-side logging on halfway
-                        // through really does draw all three, and two of them
-                        // must not be the same colour.
-                        .chartForegroundStyleScale(
-                            domain: plotted.map(\.label),
-                            range: plotted.map {
-                                colour(for: $0.side, sided: lift.hasSides)
-                            })
-                        // One line needs no legend; it only earns its space
-                        // when there is something to tell apart.
-                        .chartLegend(plotted.count > 1 ? .visible : .hidden)
-                        .frame(height: 100)
                         // Only when the lift has both limbs, as Coach web's
                         // card does: a client who has only ever logged one
                         // side gets no standing count of what they have not

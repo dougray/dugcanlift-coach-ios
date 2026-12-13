@@ -184,7 +184,7 @@ struct FillWeekView: View {
 
     private func suggestionRow(_ suggestion: FillWeekReview.Suggestion, recipes byID: [UUID: Recipe]) -> some View {
         let name = byID[suggestion.recipeID]?.name ?? ""
-        let place = "\(CookFormat.dayLabel(dayKey: suggestion.day)) \(suggestion.slot.rawValue)"
+        let place = "\(CookFormat.dayLabel(dayKey: suggestion.day)) \(suggestion.slot.displayName.lowercased())"
         return VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 12) {
                 Text(suggestion.slot.displayName)
