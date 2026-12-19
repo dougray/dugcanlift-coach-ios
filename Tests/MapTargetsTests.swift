@@ -73,7 +73,7 @@ final class MapTargetsTests: XCTestCase {
     /// carries the map products too. An exact tag, never a branch or commit.
     func testTheKitIsPinnedToTheSpanishRelease() throws {
         let yml = try projectYML()
-        XCTAssertTrue(yml.contains("exactVersion: 1.23.0"))
+        XCTAssertTrue(yml.contains("exactVersion: 1.23.1"))
         XCTAssertFalse(yml.contains("revision:"))
     }
 
