@@ -1929,7 +1929,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pechuga de pollo, avena o un código de barras"
+            "value" : "Pollo, avena o un código de barras"
           }
         }
       }
@@ -3546,6 +3546,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "sin reservar"
+          }
+        }
+      }
+    },
+    "Not enough logged yet to chart." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todavía no hay suficientes registros para graficar."
           }
         }
       }
